@@ -102,6 +102,17 @@ def main(argv=None):
     p.add_argument("--out", required=True)
     p.add_argument("--analyser", default=os.environ.get("CHALLENGER_ANALYSER"))
 
+    p = sub.add_parser("analyse", help="engine-agnostic loss analysis (judge / verify / reference / deeper)")
+    p.add_argument("runs", nargs="+")
+    p.add_argument("--out", required=True, help="output JSON")
+    p.add_argument("--judge", default="sf_18:nodes=50000", help="VERSION:LIMIT=N (pinned Stockfish)")
+    p.add_argument("--verify", default="sf_17.1:nodes=50000", help="second judge, or 'none'")
+    p.add_argument("--reference", default="opponent", help="'opponent', 'none' or VERSION:LIMIT=N")
+    p.add_argument("--deeper", type=float, default=4.0, help="candidate replay budget multiple (0 = off)")
+    p.add_argument("--syzygy", default=None)
+    p.add_argument("--workers", type=int, default=1)
+    p.add_argument("--max-games", type=int, default=0)
+
     p = sub.add_parser("promote")
     p.add_argument("--h2h", nargs="+", required=True)
     p.add_argument("--champion-bench", nargs="+", required=True)
@@ -144,6 +155,23 @@ def main(argv=None):
     if a.cmd == "losses":
         dirs = sorted({os.path.dirname(d) for x in a.runs for d in glob.glob(os.path.join(x, "**", "games.pgn"), recursive=True)})
         print(json.dumps(losses.collect(dirs, a.out, a.analyser), indent=1))
+        return
+
+    if a.cmd == "analyse":
+        from . import analyse as an
+
+        def spec(text, role):
+            v, lim = text.split(":", 1)
+            k, n = lim.split("=", 1)
+            return an.UciSpec(f"{role}-{v}", sf.verify(v), (), (("Hash", 16), ("Threads", 1)), ((k, int(n)),))
+        dirs = sorted({os.path.dirname(d) for x in a.runs for d in glob.glob(os.path.join(x, "**", "games.pgn"), recursive=True)})
+        competitions.standin_status(dirs)   # refuses a mix
+        ref = a.reference if a.reference in ("opponent", "none") else spec(a.reference, "reference")
+        jobs = an.jobs_from_runs(dirs, spec(a.judge, "judge"),
+                                 None if a.verify == "none" else spec(a.verify, "verify"),
+                                 None if ref == "none" else ref, a.deeper, a.syzygy, max_games=a.max_games)
+        s_ = an.run(jobs, a.out, a.workers, {k: v for k, v in vars(a).items()})
+        print(json.dumps(s_, indent=1))
         return
 
     if a.cmd == "promote":
@@ -195,7 +223,9 @@ def main(argv=None):
     else:
         seeds = cfg["seeds"][a.role][:1]
     grant = _grant(a.role, a.purpose, plan)
-    root = a.out or os.path.join(P["runs"], a.cmd, f"{cand.name}-{_stamp()}")
+    # stand-in runs live in their own tree so they are never mistaken for, or pooled
+    # with, a real candidate's evaluation
+    root = a.out or os.path.join(P["runs"], "standin" if cand.standin else "real", a.cmd, f"{cand.name}-{_stamp()}")
 
     def same_budget(opp):
         if "nodes" in opp.lim and cand.node_unit != "stockfish-ab":

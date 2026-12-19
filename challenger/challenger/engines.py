@@ -170,13 +170,15 @@ class Candidate:
     options: dict = field(default_factory=dict)
     node_unit: str = "unknown"
     strongest: dict = field(default_factory=dict)
+    standin: bool = False            # a placeholder (e.g. an old Stockfish), never evidence about our engines
 
     def engine(self, limit: dict, options: dict | None = None) -> Engine:
         o = dict(self.options)
         o.update(options or {})
         sha = sha256_file(self.cmd) if os.path.isfile(self.cmd) else None
         return Engine(name=self.name, cmd=self.cmd, args=tuple(self.args), options=tuple(sorted(o.items())),
-                      limit=_limit(limit), sha256=sha, node_unit=self.node_unit)
+                      limit=_limit(limit), sha256=sha, node_unit=self.node_unit,
+                      flags=("standin",) if self.standin else ())
 
 
 def load_candidates(path: str) -> dict[str, Candidate]:
@@ -193,5 +195,6 @@ def load_candidates(path: str) -> dict[str, Candidate]:
     for name, c in d.get("candidates", {}).items():
         out[name] = Candidate(name, resolve(c["cmd"]), tuple(resolve(x) for x in c.get("args", ())),
                               dict(c.get("options", {})),
-                              c.get("node_unit", "unknown"), dict(c.get("strongest", {})))
+                              c.get("node_unit", "unknown"), dict(c.get("strongest", {})),
+                              bool(c.get("standin", False)))
     return out

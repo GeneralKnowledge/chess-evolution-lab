@@ -4,12 +4,14 @@
 
 # Stand-ins until our own engines exist (harness checks only, not results):
 [candidates.standin-sf17]
+standin = true
 cmd = "$CHALLENGER_HOME/stockfish/sf_17/stockfish"
 options = { Threads = 1, Hash = 16 }
 node_unit = "stockfish-ab"
 strongest = { Threads = 2, Hash = 64 }
 
 [candidates.greedy]
+standin = true
 cmd = "python3"
 args = ["challenger/randmover.py", "--greedy"]
 node_unit = "none"

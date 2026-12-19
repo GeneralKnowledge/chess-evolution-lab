@@ -41,7 +41,9 @@ only played when both engines count nodes the same way.
 | Match records | `match.py` | per match: manifest (engine sha256, options, limits, openings sha256, fastchess command and commit, machine, code revision), openings.epd, games.pgn (evals, depth, nodes per move), pairs.jsonl, result.json |
 | Statistics | `stats.py` | pentanomial Elo with 95% CI (pairs, not games), nElo, LOS; matches fastchess's numbers; paired Elo difference for candidate-vs-candidate |
 | Competitions | `compete MODE` | A `equal_hardware`, B `equal_compute`, C `max_strength` (below) |
-| Loss pipeline | `losses` | collects losses and missed wins, cheap triage of the turning point from the PGN evals, then runs the chess lab's loss analyser (`e1/pgnloss.py`) as an external command |
+| Loss triage | `losses` | collects losses and missed wins, cheap triage of the turning point from the PGN evals; can also run any external analyser (e.g. the chess lab's `e1/pgnloss.py`) |
+| Loss analysis | `analyse` | engine-agnostic port of `e1/pgnloss.py`: pluggable judge, second judge for verification, optional Syzygy, comparison engine (default: the match opponent) and a deeper replay of the candidate; all engines rebuilt from the run manifests |
+| Stand-in separation | `standin = true` in the candidates file | stand-in runs go to `runs/standin/`, reports carry a banner, they can never claim superiority or be promoted, and pooling them with a real candidate's runs is refused |
 | Promotion | `promote` | beat the champion head to head (lower bound > 0) and pass the protected Stockfish benchmark: matched blocks, overall non-inferior, no protected opponent significantly worse (evolution-core rules) |
 
 ### The three competitions
@@ -82,15 +84,48 @@ python3 -m challenger compete equal_hardware ... --role final --purpose "confirm
 
 ## Loss analysis
 
-`losses` writes `losses.jsonl` (one record per lost game or missed win: opponent,
+`analyse` is the main tool. For every lost game, and every draw where the candidate's
+own evals showed it at least +150, it does the following:
+
+1. The **judge** scores every position. The default is official SF 18 at 50k nodes with
+   a fresh hash, which takes about 6 s per game per core on the cloud box.
+2. It finds the **turn**, using the definition from `e1/pgnloss.py`: the first candidate
+   move that lost 50 cp or more and was never recovered. It also finds the **decisive**
+   ply, the first one from which the candidate stays at -300 or worse. Both get a phase
+   label based on material.
+3. It checks three things at the turn:
+   - the **comparison engine's** move (default: the match opponent at its match budget);
+   - the **candidate at 4x its budget**, with the result judged by the judge;
+   - a **second judge** (default SF 17.1) re-scoring the position before and after the
+     move.
+4. It gives the record flags and one primary label, in this priority order: `conversion`,
+   `shared` (the comparison engine makes the same move), `search` (more budget finds a
+   better move), `missed_tactic`, `defence`, `eval_error` (its own score was at least
+   100 cp more optimistic than the judge's), `ranking`.
+
+Only records marked `verified` (both judges agree the move lost at least 50 cp) should
+become training targets. In the first smoke run, 1 of 6 was not verified. Syzygy
+tablebases replace the judge in positions they cover when you give `--syzygy DIR`.
+The output keeps `e1/pgnloss.py`'s `summary` and `games` keys.
+
+```bash
+python3 -m challenger analyse RUN_DIRS --out loss.json [--judge sf_18:nodes=50000] \
+    [--verify sf_17.1:nodes=50000|none] [--reference opponent|none|sf_16.1:nodes=16000] \
+    [--deeper 4] [--syzygy DIR] [--workers 2]
+```
+
+`losses` is the cheap pre-pass. It writes `losses.jsonl` (one record per lost game or missed win: opponent,
 opening, colours, a turning-point ply and the FEN before it, both engines' evals there,
 and a hint: `eval_disagreement`, `already_worse` or `unclear`) and `losses.pgn`. The
 triage uses only the engines' own PGN evals, so it is a pointer, not a verdict.
-The analyser does the real work: deeper search on every ply with a judge engine,
-tablebases where they apply, and flags (search, ranking, missed tactic, defence,
-conversion, eval error). Its current CLI is E1-specific (it compares against the
-original small net); for our own engines the comparison engine needs to become
-pluggable. Only verified analyser output should become training targets.
+`e1/pgnloss.py` remains the chess lab's E1-specific tool, which compares against the
+original small net. It can still be run through `losses --analyser`.
+
+## Stand-ins and real candidates
+
+Until our own engines exist, runs use stand-ins (an older Stockfish, a toy engine).
+Mark them `standin = true`. The first real candidate evaluation then starts from a clean
+`runs/real/` tree, and no command will pool it with stand-in results.
 
 ## Smoke runs (harness checks only, not results)
 
@@ -107,5 +142,4 @@ the ladder scale. These only show the pipeline works; sample sizes are tiny.
 - Targeted dataset generation from analysed losses, training, and evolution of
   candidates (chess lab tracks N1/CIA/RL1). The harness supplies their inputs and
   their promotion gate.
-- A pluggable comparison engine for the loss analyser.
 - Opponent pool scheduling for continuous play (which opponent and openings next).

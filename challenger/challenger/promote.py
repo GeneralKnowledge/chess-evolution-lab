@@ -56,6 +56,10 @@ def head_to_head(run_dirs: list[str]) -> Estimate:
 
 def decide(h2h_dirs: list[str], champion_bench: list[str], challenger_bench: list[str],
            protected: list[str], margin_elo: float = -10.0) -> dict:
+    from .competitions import standin_status
+    if standin_status(list(h2h_dirs) + list(challenger_bench)):
+        return {"promote": False, "reason": "the challenger is a stand-in; stand-ins are never promoted",
+                "evidence": {}}
     a, b = blocks(champion_bench), blocks(challenger_bench)
     # Only protected opponents count; any other opponent in the runs is ignored visibly.
     a = [x for x in a if x.stratum in protected]

@@ -86,8 +86,10 @@ def test_fastchess_command_has_colour_swap_and_limits():
         match.fastchess_cmd(match.MatchSpec(c, c, [START], "s", "dev", 1), "fc", "b", "g")
 
 
-def _fake_run(d, cand, rows):
+def _fake_run(d, cand, rows, standin=False):
     os.makedirs(d, exist_ok=True)
+    json.dump({"config": {"candidate": {"name": cand, "flags": ["standin"] if standin else []}}},
+              open(os.path.join(d, "manifest.json"), "w"))
     with open(os.path.join(d, "pairs.jsonl"), "w") as f:
         for opp, oid, s in rows:
             f.write(json.dumps({"opponent": opp, "oset": "x", "role": "dev", "seed": 1, "opening": oid,
@@ -114,6 +116,11 @@ def test_promotion_gate(tmp_path):
     X = _fake_run(str(tmp_path / "x"), "chal", [(o, f"other{i}", 1.0) for o in prot for i in range(100)])
     with pytest.raises(Exception):
         promote.decide([h2h_win], [A], [X], prot)
+    # a stand-in challenger is never promoted, however well it plays
+    S = _fake_run(str(tmp_path / "s"), "chal", better, standin=True)
+    Hs = _fake_run(str(tmp_path / "hs"), "chal", [("champ", f"h{i}", 2.0) for i in range(50)], standin=True)
+    r = promote.decide([Hs], [A], [S], prot)
+    assert r["promote"] is False and "stand-in" in r["reason"]
 
 
 def _fastchess():

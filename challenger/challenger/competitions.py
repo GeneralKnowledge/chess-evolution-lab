@@ -120,8 +120,25 @@ def _line(g: dict) -> str:
             f"{g['pairs']} pairs, W{g['wins']} D{g['draws']} L{g['losses']}, ptnml {g['ptnml']}")
 
 
+class MixedRuns(ValueError):
+    pass
+
+
+def standin_status(run_dirs: list[str]) -> bool:
+    """True if every run is a stand-in, False if none is; mixing them is refused so a
+    stand-in smoke result can never be pooled into a real candidate's evaluation."""
+    kinds = set()
+    for d in run_dirs:
+        man = json.load(open(os.path.join(d, "manifest.json")))
+        kinds.add("standin" in man["config"]["candidate"].get("flags", []))
+    if len(kinds) > 1:
+        raise MixedRuns("these runs mix stand-in and real candidates; evaluate them separately")
+    return kinds == {True}
+
+
 def summarise(run_dirs: list[str], notes: dict | None = None) -> dict:
     """Pooled and per-opponent / per-set / per-role Elo with 95% CI, plus the claim."""
+    standin = standin_status(run_dirs) if run_dirs else False
     groups: dict[str, list[float]] = {}
     wdl: dict[str, list[int]] = {}
     incomplete = 0
@@ -136,7 +153,7 @@ def summarise(run_dirs: list[str], notes: dict | None = None) -> dict:
                 c = wdl.setdefault(k, [0, 0, 0])
                 for g in p["games"]:
                     c[{1.0: 0, 0.5: 1, 0.0: 2}[g["score"]]] += 1
-    out = {"notes": notes or {}, "incomplete_pairs": incomplete, "groups": {}}
+    out = {"notes": notes or {}, "standin": standin, "incomplete_pairs": incomplete, "groups": {}}
     for k, v in sorted(groups.items()):
         out["groups"][k] = stats.pentanomial(v, tuple(wdl[k])).as_dict()
     cells = {k: v for k, v in out["groups"].items() if k.startswith("opponent+set:")}
@@ -146,7 +163,7 @@ def summarise(run_dirs: list[str], notes: dict | None = None) -> dict:
     out["claim"] = {
         "beats_every_opponent_on_every_set": beats,
         "on_final_role_only": final_only,
-        "valid_superiority_claim": beats and final_only,
+        "valid_superiority_claim": beats and final_only and not standin,
         "rule": "95% lower bound > 0 for every (opponent, opening set) cell, measured on the final role",
     }
     return out
@@ -155,6 +172,8 @@ def summarise(run_dirs: list[str], notes: dict | None = None) -> dict:
 def report_md(summary: dict) -> str:
     n = summary["notes"]
     lines = [f"# {n.get('title', 'Competition')}", ""]
+    if summary.get("standin"):
+        lines += ["> STAND-IN candidate: this checks the harness and is not evidence about our engines.", ""]
     for k in ("budget", "resources"):
         if k in n:
             lines.append(f"- {k}: {n[k]}")
