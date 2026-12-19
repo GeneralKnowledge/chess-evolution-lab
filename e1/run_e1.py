@@ -84,7 +84,7 @@ def main():
         stats["build_seconds"] = round(time.time() - t, 1)
         entries = stats.pop("_entries", None)
         if entries is not None:                   # the packed container is the artefact
-            blob = __import__("nnuec.pack", fromlist=["pack"]).pack(entries)
+            blob = __import__("compression_core.packing.nqc1", fromlist=["nqc1"]).pack(entries)
             open(os.path.join(d, "net.nqc"), "wb").write(blob)
             rebuilt = variants.from_container(base, blob)
             stats["roundtrip_exact"] = sf18.serialize(rebuilt) == sf18.serialize(net)

@@ -4,11 +4,24 @@ A neural-network compression lab that uses chess as its measuring stick. Stockfi
 search stays fixed; only its NNUE evaluation weights are compressed, and every
 compressed net plays the original under fixed conditions.
 
+## Install
+
+```bash
+pip install -r requirements.txt   # numpy, python-chess, evolution-core, compression-core (torch only for e1b training)
+./setup.sh                        # Stockfish 18 + chesslab patch, nets, fastchess, UHO book (outside this repo)
+CHESSLAB_SMALL_NET=~/chesslab-work/nets/nn-37f18f62d772.nnue python -m pytest -q tests
+```
+
+Licence: GPL-3.0-or-later (the lab includes a Stockfish patch and code derived from Stockfish
+sources, and imports python-chess). No Stockfish net, compressed net or binary is ever committed.
+Moved here from GeneralKnowledge/1060 (`experiments/chesslab/`) with its history; see
+[PROVENANCE.md](PROVENANCE.md).
+
 ## E1: How much chess knowledge fits in one megabyte?
 
 | Path | What |
 |---|---|
-| `nnuec/` | Compression library. `quant.py` (int8..int2, mid-rise, ternary, binary, grouped scales), `pack.py` (real bit-packed containers, measured sizes), `leb128.py`, `wasm.py` are model-independent. `sf18.py` is the only Stockfish-specific file: a byte-identical reader/writer for Stockfish 18 `.nnue` files. |
+| `nnuec/` | Stockfish-specific part only: `sf18.py` (byte-identical reader/writer for Stockfish 18 `.nnue` files) and `wasm.py` (net recovery from the npm build). The model-independent compression code (quantisation, mixed precision, NQC1 packing, LEB128, QAT) now comes from [compression-core](https://github.com/GeneralKnowledge/compression-core); the lab funnel, NSGA-II and resource monitoring from [evolution-core](https://github.com/GeneralKnowledge/evolution-core). |
 | `e1/variants.py` | The E1 variants (K0 original, K1 INT16 null test, K2 INT8, K3 INT4, K4 INT2, Kt ternary, Kb binary, M1 1 MB candidate) and the fake-quantisation builder. |
 | `e1/match.py` | One fixed-condition match with fastchess. |
 | `e1/positions.py`, `e1/evalerr.py` | Fixed 9,000-position set (3,000 per phase) and static-eval error against the original. |

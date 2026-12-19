@@ -20,7 +20,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from e1 import pcl_e1 as base  # noqa: E402
-from pcl import lab as pcl  # noqa: E402
+from evolution_core.populations import lab as pcl  # noqa: E402
 
 CLW = base.CLW
 BUDGETS = [1_750_000, 2_000_000, 2_500_000, 2_900_000]

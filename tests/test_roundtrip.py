@@ -11,7 +11,10 @@ import numpy as np
 import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from nnuec import mixed, pack, quant, sf18  # noqa: E402
+from compression_core import mixed_precision as mixed  # noqa: E402
+from compression_core.packing import nqc1 as pack  # noqa: E402
+from compression_core import quantization as quant  # noqa: E402
+from nnuec import sf18  # noqa: E402
 from e1 import variants  # noqa: E402
 
 SCHEMES = ["int8", "int6", "int5", "int4", "int3", "int2", "mr2", "mr3", "ternary", "binary"]

@@ -8,7 +8,7 @@ import types
 import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from pcl import lab as pcl  # noqa: E402
+from evolution_core.populations import lab as pcl  # noqa: E402
 
 
 def pipeline(seeds_prelim=(1,), heldout_seeds=(900,)):

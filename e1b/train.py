@@ -22,7 +22,9 @@ import torch
 import torch.nn.functional as F
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from nnuec import pack, qat, sf18  # noqa: E402
+from compression_core.packing import nqc1 as pack  # noqa: E402
+from compression_core import qat  # noqa: E402
+from nnuec import sf18  # noqa: E402
 from e1b.smallnet import SmallNet  # noqa: E402
 
 PAD = sf18.PSQ_DIMS
@@ -117,7 +119,7 @@ class Student(SmallNet):
         net = base.copy()
         entries = {}
         if self.tiers is not None:
-            from nnuec.quant import QTensor
+            from compression_core.quantization import QTensor
             ft = np.clip(np.round(self._ft_weights().numpy()), -32768, 32767).astype(np.int16)
             entries["ft.psq.tier"] = self.tier_of_row.astype(np.uint8)
             for t, (_, sch) in enumerate(self.tiers):
@@ -222,7 +224,7 @@ def main():
     base = sf18.load(a.net)
     tiers = tier_of_row = None
     if a.tiers:
-        from nnuec import mixed
+        from compression_core import mixed_precision as mixed
         tiers = [(float(x.split(":")[0]), x.split(":")[1]) for x in a.tiers.split(",")]
         tier_of_row = mixed.assign_tiers(np.load(a.usage).astype(np.float64), tiers)
     m = Student(base.t, a.scheme, a.group, tiers=tiers, tier_of_row=tier_of_row)

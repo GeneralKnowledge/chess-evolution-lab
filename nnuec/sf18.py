@@ -28,7 +28,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from . import leb128
+from compression_core.packing import leb128
 
 VERSION = 0x7AF32F20
 MAGIC = b"COMPRESSED_LEB128"

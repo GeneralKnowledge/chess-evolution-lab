@@ -28,7 +28,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT)
-from pcl import lab as pcl  # noqa: E402
+from evolution_core.populations import lab as pcl  # noqa: E402
 
 SF = os.environ.get("PCL_SF", "/tmp/sf18/src/stockfish")
 NET = os.environ.get("PCL_NET", "/tmp/nets/nn-37f18f62d772.nnue")
@@ -89,7 +89,8 @@ def _net_for(spec):
     meta = os.path.join(wd, "build.json")
     if not os.path.exists(meta):
         from e1 import evo
-        from nnuec import pack, sf18
+        from compression_core.packing import nqc1 as pack
+        from nnuec import sf18
         from e1.variants import from_container
         prob = evo.Problem(NET, os.path.join(CLW, "usage_small_calib.npy"), spec["datasets"].get("search_positions") or
                            os.path.join(CLW, "positions-search.tsv"), os.path.join(CLW, "sens-ternary.npz"))
@@ -183,7 +184,7 @@ def hand_layouts():
     from e1 import evo
     prob = evo.Problem(NET, os.path.join(CLW, "usage_small_calib.npy"), os.path.join(CLW, "positions-search.tsv"),
                        os.path.join(CLW, "sens-ternary.npz"))
-    from nnuec import pack
+    from compression_core.packing import nqc1 as pack
     g0 = lambda c: {"cuts": [round(c, 4), round(min(c + 0.3, 0.999), 4)], "schemes": ["int8", "int4", "ternary"],
                     "group": 64, "psqt": "int8", "imp": "impact", "floor": {"peak_q": 0.9, "tier": 1}}
     size = lambda g: pack.size_report(prob.build(g)[1])["packed_xz_bytes"]

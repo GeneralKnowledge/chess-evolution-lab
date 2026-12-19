@@ -22,7 +22,11 @@ import numpy as np
 import torch
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from nnuec import evolve, mixed, pack, quant, sf18  # noqa: E402
+from evolution_core.populations import nsga2 as evolve  # noqa: E402
+from compression_core import mixed_precision as mixed  # noqa: E402
+from compression_core.packing import nqc1 as pack  # noqa: E402
+from compression_core import quantization as quant  # noqa: E402
+from nnuec import sf18  # noqa: E402
 from e1b.smallnet import SmallNet, batch_features  # noqa: E402
 
 SCHEMES = ["int8", "int6", "int5", "int4", "int3", "ternary", "binary", "zero"]

@@ -23,7 +23,8 @@ import numpy as np
 import torch
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from nnuec import quant, sf18  # noqa: E402
+from compression_core import quantization as quant  # noqa: E402
+from nnuec import sf18  # noqa: E402
 from e1b.smallnet import SmallNet  # noqa: E402
 
 

@@ -7,7 +7,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 W="${CHESSLAB_HOME:-$HOME/chesslab-work}"
 ARCH="${SF_ARCH:-native}"
 mkdir -p "$W" && cd "$W"
-python3 -c "import numpy, chess" 2>/dev/null || pip install --quiet numpy chess
+python3 -c "import numpy, chess, evolution_core, compression_core" 2>/dev/null || pip install --quiet -r "$HERE/requirements.txt"
 
 if [ ! -d sf18 ]; then
   git clone -q --depth 1 --branch sf_18 https://github.com/official-stockfish/Stockfish.git sf18

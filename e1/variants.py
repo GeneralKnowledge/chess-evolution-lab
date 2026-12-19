@@ -1,7 +1,7 @@
 """E1 variant definitions and builder: Stockfish 18 net + spec -> fake-quantised net + size report.
 
 A spec maps a tensor class to a quantiser setting. Fake quantisation: weights are
-quantised by nnuec.quant, dequantised and rounded back onto Stockfish's integer
+quantised by compression_core.quantization, dequantised and rounded back onto Stockfish's integer
 grid, so the unmodified Stockfish runtime plays with exactly the information the
 packed container holds. Sizes are measured on the real packed container.
 
@@ -18,7 +18,10 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from nnuec import mixed, pack, quant, sf18  # noqa: E402
+from compression_core import mixed_precision as mixed  # noqa: E402
+from compression_core.packing import nqc1 as pack  # noqa: E402
+from compression_core import quantization as quant  # noqa: E402
+from nnuec import sf18  # noqa: E402
 
 GRID = {"ft.psq": np.int16, "ft.threat": np.int8, "ft.psqt": np.int32,
         "ft.threat_psqt": np.int32, "dense": np.int8}
