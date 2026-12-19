@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-19T20:39:36Z",
- "models": 34,
- "observations": 30,
+ "generated_at": "2026-12-19T20:55:48Z",
+ "models": 48,
+ "observations": 64,
  "boards": [
   {
    "reference": "sf18-small/K0",
@@ -178,29 +178,140 @@
      "opponents": "sf18-small/K0"
     },
     {
-     "model": "e1c/evo-activity@1.50MB",
-     "label": "evo-activity finalist @1.50 MB",
-     "size": 1500000,
-     "size_exact": false,
+     "model": "e1/cand-398",
+     "label": "hand layout #398 @1.50 MB",
+     "size": 1499388,
+     "size_exact": true,
      "params": 3063808,
-     "method": "evolved mixed precision",
-     "allocation": "evo-activity",
+     "method": "hand layout (sensitivity tiers)",
+     "allocation": "hand-sensitivity",
      "training": "ptq",
      "history": [
       "original SF18 small net",
-      "evolutionary bit allocation (activity ranking)"
+      "hand-sensitivity"
      ],
      "stage": "confirmation",
      "seeds": [
       100001,
       100002
      ],
-     "elo": -26,
-     "err": 19.0,
-     "lo": -45,
-     "hi": -7,
-     "pairs": null,
-     "summary_only": true,
+     "elo": -18.69,
+     "err": 20.59,
+     "lo": -39.28,
+     "hi": 1.9,
+     "pairs": 400,
+     "summary_only": false,
+     "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+     "frontier": "frontier",
+     "frontier_label": "Pareto-optimal",
+     "dominated_by": null,
+     "evidence": "fresh seeds (confirmation)",
+     "verdict": "",
+     "claims": [],
+     "by_stage": {
+      "screening": {
+       "elo": -26.11,
+       "err": 44.73,
+       "seeds": [
+        11
+       ]
+      },
+      "confirmation": {
+       "elo": -18.69,
+       "err": 20.59,
+       "seeds": [
+        100001,
+        100002
+       ]
+      },
+      "final": null
+     },
+     "opponents": "sf18-small/K0"
+    },
+    {
+     "model": "e1/cand-275",
+     "label": "evo-sensitivity #275 @1.50 MB",
+     "size": 1495680,
+     "size_exact": true,
+     "params": 3063808,
+     "method": "evolved mixed precision",
+     "allocation": "evo-sensitivity",
+     "training": "ptq",
+     "history": [
+      "original SF18 small net",
+      "evo-sensitivity"
+     ],
+     "stage": "confirmation",
+     "seeds": [
+      100001,
+      100002
+     ],
+     "elo": -35.3,
+     "err": 18.83,
+     "lo": -54.13,
+     "hi": -16.47,
+     "pairs": 400,
+     "summary_only": false,
+     "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+     "frontier": "tied",
+     "frontier_label": "tied (not significant)",
+     "dominated_by": "e1/cand-175",
+     "evidence": "fresh seeds (confirmation)",
+     "verdict": "inconclusive",
+     "claims": [
+      {
+       "protocol": "e1-confirm",
+       "claim": "primary-1.50MB",
+       "verdict": "inconclusive",
+       "label": "no difference demonstrated",
+       "family": "primary",
+       "vs": "sf18-small/K0"
+      }
+     ],
+     "by_stage": {
+      "screening": {
+       "elo": -33.11,
+       "err": 37.37,
+       "seeds": [
+        11
+       ]
+      },
+      "confirmation": {
+       "elo": -35.3,
+       "err": 18.83,
+       "seeds": [
+        100001,
+        100002
+       ]
+      },
+      "final": null
+     },
+     "opponents": "sf18-small/K0"
+    },
+    {
+     "model": "e1/cand-175",
+     "label": "evo-activity #175 @1.50 MB",
+     "size": 1472588,
+     "size_exact": true,
+     "params": 3063808,
+     "method": "evolved mixed precision",
+     "allocation": "evo-activity",
+     "training": "ptq",
+     "history": [
+      "original SF18 small net",
+      "evo-activity"
+     ],
+     "stage": "confirmation",
+     "seeds": [
+      100001,
+      100002
+     ],
+     "elo": -26.11,
+     "err": 19.26,
+     "lo": -45.36,
+     "hi": -6.85,
+     "pairs": 400,
+     "summary_only": false,
      "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
      "frontier": "frontier",
      "frontier_label": "Pareto-optimal",
@@ -218,64 +329,16 @@
       }
      ],
      "by_stage": {
-      "screening": null,
-      "confirmation": {
-       "elo": -26,
-       "err": 19.0,
+      "screening": {
+       "elo": -38.37,
+       "err": 40.55,
        "seeds": [
-        100001,
-        100002
+        11
        ]
       },
-      "final": null
-     },
-     "opponents": "sf18-small/K0"
-    },
-    {
-     "model": "e1c/evo-sensitivity@1.50MB",
-     "label": "evo-sensitivity finalist @1.50 MB",
-     "size": 1500000,
-     "size_exact": false,
-     "params": 3063808,
-     "method": "evolved mixed precision",
-     "allocation": "evo-sensitivity",
-     "training": "ptq",
-     "history": [
-      "original SF18 small net",
-      "evolutionary bit allocation (sensitivity ranking)"
-     ],
-     "stage": "confirmation",
-     "seeds": [
-      100001,
-      100002
-     ],
-     "elo": -35,
-     "err": 19.0,
-     "lo": -54,
-     "hi": -16,
-     "pairs": null,
-     "summary_only": true,
-     "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
-     "frontier": "tied",
-     "frontier_label": "tied (not significant)",
-     "dominated_by": "e1c/evo-activity@1.50MB",
-     "evidence": "fresh seeds (confirmation)",
-     "verdict": "inconclusive",
-     "claims": [
-      {
-       "protocol": "e1-confirm",
-       "claim": "primary-1.50MB",
-       "verdict": "inconclusive",
-       "label": "no difference demonstrated",
-       "family": "primary",
-       "vs": "sf18-small/K0"
-      }
-     ],
-     "by_stage": {
-      "screening": null,
       "confirmation": {
-       "elo": -35,
-       "err": 19.0,
+       "elo": -26.11,
+       "err": 19.26,
        "seeds": [
         100001,
         100002
@@ -310,7 +373,7 @@
      "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
      "frontier": "tied",
      "frontier_label": "tied (not significant)",
-     "dominated_by": "e1c/evo-sensitivity@1.25MB",
+     "dominated_by": "e1/cand-397",
      "evidence": "screening only",
      "verdict": "",
      "claims": [],
@@ -328,50 +391,47 @@
      "opponents": "sf18-small/K0"
     },
     {
-     "model": "e1c/evo-activity@1.25MB",
-     "label": "evo-activity finalist @1.25 MB",
-     "size": 1250000,
-     "size_exact": false,
+     "model": "e1/cand-397",
+     "label": "hand layout #397 @1.25 MB",
+     "size": 1249108,
+     "size_exact": true,
      "params": 3063808,
-     "method": "evolved mixed precision",
-     "allocation": "evo-activity",
+     "method": "hand layout (sensitivity tiers)",
+     "allocation": "hand-sensitivity",
      "training": "ptq",
      "history": [
       "original SF18 small net",
-      "evolutionary bit allocation (activity ranking)"
+      "hand-sensitivity"
      ],
      "stage": "confirmation",
      "seeds": [
       100001,
       100002
      ],
-     "elo": -49,
-     "err": 19.0,
-     "lo": -68,
-     "hi": -30,
-     "pairs": null,
-     "summary_only": true,
+     "elo": -27.85,
+     "err": 19.51,
+     "lo": -47.37,
+     "hi": -8.34,
+     "pairs": 400,
+     "summary_only": false,
      "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
-     "frontier": "tied",
-     "frontier_label": "tied (not significant)",
-     "dominated_by": "e1c/evo-sensitivity@1.25MB",
+     "frontier": "frontier",
+     "frontier_label": "Pareto-optimal",
+     "dominated_by": null,
      "evidence": "fresh seeds (confirmation)",
-     "verdict": "inconclusive",
-     "claims": [
-      {
-       "protocol": "e1-confirm",
-       "claim": "primary-1.25MB",
-       "verdict": "inconclusive",
-       "label": "no difference demonstrated",
-       "family": "primary",
-       "vs": "sf18-small/K0"
-      }
-     ],
+     "verdict": "",
+     "claims": [],
      "by_stage": {
-      "screening": null,
+      "screening": {
+       "elo": -41.89,
+       "err": 38.04,
+       "seeds": [
+        11
+       ]
+      },
       "confirmation": {
-       "elo": -49,
-       "err": 19.0,
+       "elo": -27.85,
+       "err": 19.51,
        "seeds": [
         100001,
         100002
@@ -382,29 +442,29 @@
      "opponents": "sf18-small/K0"
     },
     {
-     "model": "e1c/evo-sensitivity@1.25MB",
-     "label": "evo-sensitivity finalist @1.25 MB",
-     "size": 1250000,
-     "size_exact": false,
+     "model": "e1/cand-348",
+     "label": "evo-sensitivity #348 @1.25 MB",
+     "size": 1232692,
+     "size_exact": true,
      "params": 3063808,
      "method": "evolved mixed precision",
      "allocation": "evo-sensitivity",
      "training": "ptq",
      "history": [
       "original SF18 small net",
-      "evolutionary bit allocation (sensitivity ranking)"
+      "evo-sensitivity"
      ],
      "stage": "confirmation",
      "seeds": [
       100001,
       100002
      ],
-     "elo": -29,
-     "err": 19.0,
-     "lo": -48,
-     "hi": -10,
-     "pairs": null,
-     "summary_only": true,
+     "elo": -28.73,
+     "err": 18.66,
+     "lo": -47.39,
+     "hi": -10.07,
+     "pairs": 400,
+     "summary_only": false,
      "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
      "frontier": "frontier",
      "frontier_label": "Pareto-optimal",
@@ -422,10 +482,128 @@
       }
      ],
      "by_stage": {
-      "screening": null,
+      "screening": {
+       "elo": -0.0,
+       "err": 39.28,
+       "seeds": [
+        11
+       ]
+      },
       "confirmation": {
-       "elo": -29,
-       "err": 19.0,
+       "elo": -28.73,
+       "err": 18.66,
+       "seeds": [
+        100001,
+        100002
+       ]
+      },
+      "final": null
+     },
+     "opponents": "sf18-small/K0"
+    },
+    {
+     "model": "e1/cand-151",
+     "label": "evo-activity #151 @1.25 MB",
+     "size": 1228820,
+     "size_exact": true,
+     "params": 3063808,
+     "method": "evolved mixed precision",
+     "allocation": "evo-activity",
+     "training": "ptq",
+     "history": [
+      "original SF18 small net",
+      "evo-activity"
+     ],
+     "stage": "confirmation",
+     "seeds": [
+      100001,
+      100002
+     ],
+     "elo": -48.52,
+     "err": 19.28,
+     "lo": -67.8,
+     "hi": -29.24,
+     "pairs": 400,
+     "summary_only": false,
+     "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+     "frontier": "frontier",
+     "frontier_label": "Pareto-optimal",
+     "dominated_by": null,
+     "evidence": "fresh seeds (confirmation)",
+     "verdict": "inconclusive",
+     "claims": [
+      {
+       "protocol": "e1-confirm",
+       "claim": "primary-1.25MB",
+       "verdict": "inconclusive",
+       "label": "no difference demonstrated",
+       "family": "primary",
+       "vs": "sf18-small/K0"
+      }
+     ],
+     "by_stage": {
+      "screening": {
+       "elo": -83.2,
+       "err": 42.72,
+       "seeds": [
+        11
+       ]
+      },
+      "confirmation": {
+       "elo": -48.52,
+       "err": 19.28,
+       "seeds": [
+        100001,
+        100002
+       ]
+      },
+      "final": null
+     },
+     "opponents": "sf18-small/K0"
+    },
+    {
+     "model": "e1/cand-400",
+     "label": "Q5 (fixed QAT reference) #400 @1.25 MB",
+     "size": 1127728,
+     "size_exact": true,
+     "params": 3063808,
+     "method": "QAT distillation (fixed Q5)",
+     "allocation": "reference",
+     "training": "qat-distill",
+     "history": [
+      "original SF18 small net",
+      "QAT distillation v2 (Q5, 95% int8 / 5% ternary)",
+      "entered unchanged as the 1.25 MB reference finalist"
+     ],
+     "stage": "confirmation",
+     "seeds": [
+      100001,
+      100002
+     ],
+     "elo": -72.25,
+     "err": 20.07,
+     "lo": -92.31,
+     "hi": -52.18,
+     "pairs": 400,
+     "summary_only": false,
+     "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+     "frontier": "tied",
+     "frontier_label": "tied (not significant)",
+     "dominated_by": "e1/cand-324",
+     "evidence": "fresh seeds (confirmation)",
+     "verdict": "",
+     "claims": [],
+     "by_stage": {
+      "screening": {
+       "elo": -38.37,
+       "err": 40.55,
+       "seeds": [
+        11
+       ]
+      },
+      "confirmation": {
+       "elo": -72.25,
+       "err": 20.07,
        "seeds": [
         100001,
         100002
@@ -503,7 +681,7 @@
      "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
      "frontier": "dominated",
      "frontier_label": "dominated",
-     "dominated_by": "e1c/evo-sensitivity@1.00MB",
+     "dominated_by": "e1/cand-324",
      "evidence": "screening only",
      "verdict": "",
      "claims": [],
@@ -521,41 +699,47 @@
      "opponents": "sf18-small/K0"
     },
     {
-     "model": "e1c/evo-activity@1.00MB",
-     "label": "evo-activity finalist @1.00 MB",
-     "size": 1000000,
-     "size_exact": false,
+     "model": "e1/cand-396",
+     "label": "hand layout #396 @1.00 MB",
+     "size": 999020,
+     "size_exact": true,
      "params": 3063808,
-     "method": "evolved mixed precision",
-     "allocation": "evo-activity",
+     "method": "hand layout (sensitivity tiers)",
+     "allocation": "hand-sensitivity",
      "training": "ptq",
      "history": [
       "original SF18 small net",
-      "evolutionary bit allocation (activity ranking)"
+      "hand-sensitivity"
      ],
      "stage": "confirmation",
      "seeds": [
       100001,
       100002
      ],
-     "elo": -118,
-     "err": 21.0,
-     "lo": -139,
-     "hi": -97,
-     "pairs": null,
-     "summary_only": true,
+     "elo": -114.74,
+     "err": 20.84,
+     "lo": -135.59,
+     "hi": -93.9,
+     "pairs": 400,
+     "summary_only": false,
      "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
      "frontier": "dominated",
      "frontier_label": "dominated",
-     "dominated_by": "e1c/evo-sensitivity@1.00MB",
+     "dominated_by": "e1/cand-324",
      "evidence": "fresh seeds (confirmation)",
      "verdict": "",
      "claims": [],
      "by_stage": {
-      "screening": null,
+      "screening": {
+       "elo": -74.06,
+       "err": 41.82,
+       "seeds": [
+        11
+       ]
+      },
       "confirmation": {
-       "elo": -118,
-       "err": 21.0,
+       "elo": -114.74,
+       "err": 20.84,
        "seeds": [
         100001,
         100002
@@ -566,29 +750,80 @@
      "opponents": "sf18-small/K0"
     },
     {
-     "model": "e1c/evo-sensitivity@1.00MB",
-     "label": "evo-sensitivity finalist @1.00 MB",
-     "size": 1000000,
-     "size_exact": false,
+     "model": "e1/cand-26",
+     "label": "evo-activity #26 @1.00 MB",
+     "size": 998640,
+     "size_exact": true,
      "params": 3063808,
      "method": "evolved mixed precision",
-     "allocation": "evo-sensitivity",
+     "allocation": "evo-activity",
      "training": "ptq",
      "history": [
       "original SF18 small net",
-      "evolutionary bit allocation (sensitivity ranking)"
+      "evo-activity"
      ],
      "stage": "confirmation",
      "seeds": [
       100001,
       100002
      ],
-     "elo": -69,
-     "err": 20.0,
-     "lo": -89,
-     "hi": -49,
-     "pairs": null,
-     "summary_only": true,
+     "elo": -117.65,
+     "err": 21.09,
+     "lo": -138.74,
+     "hi": -96.56,
+     "pairs": 400,
+     "summary_only": false,
+     "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+     "frontier": "dominated",
+     "frontier_label": "dominated",
+     "dominated_by": "e1/cand-324",
+     "evidence": "fresh seeds (confirmation)",
+     "verdict": "",
+     "claims": [],
+     "by_stage": {
+      "screening": {
+       "elo": -94.32,
+       "err": 40.82,
+       "seeds": [
+        11
+       ]
+      },
+      "confirmation": {
+       "elo": -117.65,
+       "err": 21.09,
+       "seeds": [
+        100001,
+        100002
+       ]
+      },
+      "final": null
+     },
+     "opponents": "sf18-small/K0"
+    },
+    {
+     "model": "e1/cand-324",
+     "label": "evo-sensitivity #324 @1.00 MB",
+     "size": 989096,
+     "size_exact": true,
+     "params": 3063808,
+     "method": "evolved mixed precision",
+     "allocation": "evo-sensitivity",
+     "training": "ptq",
+     "history": [
+      "original SF18 small net",
+      "evo-sensitivity"
+     ],
+     "stage": "confirmation",
+     "seeds": [
+      100001,
+      100002
+     ],
+     "elo": -68.63,
+     "err": 19.55,
+     "lo": -88.18,
+     "hi": -49.08,
+     "pairs": 400,
+     "summary_only": false,
      "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
      "frontier": "frontier",
      "frontier_label": "Pareto-optimal",
@@ -600,16 +835,22 @@
        "protocol": "e1-confirm",
        "claim": "primary-1.00MB",
        "verdict": "superiority",
-       "label": "e1c/evo-sensitivity@1.00MB confirmed better",
+       "label": "e1/cand-324 confirmed better",
        "family": "primary",
        "vs": "sf18-small/K0"
       }
      ],
      "by_stage": {
-      "screening": null,
+      "screening": {
+       "elo": -79.53,
+       "err": 39.61,
+       "seeds": [
+        11
+       ]
+      },
       "confirmation": {
-       "elo": -69,
-       "err": 20.0,
+       "elo": -68.63,
+       "err": 19.55,
        "seeds": [
         100001,
         100002
@@ -685,9 +926,9 @@
      "pairs": 150,
      "summary_only": false,
      "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
-     "frontier": "frontier",
-     "frontier_label": "Pareto-optimal",
-     "dominated_by": null,
+     "frontier": "tied",
+     "frontier_label": "tied (not significant)",
+     "dominated_by": "e1/cand-399",
      "evidence": "screening only",
      "verdict": "",
      "claims": [],
@@ -700,6 +941,58 @@
        ]
       },
       "confirmation": null,
+      "final": null
+     },
+     "opponents": "sf18-small/K0"
+    },
+    {
+     "model": "e1/cand-399",
+     "label": "Q4 (fixed QAT reference) #399 @1.00 MB",
+     "size": 946632,
+     "size_exact": true,
+     "params": 3063808,
+     "method": "QAT distillation (fixed Q4)",
+     "allocation": "reference",
+     "training": "qat-distill",
+     "history": [
+      "original SF18 small net",
+      "QAT distillation v2 (Q4, 90% int8 / 10% ternary)",
+      "entered unchanged as the 1 MB reference finalist"
+     ],
+     "stage": "confirmation",
+     "seeds": [
+      100001,
+      100002
+     ],
+     "elo": -102.78,
+     "err": 20.73,
+     "lo": -123.52,
+     "hi": -82.05,
+     "pairs": 400,
+     "summary_only": false,
+     "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+     "frontier": "frontier",
+     "frontier_label": "Pareto-optimal",
+     "dominated_by": null,
+     "evidence": "fresh seeds (confirmation)",
+     "verdict": "",
+     "claims": [],
+     "by_stage": {
+      "screening": {
+       "elo": -119.11,
+       "err": 40.02,
+       "seeds": [
+        11
+       ]
+      },
+      "confirmation": {
+       "elo": -102.78,
+       "err": 20.73,
+       "seeds": [
+        100001,
+        100002
+       ]
+      },
       "final": null
      },
      "opponents": "sf18-small/K0"
@@ -858,7 +1151,7 @@
      "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
      "frontier": "dominated",
      "frontier_label": "dominated",
-     "dominated_by": "e1c/evo-sensitivity@0.75MB",
+     "dominated_by": "e1/cand-200",
      "evidence": "screening only",
      "verdict": "",
      "claims": [],
@@ -876,41 +1169,47 @@
      "opponents": "sf18-small/K0"
     },
     {
-     "model": "e1c/evo-activity@0.75MB",
-     "label": "evo-activity finalist @0.75 MB",
-     "size": 750000,
-     "size_exact": false,
+     "model": "e1/cand-395",
+     "label": "hand layout #395 @0.75 MB",
+     "size": 749440,
+     "size_exact": true,
      "params": 3063808,
-     "method": "evolved mixed precision",
-     "allocation": "evo-activity",
+     "method": "hand layout (sensitivity tiers)",
+     "allocation": "hand-sensitivity",
      "training": "ptq",
      "history": [
       "original SF18 small net",
-      "evolutionary bit allocation (activity ranking)"
+      "hand-sensitivity"
      ],
      "stage": "confirmation",
      "seeds": [
       100001,
       100002
      ],
-     "elo": -235,
-     "err": 26.0,
-     "lo": -261,
-     "hi": -209,
-     "pairs": null,
-     "summary_only": true,
+     "elo": -461.38,
+     "err": 44.89,
+     "lo": -506.28,
+     "hi": -416.49,
+     "pairs": 400,
+     "summary_only": false,
      "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
      "frontier": "dominated",
      "frontier_label": "dominated",
-     "dominated_by": "e1c/evo-sensitivity@0.75MB",
+     "dominated_by": "e1/cand-101",
      "evidence": "fresh seeds (confirmation)",
      "verdict": "",
      "claims": [],
      "by_stage": {
-      "screening": null,
+      "screening": {
+       "elo": -589.51,
+       "err": 142.37,
+       "seeds": [
+        11
+       ]
+      },
       "confirmation": {
-       "elo": -235,
-       "err": 26.0,
+       "elo": -461.38,
+       "err": 44.89,
        "seeds": [
         100001,
         100002
@@ -921,29 +1220,80 @@
      "opponents": "sf18-small/K0"
     },
     {
-     "model": "e1c/evo-sensitivity@0.75MB",
-     "label": "evo-sensitivity finalist @0.75 MB",
-     "size": 750000,
-     "size_exact": false,
+     "model": "e1/cand-101",
+     "label": "evo-activity #101 @0.75 MB",
+     "size": 741688,
+     "size_exact": true,
      "params": 3063808,
      "method": "evolved mixed precision",
-     "allocation": "evo-sensitivity",
+     "allocation": "evo-activity",
      "training": "ptq",
      "history": [
       "original SF18 small net",
-      "evolutionary bit allocation (sensitivity ranking)"
+      "evo-activity"
      ],
      "stage": "confirmation",
      "seeds": [
       100001,
       100002
      ],
-     "elo": -174,
-     "err": 23.0,
-     "lo": -197,
-     "hi": -151,
-     "pairs": null,
-     "summary_only": true,
+     "elo": -235.45,
+     "err": 26.18,
+     "lo": -261.63,
+     "hi": -209.26,
+     "pairs": 400,
+     "summary_only": false,
+     "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+     "frontier": "dominated",
+     "frontier_label": "dominated",
+     "dominated_by": "e1/cand-200",
+     "evidence": "fresh seeds (confirmation)",
+     "verdict": "",
+     "claims": [],
+     "by_stage": {
+      "screening": {
+       "elo": -205.04,
+       "err": 47.32,
+       "seeds": [
+        11
+       ]
+      },
+      "confirmation": {
+       "elo": -235.45,
+       "err": 26.18,
+       "seeds": [
+        100001,
+        100002
+       ]
+      },
+      "final": null
+     },
+     "opponents": "sf18-small/K0"
+    },
+    {
+     "model": "e1/cand-200",
+     "label": "evo-sensitivity #200 @0.75 MB",
+     "size": 732680,
+     "size_exact": true,
+     "params": 3063808,
+     "method": "evolved mixed precision",
+     "allocation": "evo-sensitivity",
+     "training": "ptq",
+     "history": [
+      "original SF18 small net",
+      "evo-sensitivity"
+     ],
+     "stage": "confirmation",
+     "seeds": [
+      100001,
+      100002
+     ],
+     "elo": -173.89,
+     "err": 22.86,
+     "lo": -196.75,
+     "hi": -151.02,
+     "pairs": 400,
+     "summary_only": false,
      "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
      "frontier": "frontier",
      "frontier_label": "Pareto-optimal",
@@ -955,16 +1305,22 @@
        "protocol": "e1-confirm",
        "claim": "primary-0.75MB",
        "verdict": "superiority",
-       "label": "e1c/evo-sensitivity@0.75MB confirmed better",
+       "label": "e1/cand-200 confirmed better",
        "family": "primary",
        "vs": "sf18-small/K0"
       }
      ],
      "by_stage": {
-      "screening": null,
+      "screening": {
+       "elo": -186.25,
+       "err": 46.15,
+       "seeds": [
+        11
+       ]
+      },
       "confirmation": {
-       "elo": -174,
-       "err": 23.0,
+       "elo": -173.89,
+       "err": 22.86,
        "seeds": [
         100001,
         100002
@@ -1402,11 +1758,11 @@
      "kind": "difference",
      "statement": "0.75 MB: evo-sensitivity finalist differs from evo-activity finalist",
      "verdict": "superiority",
-     "p": 0.0005728183886122668,
+     "p": 0.0005188567685198894,
      "detail": {
       "measure": "equal nodes",
       "b": {
-       "model": "e1c/evo-sensitivity@0.75MB",
+       "model": "e1/cand-200",
        "reference": "sf18-small/K0",
        "stage": "confirmation",
        "measure": "equal nodes",
@@ -1417,37 +1773,62 @@
        ],
        "per_seed": {
         "100001": {
-         "elo": -157,
-         "lo": "-inf",
-         "hi": "inf",
-         "err": "inf",
-         "pairs": null,
-         "method": "summary"
+         "elo": -156.6,
+         "lo": -187.897,
+         "hi": -125.303,
+         "err": 31.297,
+         "pairs": 200,
+         "method": "pentanomial",
+         "ptnml": [
+          71,
+          49,
+          65,
+          8,
+          7
+         ],
+         "score": 0.28875
         },
         "100002": {
-         "elo": -192,
-         "lo": "-inf",
-         "hi": "inf",
-         "err": "inf",
-         "pairs": null,
-         "method": "summary"
+         "elo": -192.009,
+         "lo": -225.586,
+         "hi": -158.432,
+         "err": 33.577,
+         "pairs": 200,
+         "method": "pentanomial",
+         "ptnml": [
+          90,
+          36,
+          62,
+          9,
+          3
+         ],
+         "score": 0.24875
         }
        },
        "pooled": {
-        "elo": -174,
-        "lo": -197,
-        "hi": -151,
-        "err": 23.0,
-        "pairs": null,
-        "method": "summary"
+        "elo": -173.887,
+        "lo": -196.751,
+        "hi": -151.023,
+        "err": 22.864,
+        "pairs": 400,
+        "method": "pentanomial",
+        "ptnml": [
+         161,
+         85,
+         127,
+         17,
+         10
+        ],
+        "score": 0.26875
        },
-       "summary_only": true,
+       "summary_only": false,
        "observations": [
-        "e1c-summary/evo-sensitivity/750000"
+        "e1conf/cand-200/s100001",
+        "e1conf/cand-200/s100002"
        ]
       },
       "a": {
-       "model": "e1c/evo-activity@0.75MB",
+       "model": "e1/cand-101",
        "reference": "sf18-small/K0",
        "stage": "confirmation",
        "measure": "equal nodes",
@@ -1458,88 +1839,108 @@
        ],
        "per_seed": {
         "100001": {
-         "elo": -266,
-         "lo": "-inf",
-         "hi": "inf",
-         "err": "inf",
-         "pairs": null,
-         "method": "summary"
+         "elo": -266.375,
+         "lo": -303.706,
+         "hi": -229.044,
+         "err": 37.331,
+         "pairs": 200,
+         "method": "pentanomial",
+         "ptnml": [
+          112,
+          39,
+          45,
+          3,
+          1
+         ],
+         "score": 0.1775
         },
         "100002": {
-         "elo": -207,
-         "lo": "-inf",
-         "hi": "inf",
-         "err": "inf",
-         "pairs": null,
-         "method": "summary"
+         "elo": -207.462,
+         "lo": -244.122,
+         "hi": -170.803,
+         "err": 36.66,
+         "pairs": 200,
+         "method": "pentanomial",
+         "ptnml": [
+          96,
+          42,
+          50,
+          4,
+          8
+         ],
+         "score": 0.2325
         }
        },
        "pooled": {
-        "elo": -235,
-        "lo": -261,
-        "hi": -209,
-        "err": 26.0,
-        "pairs": null,
-        "method": "summary"
+        "elo": -235.445,
+        "lo": -261.629,
+        "hi": -209.261,
+        "err": 26.184,
+        "pairs": 400,
+        "method": "pentanomial",
+        "ptnml": [
+         208,
+         81,
+         95,
+         7,
+         9
+        ],
+        "score": 0.205
        },
-       "summary_only": true,
+       "summary_only": false,
        "observations": [
-        "e1c-summary/evo-activity/750000"
+        "e1conf/cand-101/s100001",
+        "e1conf/cand-101/s100002"
        ]
       },
       "seed_heterogeneity": {
-       "q": 7.042,
-       "p": 0.008,
-       "exact": false
+       "q": 7.055,
+       "p": 0.0079,
+       "exact": true
       },
-      "diff": 61,
-      "threshold": 34.71,
-      "z": 3.444,
-      "p": 0.00057,
+      "diff": 61.56,
+      "threshold": 34.76,
+      "z": 3.471,
+      "p": 0.00052,
       "per_seed_diff": {
-       "100001": 109,
-       "100002": 15
+       "100001": 109.77,
+       "100002": 15.45
       },
       "method": "unpaired (independent errors combined); conservative if the openings were shared",
-      "winner": "e1c/evo-sensitivity@0.75MB",
-      "label": "e1c/evo-sensitivity@0.75MB confirmed better",
+      "winner": "e1/cand-200",
+      "label": "e1/cand-200 confirmed better",
       "family": "primary",
       "holm": {
-       "p_adj": 0.00229,
+       "p_adj": 0.00208,
        "survives": true,
        "family": "primary",
        "family_size": 4
       },
       "bh": {
-       "q": 0.00185,
+       "q": 0.00167,
        "survives": true
       }
      },
      "findings": [
       {
-       "level": "info",
+       "level": "pass",
        "check": "seed-consistency",
-       "text": "e1c/evo-sensitivity@0.75MB: per-seed counts not imported; only per-seed point values -157.0, -192.0"
-      },
-      {
-       "level": "info",
-       "check": "seed-consistency",
-       "text": "e1c/evo-activity@0.75MB: per-seed counts not imported; only per-seed point values -266.0, -207.0"
-      },
-      {
-       "level": "warn",
-       "check": "evidence",
-       "text": "summary-only figures (copied from a report); counts and opening-level pairing not available until the full results are imported"
+       "text": "e1/cand-200: per-seed Elo -156.6, -192.0; Cochran Q p=0.131"
       },
       {
        "level": "warn",
        "check": "seed-consistency",
-       "text": "per-seed differences +109.0, +15.0: Cochran Q p=0.008 (per-seed errors approximated from the pooled one, equal pairs per seed); the seeds agree on the sign but not on the size"
+       "text": "e1/cand-101: per-seed Elo -266.4, -207.5; Cochran Q p=0.027 (seeds disagree beyond chance)"
+      },
+      {
+       "level": "warn",
+       "check": "seed-consistency",
+       "text": "per-seed differences +109.8, +15.5: Cochran Q p=0.008; the seeds agree on the sign but not on the size"
       },
       {
        "level": "pass",
        "check": "threshold",
-       "text": "diff +61.0 > 34.7 and the same sign on all 2 seeds"
+       "text": "diff +61.6 > 34.8 and the same sign on all 2 seeds"
       },
       {
        "level": "info",
@@ -1549,7 +1950,7 @@
       {
        "level": "pass",
        "check": "multiple-comparisons",
-       "text": "survives Holm within the primary family of 4 claims (adjusted p 0.0023)"
+       "text": "survives Holm within the primary family of 4 claims (adjusted p 0.0021)"
       }
      ]
     },
@@ -1558,11 +1959,11 @@
      "kind": "difference",
      "statement": "1.00 MB: evo-sensitivity finalist differs from evo-activity finalist",
      "verdict": "superiority",
-     "p": 0.0009274309935158045,
+     "p": 0.0008359370385835806,
      "detail": {
       "measure": "equal nodes",
       "b": {
-       "model": "e1c/evo-sensitivity@1.00MB",
+       "model": "e1/cand-324",
        "reference": "sf18-small/K0",
        "stage": "confirmation",
        "measure": "equal nodes",
@@ -1573,37 +1974,62 @@
        ],
        "per_seed": {
         "100001": {
-         "elo": -81,
-         "lo": "-inf",
-         "hi": "inf",
-         "err": "inf",
-         "pairs": null,
-         "method": "summary"
+         "elo": -81.366,
+         "lo": -109.263,
+         "hi": -53.468,
+         "err": 27.897,
+         "pairs": 200,
+         "method": "pentanomial",
+         "ptnml": [
+          43,
+          48,
+          77,
+          22,
+          10
+         ],
+         "score": 0.385
         },
         "100002": {
-         "elo": -56,
-         "lo": "-inf",
-         "hi": "inf",
-         "err": "inf",
-         "pairs": null,
-         "method": "summary"
+         "elo": -56.071,
+         "lo": -83.509,
+         "hi": -28.634,
+         "err": 27.437,
+         "pairs": 200,
+         "method": "pentanomial",
+         "ptnml": [
+          40,
+          33,
+          90,
+          25,
+          12
+         ],
+         "score": 0.42
         }
        },
        "pooled": {
-        "elo": -69,
-        "lo": -89,
-        "hi": -49,
-        "err": 20.0,
-        "pairs": null,
-        "method": "summary"
+        "elo": -68.629,
+        "lo": -88.182,
+        "hi": -49.076,
+        "err": 19.553,
+        "pairs": 400,
+        "method": "pentanomial",
+        "ptnml": [
+         83,
+         81,
+         167,
+         47,
+         22
+        ],
+        "score": 0.4025
        },
-       "summary_only": true,
+       "summary_only": false,
        "observations": [
-        "e1c-summary/evo-sensitivity/1000000"
+        "e1conf/cand-324/s100001",
+        "e1conf/cand-324/s100002"
        ]
       },
       "a": {
-       "model": "e1c/evo-activity@1.00MB",
+       "model": "e1/cand-26",
        "reference": "sf18-small/K0",
        "stage": "confirmation",
        "measure": "equal nodes",
@@ -1614,88 +2040,108 @@
        ],
        "per_seed": {
         "100001": {
-         "elo": -116,
-         "lo": "-inf",
-         "hi": "inf",
-         "err": "inf",
-         "pairs": null,
-         "method": "summary"
+         "elo": -116.195,
+         "lo": -146.079,
+         "hi": -86.31,
+         "err": 29.885,
+         "pairs": 200,
+         "method": "pentanomial",
+         "ptnml": [
+          60,
+          41,
+          75,
+          16,
+          8
+         ],
+         "score": 0.33875
         },
         "100002": {
-         "elo": -119,
-         "lo": "-inf",
-         "hi": "inf",
-         "err": "inf",
-         "pairs": null,
-         "method": "summary"
+         "elo": -119.111,
+         "lo": -148.982,
+         "hi": -89.24,
+         "err": 29.871,
+         "pairs": 200,
+         "method": "pentanomial",
+         "ptnml": [
+          59,
+          47,
+          68,
+          19,
+          7
+         ],
+         "score": 0.335
         }
        },
        "pooled": {
-        "elo": -118,
-        "lo": -139,
-        "hi": -97,
-        "err": 21.0,
-        "pairs": null,
-        "method": "summary"
+        "elo": -117.651,
+        "lo": -138.743,
+        "hi": -96.558,
+        "err": 21.093,
+        "pairs": 400,
+        "method": "pentanomial",
+        "ptnml": [
+         119,
+         88,
+         143,
+         35,
+         15
+        ],
+        "score": 0.336875
        },
-       "summary_only": true,
+       "summary_only": false,
        "observations": [
-        "e1c-summary/evo-activity/1000000"
+        "e1conf/cand-26/s100001",
+        "e1conf/cand-26/s100002"
        ]
       },
       "seed_heterogeneity": {
-       "q": 0.895,
-       "p": 0.3441,
-       "exact": false
+       "q": 0.922,
+       "p": 0.337,
+       "exact": true
       },
-      "diff": 49,
-      "threshold": 29.0,
-      "z": 3.312,
-      "p": 0.00093,
+      "diff": 49.02,
+      "threshold": 28.76,
+      "z": 3.341,
+      "p": 0.00084,
       "per_seed_diff": {
-       "100001": 35,
-       "100002": 63
+       "100001": 34.83,
+       "100002": 63.04
       },
       "method": "unpaired (independent errors combined); conservative if the openings were shared",
-      "winner": "e1c/evo-sensitivity@1.00MB",
-      "label": "e1c/evo-sensitivity@1.00MB confirmed better",
+      "winner": "e1/cand-324",
+      "label": "e1/cand-324 confirmed better",
       "family": "primary",
       "holm": {
-       "p_adj": 0.00278,
+       "p_adj": 0.00251,
        "survives": true,
        "family": "primary",
        "family_size": 4
       },
       "bh": {
-       "q": 0.00185,
+       "q": 0.00167,
        "survives": true
       }
      },
      "findings": [
       {
-       "level": "info",
+       "level": "pass",
        "check": "seed-consistency",
-       "text": "e1c/evo-sensitivity@1.00MB: per-seed counts not imported; only per-seed point values -81.0, -56.0"
-      },
-      {
-       "level": "info",
-       "check": "seed-consistency",
-       "text": "e1c/evo-activity@1.00MB: per-seed counts not imported; only per-seed point values -116.0, -119.0"
-      },
-      {
-       "level": "warn",
-       "check": "evidence",
-       "text": "summary-only figures (copied from a report); counts and opening-level pairing not available until the full results are imported"
+       "text": "e1/cand-324: per-seed Elo -81.4, -56.1; Cochran Q p=0.205"
       },
       {
        "level": "pass",
        "check": "seed-consistency",
-       "text": "per-seed differences +35.0, +63.0: Cochran Q p=0.344 (per-seed errors approximated from the pooled one, equal pairs per seed)"
+       "text": "e1/cand-26: per-seed Elo -116.2, -119.1; Cochran Q p=0.892"
+      },
+      {
+       "level": "pass",
+       "check": "seed-consistency",
+       "text": "per-seed differences +34.8, +63.0: Cochran Q p=0.337"
       },
       {
        "level": "pass",
        "check": "threshold",
-       "text": "diff +49.0 > 29.0 and the same sign on all 2 seeds"
+       "text": "diff +49.0 > 28.8 and the same sign on all 2 seeds"
       },
       {
        "level": "info",
@@ -1705,7 +2151,7 @@
       {
        "level": "pass",
        "check": "multiple-comparisons",
-       "text": "survives Holm within the primary family of 4 claims (adjusted p 0.0028)"
+       "text": "survives Holm within the primary family of 4 claims (adjusted p 0.0025)"
       }
      ]
     },
@@ -1714,11 +2160,11 @@
      "kind": "difference",
      "statement": "1.25 MB: evo-sensitivity finalist differs from evo-activity finalist",
      "verdict": "inconclusive",
-     "p": 0.14460746252905238,
+     "p": 0.1482183115084862,
      "detail": {
       "measure": "equal nodes",
       "b": {
-       "model": "e1c/evo-sensitivity@1.25MB",
+       "model": "e1/cand-348",
        "reference": "sf18-small/K0",
        "stage": "confirmation",
        "measure": "equal nodes",
@@ -1729,37 +2175,62 @@
        ],
        "per_seed": {
         "100001": {
-         "elo": -30,
-         "lo": "-inf",
-         "hi": "inf",
-         "err": "inf",
-         "pairs": null,
-         "method": "summary"
+         "elo": -29.603,
+         "lo": -55.785,
+         "hi": -3.422,
+         "err": 26.182,
+         "pairs": 200,
+         "method": "pentanomial",
+         "ptnml": [
+          26,
+          43,
+          85,
+          31,
+          15
+         ],
+         "score": 0.4575
         },
         "100002": {
-         "elo": -28,
-         "lo": "-inf",
-         "hi": "inf",
-         "err": "inf",
-         "pairs": null,
-         "method": "summary"
+         "elo": -27.854,
+         "lo": -54.5,
+         "hi": -1.209,
+         "err": 26.645,
+         "pairs": 200,
+         "method": "pentanomial",
+         "ptnml": [
+          25,
+          49,
+          74,
+          37,
+          15
+         ],
+         "score": 0.46
         }
        },
        "pooled": {
-        "elo": -29,
-        "lo": -48,
-        "hi": -10,
-        "err": 19.0,
-        "pairs": null,
-        "method": "summary"
+        "elo": -28.729,
+        "lo": -47.388,
+        "hi": -10.069,
+        "err": 18.66,
+        "pairs": 400,
+        "method": "pentanomial",
+        "ptnml": [
+         51,
+         92,
+         159,
+         68,
+         30
+        ],
+        "score": 0.45875
        },
-       "summary_only": true,
+       "summary_only": false,
        "observations": [
-        "e1c-summary/evo-sensitivity/1250000"
+        "e1conf/cand-348/s100001",
+        "e1conf/cand-348/s100002"
        ]
       },
       "a": {
-       "model": "e1c/evo-activity@1.25MB",
+       "model": "e1/cand-151",
        "reference": "sf18-small/K0",
        "stage": "confirmation",
        "measure": "equal nodes",
@@ -1770,87 +2241,107 @@
        ],
        "per_seed": {
         "100001": {
-         "elo": -59,
-         "lo": "-inf",
-         "hi": "inf",
-         "err": "inf",
-         "pairs": null,
-         "method": "summary"
+         "elo": -58.749,
+         "lo": -86.089,
+         "hi": -31.409,
+         "err": 27.34,
+         "pairs": 200,
+         "method": "pentanomial",
+         "ptnml": [
+          36,
+          44,
+          85,
+          21,
+          14
+         ],
+         "score": 0.41625
         },
         "100002": {
-         "elo": -38,
-         "lo": "-inf",
-         "hi": "inf",
-         "err": "inf",
-         "pairs": null,
-         "method": "summary"
+         "elo": -38.373,
+         "lo": -65.586,
+         "hi": -11.16,
+         "err": 27.213,
+         "pairs": 200,
+         "method": "pentanomial",
+         "ptnml": [
+          33,
+          37,
+          86,
+          29,
+          15
+         ],
+         "score": 0.445
         }
        },
        "pooled": {
-        "elo": -49,
-        "lo": -68,
-        "hi": -30,
-        "err": 19.0,
-        "pairs": null,
-        "method": "summary"
+        "elo": -48.52,
+        "lo": -67.796,
+        "hi": -29.244,
+        "err": 19.276,
+        "pairs": 400,
+        "method": "pentanomial",
+        "ptnml": [
+         69,
+         81,
+         171,
+         50,
+         29
+        ],
+        "score": 0.430625
        },
-       "summary_only": true,
+       "summary_only": false,
        "observations": [
-        "e1c-summary/evo-activity/1250000"
+        "e1conf/cand-151/s100001",
+        "e1conf/cand-151/s100002"
        ]
       },
       "seed_heterogeneity": {
-       "q": 0.48,
-       "p": 0.4883,
-       "exact": false
+       "q": 0.462,
+       "p": 0.4966,
+       "exact": true
       },
-      "diff": 20,
-      "threshold": 26.87,
-      "z": 1.459,
-      "p": 0.14461,
+      "diff": 19.79,
+      "threshold": 26.83,
+      "z": 1.446,
+      "p": 0.14822,
       "per_seed_diff": {
-       "100001": 29,
-       "100002": 10
+       "100001": 29.15,
+       "100002": 10.52
       },
       "method": "unpaired (independent errors combined); conservative if the openings were shared",
       "label": "no difference demonstrated",
       "family": "primary",
       "holm": {
-       "p_adj": 0.28921,
+       "p_adj": 0.29644,
        "survives": false,
        "family": "primary",
        "family_size": 4
       },
       "bh": {
-       "q": 0.19281,
+       "q": 0.19762,
        "survives": false
       }
      },
      "findings": [
       {
-       "level": "info",
+       "level": "pass",
        "check": "seed-consistency",
-       "text": "e1c/evo-sensitivity@1.25MB: per-seed counts not imported; only per-seed point values -30.0, -28.0"
-      },
-      {
-       "level": "info",
-       "check": "seed-consistency",
-       "text": "e1c/evo-activity@1.25MB: per-seed counts not imported; only per-seed point values -59.0, -38.0"
-      },
-      {
-       "level": "warn",
-       "check": "evidence",
-       "text": "summary-only figures (copied from a report); counts and opening-level pairing not available until the full results are imported"
+       "text": "e1/cand-348: per-seed Elo -29.6, -27.9; Cochran Q p=0.927"
       },
       {
        "level": "pass",
        "check": "seed-consistency",
-       "text": "per-seed differences +29.0, +10.0: Cochran Q p=0.488 (per-seed errors approximated from the pooled one, equal pairs per seed)"
+       "text": "e1/cand-151: per-seed Elo -58.7, -38.4; Cochran Q p=0.301"
+      },
+      {
+       "level": "pass",
+       "check": "seed-consistency",
+       "text": "per-seed differences +29.1, +10.5: Cochran Q p=0.497"
       },
       {
        "level": "info",
        "check": "threshold",
-       "text": "|diff| 20.0 <= threshold 26.9"
+       "text": "|diff| 19.8 <= threshold 26.8"
       },
       {
        "level": "info",
@@ -1864,11 +2355,11 @@
      "kind": "difference",
      "statement": "1.50 MB: evo-sensitivity finalist differs from evo-activity finalist",
      "verdict": "inconclusive",
-     "p": 0.5115148436596126,
+     "p": 0.5035805368100985,
      "detail": {
       "measure": "equal nodes",
       "b": {
-       "model": "e1c/evo-sensitivity@1.50MB",
+       "model": "e1/cand-275",
        "reference": "sf18-small/K0",
        "stage": "confirmation",
        "measure": "equal nodes",
@@ -1879,37 +2370,62 @@
        ],
        "per_seed": {
         "100001": {
-         "elo": -51,
-         "lo": "-inf",
-         "hi": "inf",
-         "err": "inf",
-         "pairs": null,
-         "method": "summary"
+         "elo": -50.736,
+         "lo": -75.933,
+         "hi": -25.538,
+         "err": 25.198,
+         "pairs": 200,
+         "method": "pentanomial",
+         "ptnml": [
+          27,
+          49,
+          91,
+          21,
+          12
+         ],
+         "score": 0.4275
         },
         "100002": {
-         "elo": -20,
-         "lo": "-inf",
-         "hi": "inf",
-         "err": "inf",
-         "pairs": null,
-         "method": "summary"
+         "elo": -20.0,
+         "lo": -47.936,
+         "hi": 7.937,
+         "err": 27.937,
+         "pairs": 200,
+         "method": "pentanomial",
+         "ptnml": [
+          28,
+          43,
+          72,
+          38,
+          19
+         ],
+         "score": 0.47125
         }
        },
        "pooled": {
-        "elo": -35,
-        "lo": -54,
-        "hi": -16,
-        "err": 19.0,
-        "pairs": null,
-        "method": "summary"
+        "elo": -35.299,
+        "lo": -54.132,
+        "hi": -16.465,
+        "err": 18.833,
+        "pairs": 400,
+        "method": "pentanomial",
+        "ptnml": [
+         55,
+         92,
+         163,
+         59,
+         31
+        ],
+        "score": 0.449375
        },
-       "summary_only": true,
+       "summary_only": false,
        "observations": [
-        "e1c-summary/evo-sensitivity/1500000"
+        "e1conf/cand-275/s100001",
+        "e1conf/cand-275/s100002"
        ]
       },
       "a": {
-       "model": "e1c/evo-activity@1.50MB",
+       "model": "e1/cand-175",
        "reference": "sf18-small/K0",
        "stage": "confirmation",
        "measure": "equal nodes",
@@ -1920,87 +2436,107 @@
        ],
        "per_seed": {
         "100001": {
-         "elo": -43,
-         "lo": "-inf",
-         "hi": "inf",
-         "err": "inf",
-         "pairs": null,
-         "method": "summary"
+         "elo": -42.776,
+         "lo": -71.188,
+         "hi": -14.363,
+         "err": 28.413,
+         "pairs": 200,
+         "method": "pentanomial",
+         "ptnml": [
+          37,
+          39,
+          75,
+          34,
+          15
+         ],
+         "score": 0.43875
         },
         "100002": {
-         "elo": -10,
-         "lo": "-inf",
-         "hi": "inf",
-         "err": "inf",
-         "pairs": null,
-         "method": "summary"
+         "elo": -9.557,
+         "lo": -35.577,
+         "hi": 16.464,
+         "err": 26.021,
+         "pairs": 200,
+         "method": "pentanomial",
+         "ptnml": [
+          20,
+          43,
+          84,
+          34,
+          19
+         ],
+         "score": 0.48625
         }
        },
        "pooled": {
-        "elo": -26,
-        "lo": -45,
-        "hi": -7,
-        "err": 19.0,
-        "pairs": null,
-        "method": "summary"
+        "elo": -26.107,
+        "lo": -45.363,
+        "hi": -6.85,
+        "err": 19.257,
+        "pairs": 400,
+        "method": "pentanomial",
+        "ptnml": [
+         57,
+         82,
+         159,
+         68,
+         34
+        ],
+        "score": 0.4625
        },
-       "summary_only": true,
+       "summary_only": false,
        "observations": [
-        "e1c-summary/evo-activity/1500000"
+        "e1conf/cand-175/s100001",
+        "e1conf/cand-175/s100002"
        ]
       },
       "seed_heterogeneity": {
-       "q": 0.005,
-       "p": 0.9419,
-       "exact": false
+       "q": 0.008,
+       "p": 0.928,
+       "exact": true
       },
-      "diff": -9,
-      "threshold": 26.87,
-      "z": -0.656,
-      "p": 0.51151,
+      "diff": -9.19,
+      "threshold": 26.94,
+      "z": -0.669,
+      "p": 0.50358,
       "per_seed_diff": {
-       "100001": -8,
-       "100002": -10
+       "100001": -7.96,
+       "100002": -10.44
       },
       "method": "unpaired (independent errors combined); conservative if the openings were shared",
       "label": "no difference demonstrated",
       "family": "primary",
       "holm": {
-       "p_adj": 0.51151,
+       "p_adj": 0.50358,
        "survives": false,
        "family": "primary",
        "family_size": 4
       },
       "bh": {
-       "q": 0.51151,
+       "q": 0.50358,
        "survives": false
       }
      },
      "findings": [
       {
-       "level": "info",
+       "level": "pass",
        "check": "seed-consistency",
-       "text": "e1c/evo-sensitivity@1.50MB: per-seed counts not imported; only per-seed point values -51.0, -20.0"
-      },
-      {
-       "level": "info",
-       "check": "seed-consistency",
-       "text": "e1c/evo-activity@1.50MB: per-seed counts not imported; only per-seed point values -43.0, -10.0"
-      },
-      {
-       "level": "warn",
-       "check": "evidence",
-       "text": "summary-only figures (copied from a report); counts and opening-level pairing not available until the full results are imported"
+       "text": "e1/cand-275: per-seed Elo -50.7, -20.0; Cochran Q p=0.109"
       },
       {
        "level": "pass",
        "check": "seed-consistency",
-       "text": "per-seed differences -8.0, -10.0: Cochran Q p=0.942 (per-seed errors approximated from the pooled one, equal pairs per seed)"
+       "text": "e1/cand-175: per-seed Elo -42.8, -9.6; Cochran Q p=0.091"
+      },
+      {
+       "level": "pass",
+       "check": "seed-consistency",
+       "text": "per-seed differences -8.0, -10.4: Cochran Q p=0.928"
       },
       {
        "level": "info",
        "check": "threshold",
-       "text": "|diff| 9.0 <= threshold 26.9"
+       "text": "|diff| 9.2 <= threshold 26.9"
       },
       {
        "level": "info",
@@ -2442,6 +2978,418 @@
     "stop": "the first rung whose gate fails or stays inconclusive after its predeclared looks stops the ladder (no re-tuning against the same gate)"
    },
    "_path": "distill/n1a.json"
+  }
+ ],
+ "findings": [
+  {
+   "id": "e1-screening-rank-unreliable",
+   "title": "Screening rank does not predict confirmation rank (E1 compression)",
+   "kind": "methodological",
+   "statement": "Screening rankings are not reliable predictors of confirmation rankings for these compression configurations. Within budgets, 10 of 14 finalists changed rank between screening (seed 11, 100 pairs) and reserved-seed confirmation (seeds 100001-2, 400 pairs), and the screening leader stayed first at only 2 of 4 budgets.",
+   "consequence": "Model selection must be based on reserved-seed confirmation, never on screening rank. The observatory never shows a screening result as a verdict; ladder candidates are not promoted until they have their own reserved-seed confirmation.",
+   "scope": "E1 sensitivity/activity/hand/fixed-reference finalists at 0.75, 1, 1.25 and 1.5 MB, small SF18 net, 20k nodes, equal nodes",
+   "evidence": "chesslab results/e1-confirm.json @ 47c7319 (GeneralKnowledge/1060 claude/project-thread-r7kwmj)",
+   "decided_by": "Reuben Dennison (E1 review)",
+   "decided_at": "2026-12-19T20:53Z",
+   "check": {
+    "type": "rank_stability",
+    "reference": "sf18-small/K0",
+    "group_by": "compression.budget_bytes",
+    "models": [
+     "e1/cand-101",
+     "e1/cand-200",
+     "e1/cand-395",
+     "e1/cand-26",
+     "e1/cand-324",
+     "e1/cand-396",
+     "e1/cand-399",
+     "e1/cand-151",
+     "e1/cand-348",
+     "e1/cand-397",
+     "e1/cand-400",
+     "e1/cand-175",
+     "e1/cand-275",
+     "e1/cand-398"
+    ],
+    "expect": {
+     "rank_changed": 10,
+     "models": 14,
+     "groups": 4,
+     "leader_kept": 2
+    }
+   },
+   "computed": {
+    "rank_changed": 10,
+    "models": 14,
+    "groups": 4,
+    "leader_kept": 2
+   },
+   "rows": [
+    {
+     "group": 750000,
+     "model": "e1/cand-101",
+     "label": "evo-activity #101 @0.75 MB",
+     "screening_elo": -205.0,
+     "confirmation_elo": -235.4,
+     "screening_rank": 2,
+     "confirmation_rank": 2
+    },
+    {
+     "group": 750000,
+     "model": "e1/cand-200",
+     "label": "evo-sensitivity #200 @0.75 MB",
+     "screening_elo": -186.2,
+     "confirmation_elo": -173.9,
+     "screening_rank": 1,
+     "confirmation_rank": 1
+    },
+    {
+     "group": 750000,
+     "model": "e1/cand-395",
+     "label": "hand layout #395 @0.75 MB",
+     "screening_elo": -589.5,
+     "confirmation_elo": -461.4,
+     "screening_rank": 3,
+     "confirmation_rank": 3
+    },
+    {
+     "group": 1000000,
+     "model": "e1/cand-26",
+     "label": "evo-activity #26 @1.00 MB",
+     "screening_elo": -94.3,
+     "confirmation_elo": -117.7,
+     "screening_rank": 3,
+     "confirmation_rank": 4
+    },
+    {
+     "group": 1000000,
+     "model": "e1/cand-324",
+     "label": "evo-sensitivity #324 @1.00 MB",
+     "screening_elo": -79.5,
+     "confirmation_elo": -68.6,
+     "screening_rank": 2,
+     "confirmation_rank": 1
+    },
+    {
+     "group": 1000000,
+     "model": "e1/cand-396",
+     "label": "hand layout #396 @1.00 MB",
+     "screening_elo": -74.1,
+     "confirmation_elo": -114.7,
+     "screening_rank": 1,
+     "confirmation_rank": 3
+    },
+    {
+     "group": 1000000,
+     "model": "e1/cand-399",
+     "label": "Q4 (fixed QAT reference) #399 @1.00 MB",
+     "screening_elo": -119.1,
+     "confirmation_elo": -102.8,
+     "screening_rank": 4,
+     "confirmation_rank": 2
+    },
+    {
+     "group": 1250000,
+     "model": "e1/cand-151",
+     "label": "evo-activity #151 @1.25 MB",
+     "screening_elo": -83.2,
+     "confirmation_elo": -48.5,
+     "screening_rank": 4,
+     "confirmation_rank": 3
+    },
+    {
+     "group": 1250000,
+     "model": "e1/cand-348",
+     "label": "evo-sensitivity #348 @1.25 MB",
+     "screening_elo": -0.0,
+     "confirmation_elo": -28.7,
+     "screening_rank": 1,
+     "confirmation_rank": 2
+    },
+    {
+     "group": 1250000,
+     "model": "e1/cand-397",
+     "label": "hand layout #397 @1.25 MB",
+     "screening_elo": -41.9,
+     "confirmation_elo": -27.9,
+     "screening_rank": 3,
+     "confirmation_rank": 1
+    },
+    {
+     "group": 1250000,
+     "model": "e1/cand-400",
+     "label": "Q5 (fixed QAT reference) #400 @1.25 MB",
+     "screening_elo": -38.4,
+     "confirmation_elo": -72.2,
+     "screening_rank": 2,
+     "confirmation_rank": 4
+    },
+    {
+     "group": 1500000,
+     "model": "e1/cand-175",
+     "label": "evo-activity #175 @1.50 MB",
+     "screening_elo": -38.4,
+     "confirmation_elo": -26.1,
+     "screening_rank": 3,
+     "confirmation_rank": 2
+    },
+    {
+     "group": 1500000,
+     "model": "e1/cand-275",
+     "label": "evo-sensitivity #275 @1.50 MB",
+     "screening_elo": -33.1,
+     "confirmation_elo": -35.3,
+     "screening_rank": 2,
+     "confirmation_rank": 3
+    },
+    {
+     "group": 1500000,
+     "model": "e1/cand-398",
+     "label": "hand layout #398 @1.50 MB",
+     "screening_elo": -26.1,
+     "confirmation_elo": -18.7,
+     "screening_rank": 1,
+     "confirmation_rank": 1
+    }
+   ],
+   "missing": [],
+   "mismatch": {},
+   "status": "ok"
+  },
+  {
+   "id": "e1-fixed-q4-q5-negative",
+   "title": "Fixed Q4 and Q5 distilled nets: no demonstrated advantage (completed negative)",
+   "kind": "negative",
+   "statement": "The fixed QAT-distilled nets entered as reference finalists show no demonstrated advantage: Q4 (947 KB) scored -103 +/- 21 and Q5 (1.13 MB) -72 +/- 20 Elo against the original on reserved seeds. Neither is promoted. Recorded as a completed negative result.",
+   "consequence": "Neither is promoted; the fixed Q4/Q5 line is recorded as a completed negative. This says nothing about distillation toward the big-net teacher (D1), which tests a different hypothesis and stays open.",
+   "evidence": "chesslab results/e1-confirm.json @ 47c7319",
+   "decided_by": "Reuben Dennison (E1 review)",
+   "decided_at": "2026-12-19T20:53Z",
+   "check": {
+    "type": "estimates",
+    "reference": "sf18-small/K0",
+    "stage": "confirmation",
+    "models": [
+     "e1/cand-399",
+     "e1/cand-400"
+    ],
+    "expect": {
+     "models": 2
+    }
+   },
+   "computed": {
+    "models": 2
+   },
+   "rows": [
+    {
+     "model": "e1/cand-399",
+     "label": "Q4 (fixed QAT reference) #399 @1.00 MB",
+     "elo": -102.8,
+     "err": 20.7,
+     "lo": -123.5,
+     "hi": -82.1,
+     "pairs": 400
+    },
+    {
+     "model": "e1/cand-400",
+     "label": "Q5 (fixed QAT reference) #400 @1.25 MB",
+     "elo": -72.2,
+     "err": 20.1,
+     "lo": -92.3,
+     "hi": -52.2,
+     "pairs": 400
+    }
+   ],
+   "missing": [],
+   "mismatch": {},
+   "status": "ok"
+  },
+  {
+   "id": "e1-no-noninferior-finalist",
+   "title": "No E1 finalist is non-inferior within -20 Elo (descriptive)",
+   "kind": "descriptive",
+   "statement": "Descriptive only: the -20 Elo non-inferiority rule was declared for the ladder, not for E1. Even so, no E1 finalist passes it. The closest is the 1.5 MB hand layout at -19 +/- 21: its point estimate clears -20 but its lower bound does not. The strongest confirmed compressed finalist at 1.25 MB is the hand layout at -28 +/- 20, still below the original.",
+   "consequence": "The 1.5 MB result is encouraging as compression but is not evidence that compression improves playing strength; distillation (D1) remains the open strength-improvement experiment.",
+   "evidence": "chesslab results/e1-confirm.json @ 47c7319",
+   "decided_by": "Reuben Dennison (E1 review)",
+   "decided_at": "2026-12-19T20:53Z",
+   "check": {
+    "type": "noninferiority",
+    "reference": "sf18-small/K0",
+    "stage": "confirmation",
+    "margin": -20,
+    "models": [
+     "e1/cand-101",
+     "e1/cand-200",
+     "e1/cand-395",
+     "e1/cand-26",
+     "e1/cand-324",
+     "e1/cand-396",
+     "e1/cand-399",
+     "e1/cand-151",
+     "e1/cand-348",
+     "e1/cand-397",
+     "e1/cand-400",
+     "e1/cand-175",
+     "e1/cand-275",
+     "e1/cand-398"
+    ],
+    "expect": {
+     "models": 14,
+     "pass": 0,
+     "closest": "e1/cand-398"
+    }
+   },
+   "computed": {
+    "models": 14,
+    "pass": 0,
+    "closest": "e1/cand-398"
+   },
+   "rows": [
+    {
+     "model": "e1/cand-101",
+     "label": "evo-activity #101 @0.75 MB",
+     "elo": -235.4,
+     "err": 26.2,
+     "lo": -261.6,
+     "hi": -209.3,
+     "pairs": 400,
+     "passes": false
+    },
+    {
+     "model": "e1/cand-200",
+     "label": "evo-sensitivity #200 @0.75 MB",
+     "elo": -173.9,
+     "err": 22.9,
+     "lo": -196.8,
+     "hi": -151.0,
+     "pairs": 400,
+     "passes": false
+    },
+    {
+     "model": "e1/cand-395",
+     "label": "hand layout #395 @0.75 MB",
+     "elo": -461.4,
+     "err": 44.9,
+     "lo": -506.3,
+     "hi": -416.5,
+     "pairs": 400,
+     "passes": false
+    },
+    {
+     "model": "e1/cand-26",
+     "label": "evo-activity #26 @1.00 MB",
+     "elo": -117.7,
+     "err": 21.1,
+     "lo": -138.7,
+     "hi": -96.6,
+     "pairs": 400,
+     "passes": false
+    },
+    {
+     "model": "e1/cand-324",
+     "label": "evo-sensitivity #324 @1.00 MB",
+     "elo": -68.6,
+     "err": 19.6,
+     "lo": -88.2,
+     "hi": -49.1,
+     "pairs": 400,
+     "passes": false
+    },
+    {
+     "model": "e1/cand-396",
+     "label": "hand layout #396 @1.00 MB",
+     "elo": -114.7,
+     "err": 20.8,
+     "lo": -135.6,
+     "hi": -93.9,
+     "pairs": 400,
+     "passes": false
+    },
+    {
+     "model": "e1/cand-399",
+     "label": "Q4 (fixed QAT reference) #399 @1.00 MB",
+     "elo": -102.8,
+     "err": 20.7,
+     "lo": -123.5,
+     "hi": -82.1,
+     "pairs": 400,
+     "passes": false
+    },
+    {
+     "model": "e1/cand-151",
+     "label": "evo-activity #151 @1.25 MB",
+     "elo": -48.5,
+     "err": 19.3,
+     "lo": -67.8,
+     "hi": -29.2,
+     "pairs": 400,
+     "passes": false
+    },
+    {
+     "model": "e1/cand-348",
+     "label": "evo-sensitivity #348 @1.25 MB",
+     "elo": -28.7,
+     "err": 18.7,
+     "lo": -47.4,
+     "hi": -10.1,
+     "pairs": 400,
+     "passes": false
+    },
+    {
+     "model": "e1/cand-397",
+     "label": "hand layout #397 @1.25 MB",
+     "elo": -27.9,
+     "err": 19.5,
+     "lo": -47.4,
+     "hi": -8.3,
+     "pairs": 400,
+     "passes": false
+    },
+    {
+     "model": "e1/cand-400",
+     "label": "Q5 (fixed QAT reference) #400 @1.25 MB",
+     "elo": -72.2,
+     "err": 20.1,
+     "lo": -92.3,
+     "hi": -52.2,
+     "pairs": 400,
+     "passes": false
+    },
+    {
+     "model": "e1/cand-175",
+     "label": "evo-activity #175 @1.50 MB",
+     "elo": -26.1,
+     "err": 19.3,
+     "lo": -45.4,
+     "hi": -6.9,
+     "pairs": 400,
+     "passes": false
+    },
+    {
+     "model": "e1/cand-275",
+     "label": "evo-sensitivity #275 @1.50 MB",
+     "elo": -35.3,
+     "err": 18.8,
+     "lo": -54.1,
+     "hi": -16.5,
+     "pairs": 400,
+     "passes": false
+    },
+    {
+     "model": "e1/cand-398",
+     "label": "hand layout #398 @1.50 MB",
+     "elo": -18.7,
+     "err": 20.6,
+     "lo": -39.3,
+     "hi": 1.9,
+     "pairs": 400,
+     "passes": false
+    }
+   ],
+   "missing": [],
+   "mismatch": {},
+   "status": "ok"
   }
  ]
 }

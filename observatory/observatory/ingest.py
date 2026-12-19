@@ -174,6 +174,10 @@ def _iso(t):
 
 # --- chess lab: confirmation report (results/e1-confirm.json) -----------------------
 
+_E1_METHOD = {"evo-activity": "evolved mixed precision", "evo-sensitivity": "evolved mixed precision",
+              "hand-sensitivity": "hand layout (sensitivity tiers)", "reference": "fixed reference net"}
+
+
 def chesslab_confirm_report(path: str, commit: str | None = None) -> tuple[list[dict], list[dict]]:
     """The output of e1/confirm_report.py: per-seed match metrics for every finalist."""
     with open(path) as f:
@@ -186,7 +190,7 @@ def chesslab_confirm_report(path: str, commit: str | None = None) -> tuple[list[
             "domain": "chess", "family": "sf18-small-nnue", "size_bytes": c["bytes"],
             "size_kind": "packed container + xz (E1 size metric)", "size_exact": True,
             "arch": _ARCH["small"], "params": _PARAMS["small"],
-            "compression": {"method": "evolved mixed precision" if c["population"].startswith("evo") else c["population"],
+            "compression": {"method": _E1_METHOD.get(c["population"], c["population"]),
                             "allocation": c["population"], "budget_bytes": c["budget"]},
             "training": {"kind": "ptq", "history": ["original SF18 small net", c["population"]]},
             "sha256": c.get("net_sha256"),
@@ -216,7 +220,8 @@ def merge_models(existing: list[dict], new: list[dict]) -> list[dict]:
     for m in new:
         if m["id"] in by:
             for k, v in m.items():
-                by[m["id"]].setdefault(k, v)
+                if by[m["id"]].get(k) is None:  # fill gaps; hand edits win
+                    by[m["id"]][k] = v
         else:
             by[m["id"]] = m
             existing.append(m)

@@ -7,6 +7,7 @@ diffed and reviewed without the tool:
     registry/observations/*.jsonl   one match result per line (imported or hand-entered)
     registry/prereg/*.json          preregistered claims (frozen before the data)
     registry/distill/*.json         planned experiments (not run)
+    registry/findings/*.json        formal findings a person accepted, with recomputed checks
 
 The observatory only ever READS experiment outputs. Importers copy what they need
 into this registry; they never write into a lab's directories.
@@ -122,6 +123,7 @@ class Registry:
     observations: list
     preregs: dict
     plans: dict
+    findings: dict = field(default_factory=dict)
 
     def model(self, mid: str) -> Model:
         if mid not in self.models:
@@ -181,7 +183,16 @@ def load(root: str) -> Registry:
             d = json.load(f)
         d["_path"] = os.path.relpath(path, root)
         plans[d["id"]] = d
-    reg = Registry(root, models, obs, preregs, plans)
+    findings = {}
+    for path in sorted(glob.glob(os.path.join(root, "findings", "*.json"))):
+        with open(path) as f:
+            d = json.load(f)
+        for item in (d if isinstance(d, list) else [d]):
+            if item["id"] in findings:
+                raise RegistryError(f"duplicate finding id {item['id']} ({path})")
+            item["_path"] = os.path.relpath(path, root)
+            findings[item["id"]] = item
+    reg = Registry(root, models, obs, preregs, plans, findings)
     validate(reg)
     return reg
 
@@ -205,6 +216,8 @@ def validate(reg: Registry) -> None:
             for k in ("a", "b"):
                 if isinstance(c.get(k), str) and c[k] not in reg.models:
                     errs.append(f"prereg {p['id']} claim {c.get('id')}: unknown model {c[k]}")
+    from .findings import validate as validate_findings
+    errs += validate_findings(reg)
     if errs:
         raise RegistryError("registry invalid:\n  " + "\n  ".join(errs))
 

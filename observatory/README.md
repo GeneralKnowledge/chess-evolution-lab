@@ -120,6 +120,13 @@ What is in it today:
   justify N1a, and the N1a width ladder with its GPU requirements. See
   [`registry/distill/README.md`](registry/distill/README.md).
 
+## Findings
+
+`registry/findings/*.json` holds conclusions a person has accepted (methodological, negative, positive,
+descriptive), with who decided and when. A finding can carry a check (`rank_stability`, `estimates`,
+`noninferiority`) whose numbers the report recomputes from the registry every time; if the evidence no
+longer matches what was recorded, the finding is shown as "evidence changed" instead of staying silently stale.
+
 ## Importers
 
 ```bash

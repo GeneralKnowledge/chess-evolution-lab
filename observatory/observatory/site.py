@@ -225,6 +225,45 @@ def _val(v):
     return E(json.dumps(v, ensure_ascii=False))
 
 
+_KIND_MARK = {"methodological": "◆", "negative": "✖", "positive": "▲", "descriptive": "●"}
+_CHECK_LABEL = {"ok": "evidence re-checked: matches", "changed": "evidence changed since recorded",
+                "incomplete": "evidence missing from registry", "unchecked": "no automatic check"}
+
+
+def finding_html(f):
+    lv = {"ok": "pass", "changed": "fail", "incomplete": "warn"}.get(f["status"], "info")
+    h = [f"<div class='card'><h3>{E(_KIND_MARK.get(f['kind'], ''))} {E(f.get('title', f['id']))}</h3>"
+         f"<p class='sub'><span class='badge'>{E(f['kind'])}</span> <span class='lv-{lv}'>{E(_CHECK_LABEL[f['status']])}</span>"
+         f" · decided by {E(f['decided_by'])}, {E(f['decided_at'])}</p><p>{E(f['statement'])}</p>"]
+    if f.get("consequence"):
+        h.append(f"<p><b>Consequence:</b> {E(f['consequence'])}</p>")
+    for k, v in f.get("mismatch", {}).items():
+        h.append(f"<p class='lv-fail'>{E(k)}: recorded {E(str(v['recorded']))}, registry now gives {E(str(v['now']))}</p>")
+    if f.get("missing"):
+        h.append(f"<p class='lv-warn'>Not in the registry: {E(', '.join(f['missing']))}</p>")
+    rows = f.get("rows") or []
+    if rows and "screening_rank" in rows[0]:
+        t = "".join(f"<tr><td class='num'>{r['group'] / 1e6:.2f} MB</td><td>{E(r['label'])}</td>"
+                    f"<td class='num'>{r['screening_elo']:+.0f}</td><td class='num'>{r['screening_rank']}</td>"
+                    f"<td class='num'>{r['confirmation_elo']:+.0f}</td><td class='num'>{r['confirmation_rank']}"
+                    f"{'' if r['screening_rank'] == r['confirmation_rank'] else ' ↕'}</td></tr>" for r in rows)
+        h.append("<details><summary>Ranks per budget</summary><div class='scroll'><table><tr><th class='num'>Budget</th>"
+                 "<th>Model</th><th class='num'>Screening Elo</th><th class='num'>Rank</th><th class='num'>Confirmation Elo</th>"
+                 f"<th class='num'>Rank</th></tr>{t}</table></div></details>")
+    elif rows:
+        t = "".join(f"<tr><td>{E(r['label'])}</td><td class='num'>{r['elo']:+.0f} ± {r['err']:.0f}</td>"
+                    f"<td class='num'>{r['lo']:+.0f} … {r['hi']:+.0f}</td><td class='num'>{r['pairs']}</td>"
+                    + (f"<td>{'clears' if r['passes'] else 'does not clear'}</td>" if "passes" in r else "") + "</tr>"
+                    for r in rows)
+        extra = "<th>Lower bound vs margin</th>" if "passes" in rows[0] else ""
+        h.append("<details><summary>Estimates</summary><div class='scroll'><table><tr><th>Model</th><th class='num'>Elo</th>"
+                 f"<th class='num'>95% interval</th><th class='num'>Pairs</th>{extra}</tr>{t}</table></div></details>")
+    if f.get("evidence"):
+        h.append(f"<p class='note'>Evidence: {E(f['evidence'])}</p>")
+    h.append("</div>")
+    return "".join(h)
+
+
 def plan_html(p):
     keys = ("status", "question", "depends_on", "conditions", "decision_rule", "power", "cost", "gpu")
     rows = "".join(f"<tr><th>{E(k.replace('_', ' '))}</th><td>{_val(p[k])}</td></tr>" for k in keys if k in p)
@@ -253,6 +292,10 @@ def render(rep: dict) -> str:
             "original net in each section's title, ± the 95% interval over colour-reversed pairs. Screening results of "
             "selected winners are biased upwards; only fresh-seed results decide. Equal nodes (evaluation quality), equal "
             "time (practical strength) and equal memory (deployment efficiency) are reported separately and never combined.</p>", tiles]
+    if rep.get("findings"):
+        body.append("<h2>Findings</h2><p class='sub'>Conclusions a person accepted. Each check is recomputed from the "
+                    "registry on every report, so a finding whose evidence moves is flagged.</p>")
+        body += [finding_html(f) for f in rep["findings"]]
     for b in rep["boards"]:
         body.append(f"<h2>Strength vs {E(b['reference_label'])}: {E(b['measure'])}</h2><div class='card'>{chart(b)}</div>")
         body.append(f"<details open><summary>Table ({len(b['rows'])} models)</summary>{board_table(b)}</details>")

@@ -6,7 +6,7 @@ from __future__ import annotations
 import datetime
 import math
 
-from . import frontier, stats
+from . import findings as findings_mod, frontier, stats
 from .analysis import audit_prereg, best_strength, strength
 from .records import Registry
 
@@ -90,7 +90,9 @@ def build(reg: Registry) -> dict:
     plans = [{k: v for k, v in p.items()} for p in reg.plans.values()]
     return {"generated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "models": len(reg.models), "observations": len(reg.active_observations()),
-            "boards": boards, "audits": audits, "plans": plans}
+            "boards": boards, "audits": audits, "plans": plans,
+            "findings": [findings_mod.evaluate(reg, f) for f in
+                         sorted(reg.findings.values(), key=lambda f: (f.get("decided_at", ""), findings_mod.KINDS.index(f["kind"]), f["id"]))]}
 
 
 def _json(x):
@@ -109,6 +111,21 @@ def markdown(rep: dict) -> str:
          "(practical strength) and equal memory (deployment efficiency) are separate sections and are never "
          "combined into one score. The frontier column is a Pareto classification only: it is not a claim "
          "that a model is as strong as the original.", ""]
+    if rep.get("findings"):
+        L += ["## Findings", "", "Conclusions accepted by a person. Where a finding has a check, its numbers are "
+              "recomputed from the registry on every report; 'changed' or 'incomplete' means the evidence moved.", ""]
+        for f in rep["findings"]:
+            L += [f"### {f.get('title', f['id'])}", "",
+                  f"**{f['kind']}** · check: {f['status']} · decided by {f['decided_by']} at {f['decided_at']}", "",
+                  f.get("statement", ""), ""]
+            for k, v in f.get("mismatch", {}).items():
+                L.append(f"- recorded {k} = {v['recorded']}, registry now gives {v['now']}")
+            if f.get("missing"):
+                L.append(f"- evidence not in the registry: {', '.join(f['missing'])}")
+            if f.get("consequence"):
+                L += [f"Consequence: {f['consequence']}", ""]
+            if f.get("evidence"):
+                L += [f"Evidence: {f['evidence']}", ""]
     for b in rep["boards"]:
         L += [f"## Strength vs {b['reference_label']}: {b['measure']}", "",
               "| Model | Size | Method | Allocation | Evidence (seeds) | Elo | Pareto | Claim verdict |",
@@ -120,7 +137,9 @@ def markdown(rep: dict) -> str:
             verdict = "; ".join(f"{c['verdict']}: {c['label']}" for c in r["claims"]) or "—"
             L.append(f"| {r['label']} | {size} | {r['method']} | {r['allocation']} | {r['evidence']} "
                      f"({', '.join(map(str, r['seeds']))}) | {elo}{' †' if r['summary_only'] else ''} | {fr} | {verdict} |")
-        L += ["", "† summary figures copied from a report; counts not yet imported.", ""]
+        if any(r["summary_only"] for r in b["rows"]):
+            L += ["", "† summary figures copied from a report; counts not yet imported."]
+        L.append("")
     L += ["## Statistical audit", ""]
     for a in rep["audits"]:
         L += [f"### {a['title'] or a['id']}", "", f"Protocol: `{a['path']}`, judged at the {a['stage']} stage.", ""]

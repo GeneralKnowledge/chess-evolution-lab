@@ -26,13 +26,30 @@ def test_registry_loads_and_e1_verdicts_match_the_lab():
     rep = report.build(records.load(REG))
     c = _claims(rep, "e1-confirm")
     assert c["primary-0.75MB"]["verdict"] == "superiority"
-    assert c["primary-0.75MB"]["detail"]["winner"] == "e1c/evo-sensitivity@0.75MB"
+    # the imported per-seed counts (e1-confirm.json @ 47c7319) supersede the summary cards
+    assert c["primary-0.75MB"]["detail"]["winner"] == "e1/cand-200"
     assert c["primary-1.00MB"]["verdict"] == "superiority"
     assert c["primary-1.25MB"]["verdict"] == "inconclusive"
     assert c["primary-1.50MB"]["verdict"] == "inconclusive"
-    assert c["primary-1.25MB"]["detail"]["threshold"] == pytest.approx(26.87, abs=0.05)   # lab said 27
+    assert c["primary-1.25MB"]["detail"]["threshold"] == pytest.approx(26.83, abs=0.05)   # lab's file: 26.83
     assert c["primary-0.75MB"]["detail"]["holm"]["survives"]
     assert any(f["level"] == "warn" and f["check"] == "seed-consistency" for f in c["primary-0.75MB"]["findings"])
+
+
+def test_findings_recompute_from_the_registry(reg_dir):
+    rep = report.build(records.load(REG))
+    f = {x["id"]: x for x in rep["findings"]}
+    assert f["e1-screening-rank-unreliable"]["status"] == "ok"
+    assert f["e1-screening-rank-unreliable"]["computed"] == {"rank_changed": 10, "models": 14, "groups": 4, "leader_kept": 2}
+    assert f["e1-no-noninferior-finalist"]["computed"]["pass"] == 0
+    # a finding whose recorded numbers no longer match the evidence is flagged, not kept silently
+    path = os.path.join(reg_dir, "findings", "e1-confirmation.json")
+    data = json.load(open(path))
+    data[0]["check"]["expect"]["rank_changed"] = 3
+    json.dump(data, open(path, "w"))
+    rep = report.build(records.load(reg_dir))
+    g = {x["id"]: x for x in rep["findings"]}["e1-screening-rank-unreliable"]
+    assert g["status"] == "changed" and g["mismatch"]["rank_changed"] == {"recorded": 3, "now": 10}
 
 
 def _write(reg_dir, rel, rows):
