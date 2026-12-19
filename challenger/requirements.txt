@@ -1,0 +1,3 @@
+chess>=1.10
+evolution-core @ git+https://github.com/GeneralKnowledge/evolution-core@6d5d7c9b3eb75a4710f53e3a85bc42a58e753313
+pytest>=7

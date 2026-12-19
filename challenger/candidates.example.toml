@@ -1,0 +1,21 @@
+# Candidate engines. Paths may use $VARS and ~, or be relative to this file.
+# node_unit says what a "node" is for this engine; only engines with
+# node_unit = "stockfish-ab" get node-limited matches against Stockfish.
+
+# Stand-ins until our own engines exist (harness checks only, not results):
+[candidates.standin-sf17]
+cmd = "$CHALLENGER_HOME/stockfish/sf_17/stockfish"
+options = { Threads = 1, Hash = 16 }
+node_unit = "stockfish-ab"
+strongest = { Threads = 2, Hash = 64 }
+
+[candidates.greedy]
+cmd = "python3"
+args = ["challenger/randmover.py", "--greedy"]
+node_unit = "none"
+
+# Example of the chess lab's patched Stockfish with a compressed net (E1):
+# [candidates.e1-q4]
+# cmd = "$CHESSLAB_HOME/sf18/src/stockfish"
+# options = { Threads = 1, Hash = 16, EvalFileSmall = "/path/to/q4.nnue" }
+# node_unit = "stockfish-ab"
