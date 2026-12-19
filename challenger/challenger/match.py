@@ -88,6 +88,7 @@ def pair_records(games: list[pgn.Game], cand: str, openings: list[str], meta: di
 
 def run(spec: MatchSpec, out: str, fastchess: str, extra_manifest: dict | None = None,
         fastchess_commit: str | None = None) -> dict:
+    out = os.path.abspath(out)
     os.makedirs(out, exist_ok=True)
     if os.path.exists(os.path.join(out, "result.json")):
         raise FileExistsError(f"{out} already holds a finished match")
@@ -113,7 +114,8 @@ def run(spec: MatchSpec, out: str, fastchess: str, extra_manifest: dict | None =
     with open(os.path.join(out, "manifest.json"), "w") as f:
         json.dump(man, f, indent=1)
     t = time.time()
-    p = subprocess.run(cmd, capture_output=True, text=True)
+    # fastchess writes config.json into its working directory: keep it with the run
+    p = subprocess.run(cmd, capture_output=True, text=True, cwd=out)
     with open(os.path.join(out, "fastchess.log"), "w") as f:
         f.write(p.stdout + p.stderr)
     if p.returncode != 0:
