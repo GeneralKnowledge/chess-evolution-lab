@@ -1,6 +1,6 @@
 # Model Strength Observatory report
 
-Generated 2026-12-19T20:36:14Z from 34 models and 30 observations. Elo is each model against the reference named in the heading, ± the 95% interval (pentanomial pairs). Stage = the strongest evidence available: final > confirmation > screening. Screening estimates of selected winners are biased upwards (they were picked for scoring well); a screening result is never shown as a verdict. Equal nodes (evaluation quality), equal time (practical strength) and equal memory (deployment efficiency) are separate sections and are never combined into one score. The frontier column is a Pareto classification only: it is not a claim that a model is as strong as the original.
+Generated 2026-12-19T20:39:36Z from 34 models and 30 observations. Elo is each model against the reference named in the heading, ± the 95% interval (pentanomial pairs). Stage = the strongest evidence available: final > confirmation > screening. Screening estimates of selected winners are biased upwards (they were picked for scoring well); a screening result is never shown as a verdict. Equal nodes (evaluation quality), equal time (practical strength) and equal memory (deployment efficiency) are separate sections and are never combined into one score. The frontier column is a Pareto classification only: it is not a claim that a model is as strong as the original.
 
 ## Strength vs SF18 small net (original): equal nodes
 
@@ -71,28 +71,13 @@ Protocol: `prereg/e1-confirm.json`, judged at the confirmation stage.
 - primary-1.25MB: **warn** evidence: summary-only figures (copied from a report); counts and opening-level pairing not available until the full results are imported
 - primary-1.50MB: **warn** evidence: summary-only figures (copied from a report); counts and opening-level pairing not available until the full results are imported
 
-### Distillation match D1 vs the original small net (chess lab plan)
-
-Protocol: `prereg/e1-distill.json`, judged at the confirmation stage.
-
-- **pass** seed-separation: screening [], confirmation [400001, 400002] and final [] are disjoint
-- **pass** seed-separation: no claim model's results use a seed outside its stage
-- **info** preregistration: frozen 2026-12-19T20:35:00Z; confirmation results carry no timestamps to compare
-- **info** preregistration: protocol recorded in commit 6fb4be6 (+ amendment 603deb9 at 20:40Z, before any game)
-
-| Claim | Kind | Family | Result | Verdict | Holm (within family) |
-|---|---|---|---|---|---|
-| D1 is stronger than the original: pooled 95% interval above 0 AND both seeds positive | superiority | primary | no data yet | **pending** |  |
-| Shared-opponent check: D1 and the original each vs stock SF18, 250 pairs per seed (reported, not a decision rule) | difference | secondary | no data yet | **pending** |  |
-
-
 ### E1 budget ladder 1.75-2.9 MB (chess lab plan)
 
 Protocol: `prereg/e1-ladder.json`, judged at the confirmation stage.
 
 - **pass** seed-separation: screening [], confirmation [300001, 300002] and final [200001, 200002] are disjoint
 - **pass** seed-separation: no claim model's results use a seed outside its stage
-- **info** preregistration: frozen 2026-12-19T20:35:00Z; confirmation results carry no timestamps to compare
+- **info** preregistration: frozen 2026-12-19T20:17:57Z; confirmation results carry no timestamps to compare
 - **info** preregistration: protocol recorded in commit 6fb4be6
 
 | Claim | Kind | Family | Result | Verdict | Holm (within family) |
@@ -109,6 +94,21 @@ Protocol: `prereg/e1-ladder.json`, judged at the confirmation stage.
 | 2.90 MB: evo-sensitivity finalist differs from evo-activity finalist | difference | primary | no data yet | **pending** |  |
 | 2.90 MB evo-activity: not measurably weaker than the original within -20 Elo (pooled 95% lower end > -20 and both seeds > -20) | non_inferiority | non-inferiority | no data yet | **pending** |  |
 | 2.90 MB evo-sensitivity: not measurably weaker than the original within -20 Elo (pooled 95% lower end > -20 and both seeds > -20) | non_inferiority | non-inferiority | no data yet | **pending** |  |
+
+
+### Distillation match D1 vs the original small net (chess lab plan)
+
+Protocol: `prereg/e1-distill.json`, judged at the confirmation stage.
+
+- **pass** seed-separation: screening [], confirmation [400001, 400002] and final [] are disjoint
+- **pass** seed-separation: no claim model's results use a seed outside its stage
+- **info** preregistration: frozen 2026-12-19T20:28:39Z; confirmation results carry no timestamps to compare
+- **info** preregistration: protocol recorded in commit 6fb4be6 (plan 20:17:57Z; amendment 603deb9 at 20:28:39Z, first D1 game 20:29:03Z)
+
+| Claim | Kind | Family | Result | Verdict | Holm (within family) |
+|---|---|---|---|---|---|
+| D1 is stronger than the original: pooled 95% interval above 0 AND both seeds positive | superiority | primary | no data yet | **pending** |  |
+| Shared-opponent check: D1 and the original each vs stock SF18, 250 pairs per seed (reported, not a decision rule) | difference | secondary | no data yet | **pending** |  |
 
 
 ## Registered plans (not run)

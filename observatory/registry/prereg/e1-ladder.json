@@ -1,8 +1,8 @@
 {
  "id": "e1-ladder",
  "title": "E1 budget ladder 1.75-2.9 MB (chess lab plan)",
- "source": "chesslab results/e1-ladder-plan.json on GeneralKnowledge/1060 claude/project-thread-r7kwmj (commit 6fb4be6, amendment 603deb9); mirrored here, the chess lab's file is authoritative",
- "frozen_at": "2026-12-19T20:35:00Z",
+ "source": "chesslab results/e1-ladder-plan.json on GeneralKnowledge/1060 claude/project-thread-r7kwmj (commit 6fb4be6, amendment 603deb9; times corrected to commit times in d4ed36b); mirrored here, the chess lab's file is authoritative",
+ "frozen_at": "2026-12-19T20:17:57Z",
  "frozen_commit": "6fb4be6",
  "stage": "confirmation",
  "reference": "sf18-small/K0",

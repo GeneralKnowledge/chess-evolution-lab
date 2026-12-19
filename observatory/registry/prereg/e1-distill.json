@@ -1,9 +1,9 @@
 {
  "id": "e1-distill",
  "title": "Distillation match D1 vs the original small net (chess lab plan)",
- "source": "chesslab results/e1-ladder-plan.json on GeneralKnowledge/1060 claude/project-thread-r7kwmj (commit 6fb4be6, amendment 603deb9); mirrored here, the chess lab's file is authoritative",
- "frozen_at": "2026-12-19T20:35:00Z",
- "frozen_commit": "6fb4be6 (+ amendment 603deb9 at 20:40Z, before any game)",
+ "source": "chesslab results/e1-ladder-plan.json on GeneralKnowledge/1060 claude/project-thread-r7kwmj (commit 6fb4be6, amendment 603deb9; times corrected to commit times in d4ed36b); mirrored here, the chess lab's file is authoritative",
+ "frozen_at": "2026-12-19T20:28:39Z",
+ "frozen_commit": "6fb4be6 (plan 20:17:57Z; amendment 603deb9 at 20:28:39Z, first D1 game 20:29:03Z)",
  "stage": "confirmation",
  "reference": "sf18-small/K0",
  "seeds": {

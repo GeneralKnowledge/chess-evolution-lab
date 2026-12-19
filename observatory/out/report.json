@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T20:36:14Z",
+ "generated_at": "2026-12-19T20:39:36Z",
  "models": 34,
  "observations": 30,
  "boards": [
@@ -2018,76 +2018,6 @@
    }
   },
   {
-   "id": "e1-distill",
-   "title": "Distillation match D1 vs the original small net (chess lab plan)",
-   "path": "prereg/e1-distill.json",
-   "stage": "confirmation",
-   "findings": [
-    {
-     "level": "pass",
-     "check": "seed-separation",
-     "text": "screening [], confirmation [400001, 400002] and final [] are disjoint"
-    },
-    {
-     "level": "pass",
-     "check": "seed-separation",
-     "text": "no claim model's results use a seed outside its stage"
-    },
-    {
-     "level": "info",
-     "check": "preregistration",
-     "text": "frozen 2026-12-19T20:35:00Z; confirmation results carry no timestamps to compare"
-    },
-    {
-     "level": "info",
-     "check": "preregistration",
-     "text": "protocol recorded in commit 6fb4be6 (+ amendment 603deb9 at 20:40Z, before any game)"
-    }
-   ],
-   "claims": [
-    {
-     "id": "primary",
-     "kind": "superiority",
-     "statement": "D1 is stronger than the original: pooled 95% interval above 0 AND both seeds positive",
-     "verdict": "pending",
-     "p": null,
-     "detail": {
-      "measure": "equal nodes",
-      "family": "primary"
-     },
-     "findings": [
-      {
-       "level": "info",
-       "check": "completeness",
-       "text": "no confirmation results yet"
-      }
-     ]
-    },
-    {
-     "id": "shared-opponent",
-     "kind": "difference",
-     "statement": "Shared-opponent check: D1 and the original each vs stock SF18, 250 pairs per seed (reported, not a decision rule)",
-     "verdict": "pending",
-     "p": null,
-     "detail": {
-      "measure": "equal nodes",
-      "family": "secondary"
-     },
-     "findings": [
-      {
-       "level": "info",
-       "check": "completeness",
-       "text": "no confirmation results yet"
-      }
-     ]
-    }
-   ],
-   "multiple_comparisons": {
-    "required": "none",
-    "families": {}
-   }
-  },
-  {
    "id": "e1-ladder",
    "title": "E1 budget ladder 1.75-2.9 MB (chess lab plan)",
    "path": "prereg/e1-ladder.json",
@@ -2106,7 +2036,7 @@
     {
      "level": "info",
      "check": "preregistration",
-     "text": "frozen 2026-12-19T20:35:00Z; confirmation results carry no timestamps to compare"
+     "text": "frozen 2026-12-19T20:17:57Z; confirmation results carry no timestamps to compare"
     },
     {
      "level": "info",
@@ -2316,6 +2246,76 @@
        "level": "info",
        "check": "completeness",
        "text": "no confirmation results yet for b"
+      }
+     ]
+    }
+   ],
+   "multiple_comparisons": {
+    "required": "none",
+    "families": {}
+   }
+  },
+  {
+   "id": "e1-distill",
+   "title": "Distillation match D1 vs the original small net (chess lab plan)",
+   "path": "prereg/e1-distill.json",
+   "stage": "confirmation",
+   "findings": [
+    {
+     "level": "pass",
+     "check": "seed-separation",
+     "text": "screening [], confirmation [400001, 400002] and final [] are disjoint"
+    },
+    {
+     "level": "pass",
+     "check": "seed-separation",
+     "text": "no claim model's results use a seed outside its stage"
+    },
+    {
+     "level": "info",
+     "check": "preregistration",
+     "text": "frozen 2026-12-19T20:28:39Z; confirmation results carry no timestamps to compare"
+    },
+    {
+     "level": "info",
+     "check": "preregistration",
+     "text": "protocol recorded in commit 6fb4be6 (plan 20:17:57Z; amendment 603deb9 at 20:28:39Z, first D1 game 20:29:03Z)"
+    }
+   ],
+   "claims": [
+    {
+     "id": "primary",
+     "kind": "superiority",
+     "statement": "D1 is stronger than the original: pooled 95% interval above 0 AND both seeds positive",
+     "verdict": "pending",
+     "p": null,
+     "detail": {
+      "measure": "equal nodes",
+      "family": "primary"
+     },
+     "findings": [
+      {
+       "level": "info",
+       "check": "completeness",
+       "text": "no confirmation results yet"
+      }
+     ]
+    },
+    {
+     "id": "shared-opponent",
+     "kind": "difference",
+     "statement": "Shared-opponent check: D1 and the original each vs stock SF18, 250 pairs per seed (reported, not a decision rule)",
+     "verdict": "pending",
+     "p": null,
+     "detail": {
+      "measure": "equal nodes",
+      "family": "secondary"
+     },
+     "findings": [
+      {
+       "level": "info",
+       "check": "completeness",
+       "text": "no confirmation results yet"
       }
      ]
     }
