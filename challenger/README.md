@@ -88,7 +88,7 @@ python3 -m challenger compete equal_hardware ... --role final --purpose "confirm
 own evals showed it at least +150, it does the following:
 
 1. The **judge** scores every position. The default is official SF 18 at 50k nodes with
-   a fresh hash, which takes about 6 s per game per core on the cloud box.
+   a fresh hash, which takes about 12 s per game per core on the cloud box, including the turn checks.
 2. It finds the **turn**, using the definition from `e1/pgnloss.py`: the first candidate
    move that lost 50 cp or more and was never recovered. It also finds the **decisive**
    ply, the first one from which the candidate stays at -300 or worse. Both get a phase
