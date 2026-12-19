@@ -1,0 +1,1159 @@
+[
+ {
+  "id": "sf18-small/K0",
+  "label": "SF18 small net (original)",
+  "domain": "chess",
+  "family": "sf18-small-nnue",
+  "size_bytes": 2897476,
+  "size_kind": "packed container + xz (E1 size metric)",
+  "size_exact": true,
+  "arch": "HalfKAv2_hm 22,528 -> 128 x2, 8 layer stacks (SF18 small net)",
+  "params": 3063808,
+  "is_reference": true,
+  "compression": {},
+  "training": {
+   "kind": "none",
+   "history": [
+    "original Stockfish 18 net"
+   ]
+  },
+  "provenance": "chesslab site/results.json @c53ab4e (2026-12-19T11:16:21Z)",
+  "speed": {
+   "nps": 1581605,
+   "peak_rss_mb": 425.5
+  },
+  "notes": "nn-37f18f62d772.nnue; file 3,519,630 bytes; the reference for E1 and for the distillation match",
+  "sha256": null
+ },
+ {
+  "id": "sf18-small/K1",
+  "label": "small K1",
+  "domain": "chess",
+  "family": "sf18-small-nnue",
+  "size_bytes": 2897476,
+  "size_kind": "packed container + xz (E1 size metric)",
+  "size_exact": true,
+  "arch": "HalfKAv2_hm 22,528 -> 128 x2, 8 layer stacks (SF18 small net)",
+  "params": 3063808,
+  "is_reference": false,
+  "compression": {
+   "method": "post-training quantisation",
+   "allocation": "uniform int16",
+   "spec": {
+    "ft.psq": [
+     "int16",
+     0,
+     0
+    ]
+   }
+  },
+  "training": {
+   "kind": "ptq",
+   "history": [
+    "original Stockfish 18 net"
+   ]
+  },
+  "provenance": "chesslab site/results.json @c53ab4e (2026-12-19T11:18:25Z)",
+  "speed": {
+   "nps": 1566227,
+   "peak_rss_mb": 425.5
+  }
+ },
+ {
+  "id": "sf18-small/K2",
+  "label": "small K2",
+  "domain": "chess",
+  "family": "sf18-small-nnue",
+  "size_bytes": 2981876,
+  "size_kind": "packed container + xz (E1 size metric)",
+  "size_exact": true,
+  "arch": "HalfKAv2_hm 22,528 -> 128 x2, 8 layer stacks (SF18 small net)",
+  "params": 3063808,
+  "is_reference": false,
+  "compression": {
+   "method": "post-training quantisation",
+   "allocation": "uniform int8 g64",
+   "spec": {
+    "ft.psq": [
+     "int8",
+     0,
+     64
+    ],
+    "ft.threat": null
+   }
+  },
+  "training": {
+   "kind": "ptq",
+   "history": [
+    "original Stockfish 18 net"
+   ]
+  },
+  "provenance": "chesslab site/results.json @c53ab4e (2026-12-19T11:20:35Z)",
+  "speed": {
+   "nps": 1570046,
+   "peak_rss_mb": 425.5
+  }
+ },
+ {
+  "id": "sf18-small/K3",
+  "label": "small K3",
+  "domain": "chess",
+  "family": "sf18-small-nnue",
+  "size_bytes": 1531540,
+  "size_kind": "packed container + xz (E1 size metric)",
+  "size_exact": true,
+  "arch": "HalfKAv2_hm 22,528 -> 128 x2, 8 layer stacks (SF18 small net)",
+  "params": 3063808,
+  "is_reference": false,
+  "compression": {
+   "method": "post-training quantisation",
+   "allocation": "uniform int4 g64",
+   "spec": {
+    "ft.psq": [
+     "int4",
+     0,
+     64
+    ],
+    "ft.threat": [
+     "int4",
+     0,
+     64
+    ]
+   }
+  },
+  "training": {
+   "kind": "ptq",
+   "history": [
+    "original Stockfish 18 net"
+   ]
+  },
+  "provenance": "chesslab site/results.json @c53ab4e (2026-12-19T11:22:29Z)",
+  "speed": {
+   "nps": 1540769,
+   "peak_rss_mb": 425.3
+  }
+ },
+ {
+  "id": "sf18-small/K4",
+  "label": "small K4",
+  "domain": "chess",
+  "family": "sf18-small-nnue",
+  "size_bytes": 975536,
+  "size_kind": "packed container + xz (E1 size metric)",
+  "size_exact": true,
+  "arch": "HalfKAv2_hm 22,528 -> 128 x2, 8 layer stacks (SF18 small net)",
+  "params": 3063808,
+  "is_reference": false,
+  "compression": {
+   "method": "post-training quantisation",
+   "allocation": "uniform mr2 g64",
+   "spec": {
+    "ft.psq": [
+     "mr2",
+     0,
+     64
+    ],
+    "ft.threat": [
+     "mr2",
+     0,
+     64
+    ]
+   }
+  },
+  "training": {
+   "kind": "ptq",
+   "history": [
+    "original Stockfish 18 net"
+   ]
+  },
+  "provenance": "chesslab site/results.json @c53ab4e (2026-12-19T11:23:58Z)",
+  "speed": {
+   "nps": 1408654,
+   "peak_rss_mb": 425.5
+  }
+ },
+ {
+  "id": "sf18-small/Kt",
+  "label": "small Kt",
+  "domain": "chess",
+  "family": "sf18-small-nnue",
+  "size_bytes": 860736,
+  "size_kind": "packed container + xz (E1 size metric)",
+  "size_exact": true,
+  "arch": "HalfKAv2_hm 22,528 -> 128 x2, 8 layer stacks (SF18 small net)",
+  "params": 3063808,
+  "is_reference": false,
+  "compression": {
+   "method": "post-training quantisation",
+   "allocation": "uniform ternary g64",
+   "spec": {
+    "ft.psq": [
+     "ternary",
+     0,
+     64
+    ],
+    "ft.threat": [
+     "ternary",
+     0,
+     64
+    ]
+   }
+  },
+  "training": {
+   "kind": "ptq",
+   "history": [
+    "original Stockfish 18 net"
+   ]
+  },
+  "provenance": "chesslab site/results.json @c53ab4e (2026-12-19T11:25:44Z)",
+  "speed": {
+   "nps": 1383053,
+   "peak_rss_mb": 425.7
+  }
+ },
+ {
+  "id": "sf18-small/Kb",
+  "label": "small Kb",
+  "domain": "chess",
+  "family": "sf18-small-nnue",
+  "size_bytes": 678828,
+  "size_kind": "packed container + xz (E1 size metric)",
+  "size_exact": true,
+  "arch": "HalfKAv2_hm 22,528 -> 128 x2, 8 layer stacks (SF18 small net)",
+  "params": 3063808,
+  "is_reference": false,
+  "compression": {
+   "method": "post-training quantisation",
+   "allocation": "uniform binary g64",
+   "spec": {
+    "ft.psq": [
+     "binary",
+     0,
+     64
+    ],
+    "ft.threat": [
+     "binary",
+     0,
+     64
+    ]
+   }
+  },
+  "training": {
+   "kind": "ptq",
+   "history": [
+    "original Stockfish 18 net"
+   ]
+  },
+  "provenance": "chesslab site/results.json @c53ab4e (2026-12-19T11:27:15Z)",
+  "speed": {
+   "nps": 1272551,
+   "peak_rss_mb": 425.6
+  }
+ },
+ {
+  "id": "sf18-small/M1",
+  "label": "small M1",
+  "domain": "chess",
+  "family": "sf18-small-nnue",
+  "size_bytes": 687324,
+  "size_kind": "packed container + xz (E1 size metric)",
+  "size_exact": true,
+  "arch": "HalfKAv2_hm 22,528 -> 128 x2, 8 layer stacks (SF18 small net)",
+  "params": 3063808,
+  "is_reference": false,
+  "compression": {
+   "method": "post-training quantisation",
+   "allocation": "uniform ternary g64",
+   "spec": {
+    "ft.psq": [
+     "ternary",
+     0,
+     64
+    ],
+    "ft.threat": [
+     "ternary",
+     0,
+     64
+    ],
+    "ft.psqt": [
+     "int8",
+     0,
+     64
+    ],
+    "ft.threat_psqt": [
+     "int8",
+     0,
+     64
+    ]
+   }
+  },
+  "training": {
+   "kind": "ptq",
+   "history": [
+    "original Stockfish 18 net"
+   ]
+  },
+  "provenance": "chesslab site/results.json @c53ab4e (2026-12-19T11:29:04Z)",
+  "speed": {
+   "nps": 1352049,
+   "peak_rss_mb": 425.5
+  }
+ },
+ {
+  "id": "sf18-big/K0",
+  "label": "SF18 big net (original)",
+  "domain": "chess",
+  "family": "sf18-big-nnue",
+  "size_bytes": 69677016,
+  "size_kind": "packed container + xz (E1 size metric)",
+  "size_exact": true,
+  "arch": "FullThreats 79,856 + HalfKAv2_hm 22,528 -> 1,024 x2, 8 layer stacks (SF18 big net)",
+  "params": 105660288,
+  "is_reference": true,
+  "compression": {},
+  "training": {
+   "kind": "none",
+   "history": [
+    "original Stockfish 18 net"
+   ]
+  },
+  "provenance": "chesslab site/results.json @c53ab4e (2026-12-19T11:31:58Z)",
+  "speed": {
+   "nps": 810034,
+   "peak_rss_mb": 2099.3
+  },
+  "notes": "nn-c288c895ea92.nnue; file 108,919,594 bytes"
+ },
+ {
+  "id": "sf18-big/K1",
+  "label": "big K1",
+  "domain": "chess",
+  "family": "sf18-big-nnue",
+  "size_bytes": 69677016,
+  "size_kind": "packed container + xz (E1 size metric)",
+  "size_exact": true,
+  "arch": "FullThreats 79,856 + HalfKAv2_hm 22,528 -> 1,024 x2, 8 layer stacks (SF18 big net)",
+  "params": 105660288,
+  "is_reference": false,
+  "compression": {
+   "method": "post-training quantisation",
+   "allocation": "uniform int16",
+   "spec": {
+    "ft.psq": [
+     "int16",
+     0,
+     0
+    ]
+   }
+  },
+  "training": {
+   "kind": "ptq",
+   "history": [
+    "original Stockfish 18 net"
+   ]
+  },
+  "provenance": "chesslab site/results.json @c53ab4e (2026-12-19T11:39:08Z)",
+  "speed": {
+   "nps": 808875,
+   "peak_rss_mb": 2099.3
+  }
+ },
+ {
+  "id": "sf18-big/K2",
+  "label": "big K2",
+  "domain": "chess",
+  "family": "sf18-big-nnue",
+  "size_bytes": 69530788,
+  "size_kind": "packed container + xz (E1 size metric)",
+  "size_exact": true,
+  "arch": "FullThreats 79,856 + HalfKAv2_hm 22,528 -> 1,024 x2, 8 layer stacks (SF18 big net)",
+  "params": 105660288,
+  "is_reference": false,
+  "compression": {
+   "method": "post-training quantisation",
+   "allocation": "uniform int8 g64",
+   "spec": {
+    "ft.psq": [
+     "int8",
+     0,
+     64
+    ],
+    "ft.threat": null
+   }
+  },
+  "training": {
+   "kind": "ptq",
+   "history": [
+    "original Stockfish 18 net"
+   ]
+  },
+  "provenance": "chesslab site/results.json @c53ab4e (2026-12-19T11:45:18Z)",
+  "speed": {
+   "nps": 813767,
+   "peak_rss_mb": 2099.3
+  }
+ },
+ {
+  "id": "sf18-small/K3s",
+  "label": "small K3s",
+  "domain": "chess",
+  "family": "sf18-small-nnue",
+  "size_bytes": 1834536,
+  "size_kind": "packed container + xz (E1 size metric)",
+  "size_exact": true,
+  "arch": "HalfKAv2_hm 22,528 -> 128 x2, 8 layer stacks (SF18 small net)",
+  "params": 3063808,
+  "is_reference": false,
+  "compression": {
+   "method": "post-training quantisation",
+   "allocation": "uniform int4 g16",
+   "spec": {
+    "ft.psq": [
+     "int4",
+     0,
+     16
+    ],
+    "ft.threat": [
+     "int4",
+     0,
+     16
+    ]
+   }
+  },
+  "training": {
+   "kind": "ptq",
+   "history": [
+    "original Stockfish 18 net"
+   ]
+  },
+  "provenance": "chesslab site/results.json @c53ab4e (2026-12-19T11:48:04Z)",
+  "speed": {
+   "nps": 1147534,
+   "peak_rss_mb": 425.6
+  }
+ },
+ {
+  "id": "sf18-small/U1",
+  "label": "small U1",
+  "domain": "chess",
+  "family": "sf18-small-nnue",
+  "size_bytes": 1359652,
+  "size_kind": "packed container + xz (E1 size metric)",
+  "size_exact": true,
+  "arch": "HalfKAv2_hm 22,528 -> 128 x2, 8 layer stacks (SF18 small net)",
+  "params": 3063808,
+  "is_reference": false,
+  "compression": {
+   "method": "post-training quantisation",
+   "allocation": "usage-tiered 95% int8, 5% int4, 0% ternary",
+   "spec": {
+    "ft.psq": [
+     "tiered",
+     [
+      [
+       0.95,
+       "int8"
+      ],
+      [
+       0.049,
+       "int4"
+      ],
+      [
+       0.001,
+       "ternary"
+      ]
+     ]
+    ],
+    "ft.psqt": [
+     "int8",
+     0,
+     64
+    ]
+   }
+  },
+  "training": {
+   "kind": "ptq",
+   "history": [
+    "original Stockfish 18 net"
+   ]
+  },
+  "provenance": "chesslab site/results.json @c53ab4e (2026-12-19T11:51:14Z)",
+  "speed": {
+   "nps": 1609785,
+   "peak_rss_mb": 425.7
+  }
+ },
+ {
+  "id": "sf18-small/U2",
+  "label": "small U2",
+  "domain": "chess",
+  "family": "sf18-small-nnue",
+  "size_bytes": 1021344,
+  "size_kind": "packed container + xz (E1 size metric)",
+  "size_exact": true,
+  "arch": "HalfKAv2_hm 22,528 -> 128 x2, 8 layer stacks (SF18 small net)",
+  "params": 3063808,
+  "is_reference": false,
+  "compression": {
+   "method": "post-training quantisation",
+   "allocation": "usage-tiered 90% int8, 10% int4, 0% zero",
+   "spec": {
+    "ft.psq": [
+     "tiered",
+     [
+      [
+       0.9,
+       "int8"
+      ],
+      [
+       0.099,
+       "int4"
+      ],
+      [
+       0.001,
+       "zero"
+      ]
+     ]
+    ],
+    "ft.psqt": [
+     "int8",
+     0,
+     64
+    ]
+   }
+  },
+  "training": {
+   "kind": "ptq",
+   "history": [
+    "original Stockfish 18 net"
+   ]
+  },
+  "provenance": "chesslab site/results.json @c53ab4e (2026-12-19T11:54:28Z)",
+  "speed": {
+   "nps": 1544161,
+   "peak_rss_mb": 425.7
+  }
+ },
+ {
+  "id": "sf18-big/K3",
+  "label": "big K3",
+  "domain": "chess",
+  "family": "sf18-big-nnue",
+  "size_bytes": 39254796,
+  "size_kind": "packed container + xz (E1 size metric)",
+  "size_exact": true,
+  "arch": "FullThreats 79,856 + HalfKAv2_hm 22,528 -> 1,024 x2, 8 layer stacks (SF18 big net)",
+  "params": 105660288,
+  "is_reference": false,
+  "compression": {
+   "method": "post-training quantisation",
+   "allocation": "uniform int4 g64",
+   "spec": {
+    "ft.psq": [
+     "int4",
+     0,
+     64
+    ],
+    "ft.threat": [
+     "int4",
+     0,
+     64
+    ]
+   }
+  },
+  "training": {
+   "kind": "ptq",
+   "history": [
+    "original Stockfish 18 net"
+   ]
+  },
+  "provenance": "chesslab site/results.json @c53ab4e (2026-12-19T12:01:28Z)",
+  "speed": {
+   "nps": 719242,
+   "peak_rss_mb": 2099.8
+  }
+ },
+ {
+  "id": "sf18-big/K4",
+  "label": "big K4",
+  "domain": "chess",
+  "family": "sf18-big-nnue",
+  "size_bytes": 23634184,
+  "size_kind": "packed container + xz (E1 size metric)",
+  "size_exact": true,
+  "arch": "FullThreats 79,856 + HalfKAv2_hm 22,528 -> 1,024 x2, 8 layer stacks (SF18 big net)",
+  "params": 105660288,
+  "is_reference": false,
+  "compression": {
+   "method": "post-training quantisation",
+   "allocation": "uniform mr2 g64",
+   "spec": {
+    "ft.psq": [
+     "mr2",
+     0,
+     64
+    ],
+    "ft.threat": [
+     "mr2",
+     0,
+     64
+    ]
+   }
+  },
+  "training": {
+   "kind": "ptq",
+   "history": [
+    "original Stockfish 18 net"
+   ]
+  },
+  "provenance": "chesslab site/results.json @c53ab4e (2026-12-19T12:07:39Z)",
+  "speed": {
+   "nps": 766069,
+   "peak_rss_mb": 2099.8
+  }
+ },
+ {
+  "id": "sf18-big/Kt",
+  "label": "big Kt",
+  "domain": "chess",
+  "family": "sf18-big-nnue",
+  "size_bytes": 18609388,
+  "size_kind": "packed container + xz (E1 size metric)",
+  "size_exact": true,
+  "arch": "FullThreats 79,856 + HalfKAv2_hm 22,528 -> 1,024 x2, 8 layer stacks (SF18 big net)",
+  "params": 105660288,
+  "is_reference": false,
+  "compression": {
+   "method": "post-training quantisation",
+   "allocation": "uniform ternary g64",
+   "spec": {
+    "ft.psq": [
+     "ternary",
+     0,
+     64
+    ],
+    "ft.threat": [
+     "ternary",
+     0,
+     64
+    ]
+   }
+  },
+  "training": {
+   "kind": "ptq",
+   "history": [
+    "original Stockfish 18 net"
+   ]
+  },
+  "provenance": "chesslab site/results.json @c53ab4e (2026-12-19T12:15:33Z)",
+  "speed": {
+   "nps": 829126,
+   "peak_rss_mb": 2307.6
+  }
+ },
+ {
+  "id": "sf18-big/Kb",
+  "label": "big Kb",
+  "domain": "chess",
+  "family": "sf18-big-nnue",
+  "size_bytes": 14751692,
+  "size_kind": "packed container + xz (E1 size metric)",
+  "size_exact": true,
+  "arch": "FullThreats 79,856 + HalfKAv2_hm 22,528 -> 1,024 x2, 8 layer stacks (SF18 big net)",
+  "params": 105660288,
+  "is_reference": false,
+  "compression": {
+   "method": "post-training quantisation",
+   "allocation": "uniform binary g64",
+   "spec": {
+    "ft.psq": [
+     "binary",
+     0,
+     64
+    ],
+    "ft.threat": [
+     "binary",
+     0,
+     64
+    ]
+   }
+  },
+  "training": {
+   "kind": "ptq",
+   "history": [
+    "original Stockfish 18 net"
+   ]
+  },
+  "provenance": "chesslab site/results.json @c53ab4e (2026-12-19T12:20:55Z)",
+  "speed": {
+   "nps": 720994,
+   "peak_rss_mb": 2307.6
+  }
+ },
+ {
+  "id": "sf18-big/M1",
+  "label": "big M1",
+  "domain": "chess",
+  "family": "sf18-big-nnue",
+  "size_bytes": 18237660,
+  "size_kind": "packed container + xz (E1 size metric)",
+  "size_exact": true,
+  "arch": "FullThreats 79,856 + HalfKAv2_hm 22,528 -> 1,024 x2, 8 layer stacks (SF18 big net)",
+  "params": 105660288,
+  "is_reference": false,
+  "compression": {
+   "method": "post-training quantisation",
+   "allocation": "uniform ternary g64",
+   "spec": {
+    "ft.psq": [
+     "ternary",
+     0,
+     64
+    ],
+    "ft.threat": [
+     "ternary",
+     0,
+     64
+    ],
+    "ft.psqt": [
+     "int8",
+     0,
+     64
+    ],
+    "ft.threat_psqt": [
+     "int8",
+     0,
+     64
+    ]
+   }
+  },
+  "training": {
+   "kind": "ptq",
+   "history": [
+    "original Stockfish 18 net"
+   ]
+  },
+  "provenance": "chesslab site/results.json @c53ab4e (2026-12-19T12:25:33Z)",
+  "speed": {
+   "nps": 795462,
+   "peak_rss_mb": 2307.6
+  }
+ },
+ {
+  "id": "sf18-small/Q1",
+  "label": "small Q1",
+  "domain": "chess",
+  "family": "sf18-small-nnue",
+  "size_bytes": 901336,
+  "size_kind": "packed container + xz (E1 size metric)",
+  "size_exact": true,
+  "arch": "HalfKAv2_hm 22,528 -> 128 x2, 8 layer stacks (SF18 small net)",
+  "params": 3063808,
+  "is_reference": false,
+  "compression": {
+   "method": "QAT distillation",
+   "allocation": "all ternary",
+   "spec": {
+    "trained": {
+     "scheme": "ternary",
+     "group": 64,
+     "epochs": 10.0
+    }
+   }
+  },
+  "training": {
+   "kind": "qat-distill",
+   "teacher": "sf18-small/K0",
+   "epochs": 10.0,
+   "history": [
+    "original SF18 small net",
+    "QAT ternary g64"
+   ]
+  },
+  "provenance": "chesslab site/results.json @c53ab4e (2026-12-19T12:35:31Z)",
+  "speed": {
+   "nps": 1150799,
+   "peak_rss_mb": 425.6
+  }
+ },
+ {
+  "id": "sf18-small/Q2",
+  "label": "small Q2",
+  "domain": "chess",
+  "family": "sf18-small-nnue",
+  "size_bytes": 945100,
+  "size_kind": "packed container + xz (E1 size metric)",
+  "size_exact": true,
+  "arch": "HalfKAv2_hm 22,528 -> 128 x2, 8 layer stacks (SF18 small net)",
+  "params": 3063808,
+  "is_reference": false,
+  "compression": {
+   "method": "QAT distillation",
+   "allocation": "0.9:int8,0.1:ternary",
+   "spec": {
+    "trained": {
+     "scheme": "ternary",
+     "group": 64,
+     "epochs": 10.0,
+     "tiers": "0.9:int8,0.1:ternary",
+     "psqt8": true
+    }
+   }
+  },
+  "training": {
+   "kind": "qat-distill",
+   "teacher": "sf18-small/K0",
+   "epochs": 10.0,
+   "history": [
+    "original SF18 small net",
+    "QAT ternary g64"
+   ]
+  },
+  "provenance": "chesslab site/results.json @c53ab4e (2026-12-19T12:37:52Z)",
+  "speed": {
+   "nps": 1215435,
+   "peak_rss_mb": 425.5
+  }
+ },
+ {
+  "id": "sf18-small/Q3",
+  "label": "small Q3",
+  "domain": "chess",
+  "family": "sf18-small-nnue",
+  "size_bytes": 808656,
+  "size_kind": "packed container + xz (E1 size metric)",
+  "size_exact": true,
+  "arch": "HalfKAv2_hm 22,528 -> 128 x2, 8 layer stacks (SF18 small net)",
+  "params": 3063808,
+  "is_reference": false,
+  "compression": {
+   "method": "QAT distillation",
+   "allocation": "0.8:int8,0.2:ternary",
+   "spec": {
+    "trained": {
+     "scheme": "ternary",
+     "group": 64,
+     "epochs": 10.0,
+     "tiers": "0.8:int8,0.2:ternary",
+     "psqt8": true
+    }
+   }
+  },
+  "training": {
+   "kind": "qat-distill",
+   "teacher": "sf18-small/K0",
+   "epochs": 10.0,
+   "history": [
+    "original SF18 small net",
+    "QAT ternary g64"
+   ]
+  },
+  "provenance": "chesslab site/results.json @c53ab4e (2026-12-19T12:40:09Z)",
+  "speed": {
+   "nps": 1276115,
+   "peak_rss_mb": 425.7
+  }
+ },
+ {
+  "id": "sf18-small/Q4",
+  "label": "small Q4",
+  "domain": "chess",
+  "family": "sf18-small-nnue",
+  "size_bytes": 947000,
+  "size_kind": "packed container + xz (E1 size metric)",
+  "size_exact": true,
+  "arch": "HalfKAv2_hm 22,528 -> 128 x2, 8 layer stacks (SF18 small net)",
+  "params": 3063808,
+  "is_reference": false,
+  "compression": {
+   "method": "QAT distillation",
+   "allocation": "0.9:int8,0.1:ternary",
+   "spec": {
+    "trained": {
+     "scheme": "ternary",
+     "group": 64,
+     "epochs": 25.0,
+     "tiers": "0.9:int8,0.1:ternary",
+     "psqt8": true
+    }
+   }
+  },
+  "training": {
+   "kind": "qat-distill",
+   "teacher": "sf18-small/K0",
+   "epochs": 25.0,
+   "history": [
+    "original SF18 small net",
+    "QAT ternary g64"
+   ]
+  },
+  "provenance": "chesslab site/results.json @c53ab4e (2026-12-19T13:08:26Z)",
+  "speed": {
+   "nps": 1736637,
+   "peak_rss_mb": 425.4
+  }
+ },
+ {
+  "id": "sf18-small/Q5",
+  "label": "small Q5",
+  "domain": "chess",
+  "family": "sf18-small-nnue",
+  "size_bytes": 1127456,
+  "size_kind": "packed container + xz (E1 size metric)",
+  "size_exact": true,
+  "arch": "HalfKAv2_hm 22,528 -> 128 x2, 8 layer stacks (SF18 small net)",
+  "params": 3063808,
+  "is_reference": false,
+  "compression": {
+   "method": "QAT distillation",
+   "allocation": "0.95:int8,0.05:ternary",
+   "spec": {
+    "trained": {
+     "scheme": "ternary",
+     "group": 64,
+     "epochs": 25.0,
+     "tiers": "0.95:int8,0.05:ternary",
+     "psqt8": true
+    }
+   }
+  },
+  "training": {
+   "kind": "qat-distill",
+   "teacher": "sf18-small/K0",
+   "epochs": 25.0,
+   "history": [
+    "original SF18 small net",
+    "QAT ternary g64"
+   ]
+  },
+  "provenance": "chesslab site/results.json @c53ab4e (2026-12-19T13:11:20Z)",
+  "speed": {
+   "nps": 1583168,
+   "peak_rss_mb": 425.6
+  }
+ },
+ {
+  "id": "e1c/evo-activity@0.75MB",
+  "label": "evo-activity finalist @0.75 MB",
+  "domain": "chess",
+  "family": "sf18-small-nnue",
+  "size_bytes": 750000,
+  "size_kind": "budget (upper bound; exact bytes arrive with the import)",
+  "size_exact": false,
+  "arch": "HalfKAv2_hm 22,528 -> 128 x2, 8 layer stacks (SF18 small net)",
+  "params": 3063808,
+  "compression": {
+   "method": "evolved mixed precision",
+   "allocation": "evo-activity",
+   "budget_bytes": 750000
+  },
+  "training": {
+   "kind": "ptq",
+   "history": [
+    "original SF18 small net",
+    "evolutionary bit allocation (activity ranking)"
+   ]
+  },
+  "provenance": "E1 thread report 2026-12-19T20:00Z (confirm_report.py over /tmp/clw/lab1); counts not yet exported"
+ },
+ {
+  "id": "e1c/evo-sensitivity@0.75MB",
+  "label": "evo-sensitivity finalist @0.75 MB",
+  "domain": "chess",
+  "family": "sf18-small-nnue",
+  "size_bytes": 750000,
+  "size_kind": "budget (upper bound; exact bytes arrive with the import)",
+  "size_exact": false,
+  "arch": "HalfKAv2_hm 22,528 -> 128 x2, 8 layer stacks (SF18 small net)",
+  "params": 3063808,
+  "compression": {
+   "method": "evolved mixed precision",
+   "allocation": "evo-sensitivity",
+   "budget_bytes": 750000
+  },
+  "training": {
+   "kind": "ptq",
+   "history": [
+    "original SF18 small net",
+    "evolutionary bit allocation (sensitivity ranking)"
+   ]
+  },
+  "provenance": "E1 thread report 2026-12-19T20:00Z (confirm_report.py over /tmp/clw/lab1); counts not yet exported"
+ },
+ {
+  "id": "e1c/evo-activity@1.00MB",
+  "label": "evo-activity finalist @1.00 MB",
+  "domain": "chess",
+  "family": "sf18-small-nnue",
+  "size_bytes": 1000000,
+  "size_kind": "budget (upper bound; exact bytes arrive with the import)",
+  "size_exact": false,
+  "arch": "HalfKAv2_hm 22,528 -> 128 x2, 8 layer stacks (SF18 small net)",
+  "params": 3063808,
+  "compression": {
+   "method": "evolved mixed precision",
+   "allocation": "evo-activity",
+   "budget_bytes": 1000000
+  },
+  "training": {
+   "kind": "ptq",
+   "history": [
+    "original SF18 small net",
+    "evolutionary bit allocation (activity ranking)"
+   ]
+  },
+  "provenance": "E1 thread report 2026-12-19T20:00Z (confirm_report.py over /tmp/clw/lab1); counts not yet exported"
+ },
+ {
+  "id": "e1c/evo-sensitivity@1.00MB",
+  "label": "evo-sensitivity finalist @1.00 MB",
+  "domain": "chess",
+  "family": "sf18-small-nnue",
+  "size_bytes": 1000000,
+  "size_kind": "budget (upper bound; exact bytes arrive with the import)",
+  "size_exact": false,
+  "arch": "HalfKAv2_hm 22,528 -> 128 x2, 8 layer stacks (SF18 small net)",
+  "params": 3063808,
+  "compression": {
+   "method": "evolved mixed precision",
+   "allocation": "evo-sensitivity",
+   "budget_bytes": 1000000
+  },
+  "training": {
+   "kind": "ptq",
+   "history": [
+    "original SF18 small net",
+    "evolutionary bit allocation (sensitivity ranking)"
+   ]
+  },
+  "provenance": "E1 thread report 2026-12-19T20:00Z (confirm_report.py over /tmp/clw/lab1); counts not yet exported"
+ },
+ {
+  "id": "e1c/evo-activity@1.25MB",
+  "label": "evo-activity finalist @1.25 MB",
+  "domain": "chess",
+  "family": "sf18-small-nnue",
+  "size_bytes": 1250000,
+  "size_kind": "budget (upper bound; exact bytes arrive with the import)",
+  "size_exact": false,
+  "arch": "HalfKAv2_hm 22,528 -> 128 x2, 8 layer stacks (SF18 small net)",
+  "params": 3063808,
+  "compression": {
+   "method": "evolved mixed precision",
+   "allocation": "evo-activity",
+   "budget_bytes": 1250000
+  },
+  "training": {
+   "kind": "ptq",
+   "history": [
+    "original SF18 small net",
+    "evolutionary bit allocation (activity ranking)"
+   ]
+  },
+  "provenance": "E1 thread report 2026-12-19T20:00Z (confirm_report.py over /tmp/clw/lab1); counts not yet exported"
+ },
+ {
+  "id": "e1c/evo-sensitivity@1.25MB",
+  "label": "evo-sensitivity finalist @1.25 MB",
+  "domain": "chess",
+  "family": "sf18-small-nnue",
+  "size_bytes": 1250000,
+  "size_kind": "budget (upper bound; exact bytes arrive with the import)",
+  "size_exact": false,
+  "arch": "HalfKAv2_hm 22,528 -> 128 x2, 8 layer stacks (SF18 small net)",
+  "params": 3063808,
+  "compression": {
+   "method": "evolved mixed precision",
+   "allocation": "evo-sensitivity",
+   "budget_bytes": 1250000
+  },
+  "training": {
+   "kind": "ptq",
+   "history": [
+    "original SF18 small net",
+    "evolutionary bit allocation (sensitivity ranking)"
+   ]
+  },
+  "provenance": "E1 thread report 2026-12-19T20:00Z (confirm_report.py over /tmp/clw/lab1); counts not yet exported"
+ },
+ {
+  "id": "e1c/evo-activity@1.50MB",
+  "label": "evo-activity finalist @1.50 MB",
+  "domain": "chess",
+  "family": "sf18-small-nnue",
+  "size_bytes": 1500000,
+  "size_kind": "budget (upper bound; exact bytes arrive with the import)",
+  "size_exact": false,
+  "arch": "HalfKAv2_hm 22,528 -> 128 x2, 8 layer stacks (SF18 small net)",
+  "params": 3063808,
+  "compression": {
+   "method": "evolved mixed precision",
+   "allocation": "evo-activity",
+   "budget_bytes": 1500000
+  },
+  "training": {
+   "kind": "ptq",
+   "history": [
+    "original SF18 small net",
+    "evolutionary bit allocation (activity ranking)"
+   ]
+  },
+  "provenance": "E1 thread report 2026-12-19T20:00Z (confirm_report.py over /tmp/clw/lab1); counts not yet exported"
+ },
+ {
+  "id": "e1c/evo-sensitivity@1.50MB",
+  "label": "evo-sensitivity finalist @1.50 MB",
+  "domain": "chess",
+  "family": "sf18-small-nnue",
+  "size_bytes": 1500000,
+  "size_kind": "budget (upper bound; exact bytes arrive with the import)",
+  "size_exact": false,
+  "arch": "HalfKAv2_hm 22,528 -> 128 x2, 8 layer stacks (SF18 small net)",
+  "params": 3063808,
+  "compression": {
+   "method": "evolved mixed precision",
+   "allocation": "evo-sensitivity",
+   "budget_bytes": 1500000
+  },
+  "training": {
+   "kind": "ptq",
+   "history": [
+    "original SF18 small net",
+    "evolutionary bit allocation (sensitivity ranking)"
+   ]
+  },
+  "provenance": "E1 thread report 2026-12-19T20:00Z (confirm_report.py over /tmp/clw/lab1); counts not yet exported"
+ },
+ {
+  "id": "e2g1/small-bigteacher",
+  "label": "SF18 small net distilled from the big net (E2 gate 1 control)",
+  "domain": "chess",
+  "family": "sf18-small-nnue",
+  "size_bytes": null,
+  "size_kind": "same layout as the original (HalfKAv2_hm x128); exact bytes to record from the exported net",
+  "size_exact": false,
+  "arch": "HalfKAv2_hm 22,528 -> 128 x2, 8 layer stacks (SF18 small net)",
+  "params": 3063808,
+  "compression": {},
+  "training": {
+   "kind": "distill",
+   "teacher": "sf18-big/K0",
+   "student_init": "sf18-small/K0",
+   "data": "e1b/data.py --teacher big: game positions (whole-game split), evaluation positions excluded",
+   "code": "chesslab e1b/train.py + e1b/data.py, commit 5e5a42d (E2 gate 1 training support)",
+   "result_static": "win-probability error vs the big net 0.090 (original small net) -> 0.074",
+   "history": [
+    "original SF18 small net",
+    "distilled from the SF18 big net's static evals (E2 gate 1, single-net control)"
+   ],
+   "to_confirm": [
+    "net file name and sha256 under /tmp/clw/g1-*",
+    "precision of the exported net (int16 FT as the original?)",
+    "training positions, epochs and seed",
+    "which openings produced the training games (overlap with test openings)"
+   ]
+  },
+  "provenance": "E1/E2 thread memory notes 2026-12-19 (gate 1 nets in /tmp/clw/g1-* on the E1 container); fields under to_confirm are not verified",
+  "notes": "Registered, not yet matched. Speed should equal the original (same layout); measured by bench before the match."
+ }
+]

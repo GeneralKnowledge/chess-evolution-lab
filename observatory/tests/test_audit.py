@@ -1,0 +1,201 @@
+import copy
+import json
+import os
+import shutil
+import sqlite3
+
+import pytest
+
+from observatory import analysis, frontier, ingest, records, report, site
+
+REG = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "registry")
+
+
+@pytest.fixture
+def reg_dir(tmp_path):
+    d = tmp_path / "registry"
+    shutil.copytree(REG, d)
+    return str(d)
+
+
+def _claims(rep, pid):
+    return {c["id"]: c for a in rep["audits"] if a["id"] == pid for c in a["claims"]}
+
+
+def test_registry_loads_and_e1_verdicts_match_the_lab():
+    rep = report.build(records.load(REG))
+    c = _claims(rep, "e1-confirm")
+    assert c["primary-0.75MB"]["verdict"] == "confirmed"
+    assert c["primary-1.00MB"]["verdict"] == "confirmed"
+    assert c["primary-1.25MB"]["verdict"] == "inconclusive"
+    assert c["primary-1.50MB"]["verdict"] == "inconclusive"
+    assert c["primary-1.25MB"]["detail"]["threshold"] == pytest.approx(26.87, abs=0.05)   # lab said 27
+    assert c["primary-0.75MB"]["detail"]["holm"]["survives"]
+    assert any(f["level"] == "warn" and f["check"] == "seed-consistency" for f in c["primary-0.75MB"]["findings"])
+
+
+def _write(reg_dir, rel, rows):
+    with open(os.path.join(reg_dir, rel), "w") as f:
+        for r in rows:
+            f.write(json.dumps(r) + "\n")
+
+
+def test_seed_leak_and_post_hoc_are_caught(reg_dir):
+    # a screening result on a reserved confirmation seed
+    _write(reg_dir, "observations/zz-leak.jsonl", [{
+        "id": "leak", "model": "e1c/evo-activity@0.75MB", "reference": "sf18-small/K0", "stage": "screening",
+        "seed": 100001, "ptnml": [10, 10, 10, 10, 10], "conditions": {}}])
+    p = os.path.join(reg_dir, "prereg", "e1-confirm.json")
+    pre = json.load(open(p))
+    pre["frozen_at"] = None
+    json.dump(pre, open(p, "w"))
+    a = analysis.audit_prereg(records.load(reg_dir), records.load(reg_dir).preregs["e1-confirm"])
+    fails = [f["text"] for f in a["findings"] if f["level"] == "fail"]
+    assert any("leak" in t and "reserved seeds" in t for t in fails)
+    assert any("post hoc" in t for t in fails)
+
+
+def test_overlapping_seed_sets_fail(reg_dir):
+    p = os.path.join(reg_dir, "prereg", "e1-confirm.json")
+    pre = json.load(open(p))
+    pre["seeds"]["final"] = [100002, 200001]
+    json.dump(pre, open(p, "w"))
+    reg = records.load(reg_dir)
+    a = analysis.audit_prereg(reg, reg.preregs["e1-confirm"])
+    assert any(f["level"] == "fail" and "overlap" in f["text"] for f in a["findings"])
+
+
+def _confirm_report(path):
+    """A synthetic results/e1-confirm.json in the lab's format (reference-side counts)."""
+    def m(ptn_cand, seed):
+        from observatory import stats
+        e = stats.pentanomial(ptn_cand)
+        return {"elo": e.elo, "elo_err": e.err, "games": 2 * sum(ptn_cand), "ptnml": list(reversed(ptn_cand)), "seed": seed}
+    cands = []
+    for cid, pop, budget, by, p1, p2 in [
+            (101, "evo-activity", 750000, 741688, [70, 60, 50, 15, 5], [65, 60, 55, 15, 5]),
+            (199, "evo-sensitivity", 750000, 731496, [50, 60, 60, 20, 10], [48, 62, 60, 20, 10])]:
+        cands.append({"id": cid, "population": pop, "budget": budget, "bytes": by, "net_sha256": "x" * 64,
+                      "seeds": {"100001": m(p1, 100001), "100002": m(p2, 100002)}})
+    json.dump({"candidates": cands, "seeds": [100001, 100002]}, open(path, "w"))
+
+
+def test_full_import_supersedes_summary_and_selectors_resolve(reg_dir, tmp_path):
+    src = tmp_path / "e1-confirm.json"
+    _confirm_report(src)
+    before = open(src, "rb").read()
+    models, obs = ingest.chesslab_confirm_report(str(src), "abc1234")
+    assert open(src, "rb").read() == before
+    from observatory.__main__ import _write_import
+    _write_import(reg_dir, "e1-confirm", models, obs)
+    reg = records.load(reg_dir)
+    active = {o.id for o in reg.active_observations()}
+    assert not any(i.startswith("e1c-summary/") for i in active)
+    a = analysis.audit_prereg(reg, reg.preregs["e1-confirm"])
+    c = {x["id"]: x for x in a["claims"]}
+    d = c["primary-0.75MB"]["detail"]
+    assert d["a"]["model"] == "e1/cand-101" and d["b"]["model"] == "e1/cand-199"
+    assert d["seed_heterogeneity"]["exact"]
+    assert c["primary-1.00MB"]["verdict"] == "pending"     # its summary was superseded, no counts imported for it
+
+
+def test_ambiguous_selector_fails(reg_dir):
+    _write(reg_dir, "observations/zz-dupe.jsonl", [{
+        "id": "dupe", "model": "e1c/evo-activity@1.00MB", "reference": "sf18-small/K0", "stage": "confirmation",
+        "seeds": [100001, 100002], "elo": -100, "err": 20, "per_seed_elo": {"100001": -90, "100002": -110}}])
+    m = json.load(open(os.path.join(reg_dir, "models.json")))
+    twin = copy.deepcopy([x for x in m if x["id"] == "e1c/evo-activity@1.00MB"][0])
+    twin["id"] = "e1c/twin"
+    m.append(twin)
+    json.dump(m, open(os.path.join(reg_dir, "models.json"), "w"))
+    _write(reg_dir, "observations/zz-twin.jsonl", [{
+        "id": "twin", "model": "e1c/twin", "reference": "sf18-small/K0", "stage": "confirmation",
+        "seeds": [100001, 100002], "elo": -100, "err": 20, "per_seed_elo": {"100001": -90, "100002": -110}}])
+    reg = records.load(reg_dir)
+    c = {x["id"]: x for x in analysis.audit_prereg(reg, reg.preregs["e1-confirm"])["claims"]}
+    assert any("ambiguous" in f["text"] for f in c["primary-1.00MB"]["findings"])
+
+
+def test_labdb_import_is_read_only(tmp_path):
+    lab = tmp_path / "lab"
+    lab.mkdir()
+    db = sqlite3.connect(lab / "lab.db")
+    db.executescript("""
+    create table candidates(id integer primary key, population text, parents text, genome text unique,
+        bytes integer, budget integer, stage text, status text, note text, created real);
+    create table jobs(id integer primary key, cand integer, stage text, kind text, seed integer,
+        need text, status text, worker text, started real, finished real, error text, metrics text);""")
+    from observatory import stats
+    e = stats.pentanomial([10, 20, 40, 20, 10])
+    db.execute("insert into candidates values (7,'evo-sensitivity','[]','{}',990000,1000000,'','','',0)")
+    db.execute("insert into jobs values (1,7,'confirm','match',100001,'','done','w',0,1766170000,null,?)",
+               (json.dumps({"elo": e.elo, "elo_err": e.err, "ptnml": [10, 20, 40, 20, 10], "games": 200}),))
+    db.execute("insert into jobs values (2,7,'confirm','match',100002,'','running','w',0,null,null,null)")
+    db.commit()
+    db.close()
+    before = open(lab / "lab.db", "rb").read()
+    models, obs = ingest.chesslab_labdb(str(lab))
+    assert open(lab / "lab.db", "rb").read() == before
+    assert len(obs) == 1 and obs[0]["stage"] == "confirmation" and obs[0]["model"] == "e1/cand-7"
+
+
+def test_orientation_check_refuses_inconsistent_records():
+    assert ingest.candidate_side([1, 1, 12, 18, 68], -342.04441457492413) == [68, 18, 12, 1, 1]
+    with pytest.raises(ingest.ImportRefused):
+        ingest.candidate_side([1, 1, 12, 18, 68], +50.0)
+
+
+def test_frontier_classification():
+    from observatory import stats
+    pts = [{"model": m, "size": s, "conditions": "c", "est": stats.from_summary(e, err)}
+           for m, s, e, err in [("big-strong", 3e6, 0, 10), ("small-ok", 1e6, -20, 15),
+                                ("mid-bad", 2e6, -150, 20), ("mid-close", 1.5e6, -28, 20)]]
+    frontier.classify(pts)
+    st = {p["model"]: p["frontier_status"] for p in pts}
+    assert st == {"big-strong": "frontier", "small-ok": "frontier", "mid-bad": "dominated", "mid-close": "tied"}
+
+
+def test_report_and_site_render():
+    rep = report.build(records.load(REG))
+    md = report.markdown(rep)
+    html = site.render(rep)
+    assert "Strength vs SF18 small net (original)" in md
+    assert html.startswith("<!DOCTYPE html>") and "<svg" in html
+    assert {p["id"] for p in rep["plans"]} == {"distill-v1", "n1a"}
+
+
+def test_freeze_never_overwrites(reg_dir):
+    from observatory.__main__ import main
+    plan = os.path.join(reg_dir, "distill", "distill-v1.json")
+    main(["--registry", reg_dir, "freeze", plan])
+    reg = records.load(reg_dir)
+    a = analysis.audit_prereg(reg, reg.preregs["distill-v1"])
+    assert all(c["verdict"] == "pending" for c in a["claims"])
+    assert any(f["check"] == "looks" for f in a["findings"])
+    with pytest.raises(SystemExit):
+        main(["--registry", reg_dir, "freeze", plan])
+
+
+def test_distill_protocol_judged_at_first_complete_look(reg_dir):
+    from observatory.__main__ import main
+    main(["--registry", reg_dir, "freeze", os.path.join(reg_dir, "distill", "distill-v1.json")])
+    m = json.load(open(os.path.join(reg_dir, "models.json")))
+    for x in m:
+        if x["id"] == "e2g1/small-bigteacher":
+            x["size_bytes"] = 2897000
+    json.dump(m, open(os.path.join(reg_dir, "models.json"), "w"))
+    rows = [{"id": f"d/{s}", "model": "e2g1/small-bigteacher", "reference": "sf18-small/K0", "stage": "confirmation",
+             "seed": s, "ptnml": [40, 100, 190, 110, 60], "conditions": {}, "time": "2099-01-01T00:00:00Z"}
+            for s in (300001, 300002)]
+    _write(reg_dir, "observations/zz-distill.jsonl", rows)
+    reg = records.load(reg_dir)
+    a = analysis.audit_prereg(reg, reg.preregs["distill-v1"])
+    c = {x["id"]: x for x in a["claims"]}
+    assert any("look 1 of 2" in f["text"] for f in a["findings"])
+    assert c["primary"]["verdict"] == "confirmed"        # +17.4 Elo over 1,000 pairs, z > 2.178
+    assert c["primary"]["detail"]["z"] == 2.178
+    assert "holm" not in c["equivalence"]["detail"]      # secondary: outside the family
+    assert c["equivalence"]["verdict"] in ("inconclusive", "failed")
+    rep = report.build(reg)
+    row = [r for b in rep["boards"] for r in b["rows"] if r["model"] == "e2g1/small-bigteacher"][0]
+    assert row["status"] == "confirmed"

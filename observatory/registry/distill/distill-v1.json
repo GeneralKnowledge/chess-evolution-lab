@@ -1,0 +1,112 @@
+{
+ "id": "distill-v1",
+ "title": "Distillation match: big-net-distilled small net vs the original small net",
+ "status": "registered, not started (needs a CPU slot in the E1 lab; no GPU)",
+ "question": "At equal size and equal search (same layout, same nodes), does distilling the small net from the big net make it play stronger than the original?",
+ "models": {
+  "original": "sf18-small/K0",
+  "distilled": "e2g1/small-bigteacher"
+ },
+ "conditions": {
+  "engine": "sf_18 + patches/sf18-chesslab.patch (bench 2050811), 1 thread, Hash 16 MB",
+  "nodes": 20000,
+  "book": "UHO_Lichess_4852_v1 (primary); noob_3moves or 8moves (secondary, as in the Challenger Lab)",
+  "pairs": "colour-reversed pairs, pentanomial; 500 pairs per seed",
+  "equal_budget": [
+   "identical network layout and file size (both HalfKAv2_hm x128)",
+   "identical node limit per move (20k)",
+   "equal speed checked, not assumed: bench nps of both nets within 2% on the same machine, else an equal-time match (10+0.1) is added",
+   "same binary, same openings, same seeds for both sides of every pair"
+  ]
+ },
+ "seeds": {
+  "screening": [],
+  "confirmation": [
+   300001,
+   300002
+  ],
+  "extension": [
+   300003,
+   300004
+  ],
+  "final": [
+   400001,
+   400002
+  ],
+  "note": "No screening stage: the candidate was fixed before any match (selected on static error only). Seeds 100001-2 and 200001-2 belong to E1 and are not reused."
+ },
+ "contamination_checks": [
+  "the training games' openings: if any test opening also started a training game, report the overlap and re-run the primary on the openings that did not",
+  "evaluation positions (positions-v1.tsv, decisions-v1.json) were excluded from training (e1b/data.py --exclude)"
+ ],
+ "decision_rule": {
+  "GO for N1a": "Primary confirmed at look 1 or look 2 (Pocock z=2.178: lower bound > 0, every seed positive) AND the re-measure on final seeds 400001-2 (500 pairs each) has a point estimate > 0. Then distilling at larger widths (N1a-1) is justified.",
+  "NO-GO": "Primary failed (upper bound < 0): distillation from the big net hurts at width 128. Stop; look at data coverage (endgames) before any GPU spend.",
+  "EQUIVALENT": "Equivalence within ±15 Elo confirmed (secondary): the better teacher adds nothing at width 128. N1a is then a pure capacity bet that this experiment does not support; the user decides.",
+  "INCONCLUSIVE": "After look 2, neither: report the interval; no further extension without a new protocol."
+ },
+ "cost": "look 1 = 1,000 pairs = 2,000 games ≈ 30-35 min on the 4-vCPU cloud lab (1.09 games/s at 4 workers); look 2 doubles it; final seeds another 30 min",
+ "power": "pair-score sd 0.27 near the original -> 1,000 pairs give ±11.6 Elo (95%); a true +15 Elo is detected at look 1 with ≈ 64% probability and by look 2 with ≈ 92% (Pocock 2.178, normal approximation)",
+ "protocol": {
+  "id": "distill-v1",
+  "title": "Distillation match: distilled small net vs original (frozen protocol)",
+  "stage": "confirmation",
+  "reference": "sf18-small/K0",
+  "seeds": {
+   "screening": [],
+   "confirmation": [
+    300001,
+    300002,
+    300003,
+    300004
+   ],
+   "final": [
+    400001,
+    400002
+   ]
+  },
+  "pairs_per_seed": 500,
+  "conditions": {
+   "nodes": 20000,
+   "book": "UHO_Lichess_4852_v1",
+   "engine": "sf_18+sf18-chesslab.patch"
+  },
+  "looks": [
+   {
+    "after_seeds": [
+     300001,
+     300002
+    ],
+    "z": 2.178
+   },
+   {
+    "after_seeds": [
+     300003,
+     300004
+    ],
+    "z": 2.178,
+    "only_if": "look 1 inconclusive"
+   }
+  ],
+  "multiple_comparisons": "holm",
+  "alpha": 0.05,
+  "claims": [
+   {
+    "id": "primary",
+    "kind": "superiority",
+    "b": "e2g1/small-bigteacher",
+    "threshold_elo": 0,
+    "z": 2.178,
+    "statement": "The distilled small net is stronger than the original at equal size and nodes"
+   },
+   {
+    "id": "equivalence",
+    "kind": "equivalence",
+    "b": "e2g1/small-bigteacher",
+    "margin_elo": 15,
+    "secondary": true,
+    "statement": "The distilled small net is within ±15 Elo of the original (secondary, not in the Holm family)"
+   }
+  ]
+ }
+}

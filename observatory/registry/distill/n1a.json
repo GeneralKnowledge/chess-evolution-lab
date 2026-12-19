@@ -1,0 +1,82 @@
+{
+ "id": "n1a",
+ "title": "N1a: distil wider NNUEs from the big net (GPU)",
+ "status": "specified, not started; justified only by a GO from distill-v1; needs a GPU source decision",
+ "question": "Does a wider student, distilled from the SF18 big net, beat the original small net (and later the big net) at equal nodes, and does it still win at equal time?",
+ "depends_on": "distill-v1 decision_rule 'GO for N1a'",
+ "rungs": [
+  {
+   "id": "N1a-1",
+   "layout": "HalfKAv2_hm (small-net inputs)",
+   "widths": [
+    256,
+    512
+   ],
+   "ft_params": {
+    "256": 5767168,
+    "512": 11534336
+   },
+   "opponents": [
+    "sf18-small/K0",
+    "e2g1/small-bigteacher"
+   ],
+   "gate": "each width beats the width below it at equal nodes (superiority, lower bound > 0, fresh seeds), then reported at equal time"
+  },
+  {
+   "id": "N1a-2",
+   "layout": "HalfKAv2_hm (small-net inputs)",
+   "widths": [
+    1024
+   ],
+   "ft_params": {
+    "1024": 23068672
+   },
+   "opponents": [
+    "sf18-small/K0",
+    "sf18-big/K0"
+   ],
+   "gate": "as N1a-1; also placed against the big net"
+  },
+  {
+   "id": "N1a-3",
+   "layout": "FullThreats + HalfKAv2_hm (big-net inputs), per the N1 spec",
+   "widths": [
+    1536,
+    2048
+   ],
+   "ft_params": {
+    "1536": 157261824,
+    "2048": 209682432
+   },
+   "opponents": [
+    "sf18-big/K0"
+   ],
+   "gate": "positive Elo vs the SF18 big net at equal nodes, then a separate equal-time measurement (N1 spec)"
+  }
+ ],
+ "gpu": {
+  "memory": "fp32 weights + gradients + Adam (16 bytes/parameter) dominate: width 512 ≈ 0.2 GB, width 1024 ≈ 0.4 GB, big-layout 2048 ≈ 3.4 GB, plus batch activations. N1a-1/2 fit any 6 GB+ GPU (GTX 1060, T4); N1a-3 wants 16 GB+ (T4, RTX 4090, A100).",
+  "trainer": "nnue-pytorch (official-stockfish) or the chess lab's e1b trainer extended to other widths; the CUDA sparse feature-transformer kernels need a CUDA GPU",
+  "time": "N1a-1/2: estimate hours per width on a T4 for ~1B samples (unverified; measure on a short run first). N1a-3: ≈ 1-3 days per width on an RTX 4090, ≈ $20-65 (N1 spec estimate, factor-of-2 uncertainty).",
+  "options": [
+   "Kaggle T4 (free quota, 12 h sessions with checkpoints, needs the user's yes in the runner thread)",
+   "rented GPU by the hour (RunPod 4090 ≈ $0.89/h)",
+   "laptop GTX 1060 for N1a-1 only (needs the user's explicit go and a thermal check)"
+  ]
+ },
+ "data": {
+  "teacher": "sf18-big/K0 static evals (≈ 42,000 positions/s on 4 vCPUs: 100M labels ≈ 40 min) or search-scored Stockfish binpacks from Hugging Face",
+  "disk": "≈ 13 GB per 100M positions in the e1b feature format (estimate); the cloud container's disk is small and ephemeral, so labels are generated or streamed where the GPU is",
+  "rules": [
+   "split by whole game",
+   "evaluation and decision sets excluded",
+   "test openings never used to start training games, or the overlap reported",
+   "every dataset hashed into the run manifest"
+  ]
+ },
+ "cpu_side": "Matches stay on CPU (fastchess, 20k nodes, pentanomial pairs). A wider net slows search, so every rung reports bench nps and plays an equal-time match (10+0.1) besides the equal-nodes one.",
+ "decision_rule": {
+  "continue": "a rung passes its gate on confirmation seeds and its final-seed re-measure is positive",
+  "stop": "the first rung whose gate fails or stays inconclusive after its predeclared looks stops the ladder (no re-tuning against the same gate)"
+ }
+}
