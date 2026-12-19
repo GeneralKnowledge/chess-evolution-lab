@@ -1,6 +1,6 @@
 # Model Strength Observatory report
 
-Generated 2026-12-19T20:25:04Z from 33 models and 30 observations. Elo is each model against the reference named in the heading, ± the 95% interval (pentanomial pairs). Stage = the strongest evidence available: final > confirmation > screening. Screening estimates of selected winners are biased upwards (they were picked for scoring well).
+Generated 2026-12-19T20:25:36Z from 33 models and 30 observations. Elo is each model against the reference named in the heading, ± the 95% interval (pentanomial pairs). Stage = the strongest evidence available: final > confirmation > screening. Screening estimates of selected winners are biased upwards (they were picked for scoring well).
 
 ## Strength vs SF18 small net (original)
 

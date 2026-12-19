@@ -15,6 +15,9 @@ CSS = """
 @media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;
 --surface-1:#191919;--surface-2:#222;--border:#333;--text-primary:#efefef;--text-secondary:#9c9c9c;--grid:#2a2a2a;
 --series-1:#338ced;--series-2:#e76624;--muted:#6b6b6b}}
+:root[data-theme="dark"] .viz-root{color-scheme:dark;
+--surface-1:#191919;--surface-2:#222;--border:#333;--text-primary:#efefef;--text-secondary:#9c9c9c;--grid:#2a2a2a;
+--series-1:#338ced;--series-2:#e76624;--muted:#6b6b6b}
 body{margin:0;font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
 .viz-root{background:var(--surface-1);color:var(--text-primary);min-height:100vh;padding:16px;box-sizing:border-box}
 main{max-width:1100px;margin:0 auto}
@@ -235,5 +238,8 @@ def render(rep: dict) -> str:
         body += [plan_html(p) for p in rep["plans"]]
     return ("<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' "
             "content='width=device-width,initial-scale=1'><title>Model Strength Observatory</title>"
+            "<meta name='claude:search' content='A dashboard of chess engine network strength versus size: Elo against "
+            "the original net with confidence intervals, a Pareto frontier chart, a statistical audit of preregistered "
+            "claims and planned distillation experiments. Similar to an experiment tracker or leaderboard.'>"
             f"<style>{CSS}</style></head><body><div class='viz-root'><main>{''.join(body)}</main></div>"
             f"<div id='tip'></div><script>{JS}</script></body></html>")
