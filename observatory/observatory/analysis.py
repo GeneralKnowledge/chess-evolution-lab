@@ -27,6 +27,7 @@ class Strength:
 
     def as_dict(self):
         return {"model": self.model, "reference": self.reference, "stage": self.stage,
+                "measure": self.conditions.split("|")[0],
                 "conditions": self.conditions, "seeds": self.seeds,
                 "per_seed": {str(k): v.as_dict() for k, v in self.per_seed.items()},
                 "pooled": self.pooled.as_dict(), "summary_only": self.summary_only,
@@ -34,12 +35,13 @@ class Strength:
 
 
 def strength(obs: list[Observation], model: str, reference: str, stage: str,
-             seeds: list | None = None) -> Strength | None:
+             seeds: list | None = None, measure: str | None = "equal nodes") -> Strength | None:
     """Pool one model's results against one reference at one evidence stage.
     Pentanomial counts are added across seeds (as the chess lab pools); a summary-only
     observation is used as given. Results under different conditions are never pooled:
     the most common condition set wins and the others are left out."""
-    rows = [o for o in obs if o.model == model and o.reference == reference and o.stage == stage]
+    rows = [o for o in obs if o.model == model and o.reference == reference and o.stage == stage
+            and (measure is None or o.measure() == measure)]
     if seeds is not None:
         rows = [o for o in rows if set(o.all_seeds()) <= set(seeds)]
     if not rows:
@@ -62,11 +64,11 @@ def strength(obs: list[Observation], model: str, reference: str, stage: str,
     return Strength(model, reference, stage, cond, per, o.estimate(), [o], True)
 
 
-def best_strength(reg: Registry, model: str, reference: str) -> Strength | None:
+def best_strength(reg: Registry, model: str, reference: str, measure: str = "equal nodes") -> Strength | None:
     """The most advanced evidence stage available (final > confirmation > screening)."""
     obs = reg.active_observations()
     for stage in sorted(EVIDENCE_RANK, key=EVIDENCE_RANK.get, reverse=True):
-        s = strength(obs, model, reference, stage)
+        s = strength(obs, model, reference, stage, measure=measure)
         if s:
             return s
     return None
@@ -75,6 +77,17 @@ def best_strength(reg: Registry, model: str, reference: str) -> Strength | None:
 # --- audit -------------------------------------------------------------------------
 
 PASS, WARN, FAIL, INFO = "pass", "warn", "fail", "info"
+
+# Claim verdicts. "equivalence" exists only for protocols that ask for it (two one-sided tests);
+# a non-inferiority pass is never reported as equivalence.
+VERDICTS = ("superiority", "non-inferiority", "equivalence", "inconclusive", "failed", "pending")
+POSITIVE = ("superiority", "non-inferiority", "equivalence")
+
+
+def _set(res, verdict, label=None):
+    res.verdict = verdict
+    if label:
+        res.detail["label"] = label
 
 
 @dataclass
@@ -92,7 +105,7 @@ class ClaimResult:
     id: str
     kind: str
     statement: str
-    verdict: str                 # confirmed / failed / inconclusive / pending
+    verdict: str                 # one of VERDICTS
     detail: dict = field(default_factory=dict)
     findings: list = field(default_factory=list)
     p: float | None = None
@@ -181,32 +194,46 @@ def audit_prereg(reg: Registry, pre: dict) -> dict:
             findings.append(Finding(INFO, "looks", f"look 1 not complete yet (needs seeds {sorted(test_seeds)})"))
     results = [evaluate_claim(obs, c, ref, stage, test_seeds, pre, reg.models) for c in pre.get("claims", [])]
 
-    # 4. multiple comparisons over the claims that have a p-value
+    # 4. multiple comparisons: Holm within each declared family of this protocol, never across
+    #    protocols. A claim's family is its "family" field, else "primary" (or "secondary" if marked
+    #    secondary). Holm decides a verdict only for the primary family of a protocol that names it.
     alpha = pre.get("alpha", 0.05)
-    secondary = {c["id"] for c in pre.get("claims", []) if c.get("secondary")}
-    pv = {r.id: r.p for r in results if r.p is not None and r.id not in secondary}
     correction = pre.get("multiple_comparisons", "none")
-    mc = {}
-    if len(pv) >= 2:
+    fam_of = {c["id"]: c.get("family") or ("secondary" if c.get("secondary") else "primary")
+              for c in pre.get("claims", [])}
+    families: dict = {}
+    for r in results:
+        r.detail["family"] = fam_of[r.id]
+        if r.p is not None:
+            families.setdefault(fam_of[r.id], {})[r.id] = r.p
+    mc = {"required": correction, "families": {}}
+    for fam, pv in sorted(families.items()):
+        mc["families"][fam] = len(pv)
+        if len(pv) < 2:
+            continue
         h, bh = stats.holm(pv, alpha), stats.benjamini_hochberg(pv, alpha)
+        decides = correction == "holm" and fam == "primary"
         for r in results:
-            if r.id in h:
-                r.detail["holm"] = {"p_adj": round(h[r.id]["p_adj"], 5), "survives": h[r.id]["reject"]}
-                r.detail["bh"] = {"q": round(bh[r.id]["p_adj"], 5), "survives": bh[r.id]["reject"]}
-                if r.verdict == "confirmed":
-                    if h[r.id]["reject"]:
-                        r.findings.append(Finding(PASS, "multiple-comparisons",
-                                                  f"survives Holm over {len(pv)} claims (adjusted p {h[r.id]['p_adj']:.4f})"))
-                    else:
-                        lvl = FAIL if correction == "holm" else WARN
-                        r.findings.append(Finding(lvl, "multiple-comparisons",
-                                                  f"does not survive Holm over {len(pv)} claims (adjusted p {h[r.id]['p_adj']:.4f})"))
-                        if correction == "holm":
-                            r.verdict = "inconclusive"
-        mc = {"family_size": len(pv), "method": "holm (bh shown for reference)", "required": correction}
-        if correction == "none":
-            findings.append(Finding(INFO, "multiple-comparisons",
-                                    f"the protocol names no correction; Holm over its {len(pv)} claims is reported alongside"))
+            if r.id not in h:
+                continue
+            r.detail["holm"] = {"p_adj": round(h[r.id]["p_adj"], 5), "survives": h[r.id]["reject"],
+                                "family": fam, "family_size": len(pv)}
+            r.detail["bh"] = {"q": round(bh[r.id]["p_adj"], 5), "survives": bh[r.id]["reject"]}
+            if r.verdict in POSITIVE:
+                if h[r.id]["reject"]:
+                    r.findings.append(Finding(PASS, "multiple-comparisons",
+                                              f"survives Holm within the {fam} family of {len(pv)} claims "
+                                              f"(adjusted p {h[r.id]['p_adj']:.4f})"))
+                else:
+                    r.findings.append(Finding(FAIL if decides else WARN, "multiple-comparisons",
+                                              f"does not survive Holm within the {fam} family of {len(pv)} claims "
+                                              f"(adjusted p {h[r.id]['p_adj']:.4f})"))
+                    if decides:
+                        _set(r, "inconclusive", r.detail.get("label_if_not_shown") or "not demonstrated after Holm")
+    if correction == "none" and any(len(v) >= 2 for v in families.values()):
+        findings.append(Finding(INFO, "multiple-comparisons",
+                                "the protocol names no correction; Holm within each of its declared families "
+                                f"({', '.join(f'{k}: {len(v)} claims' for k, v in sorted(families.items()))}) is reported alongside"))
     return {"id": pre["id"], "title": pre.get("title", ""), "path": pre.get("_path"), "stage": stage,
             "findings": [f.as_dict() for f in findings], "claims": [r.as_dict() for r in results],
             "multiple_comparisons": mc}
@@ -248,8 +275,10 @@ def evaluate_claim(obs, c: dict, ref: str, stage: str, test_seeds: set, pre: dic
             res.findings.append(Finding(INFO, "completeness", f"no {stage} results yet for {k}"))
             return res
         names[k] = found[0]
-    sb = strength(obs, names["b"], ref, stage, sorted(test_seeds))
-    sa = strength(obs, names["a"], ref, stage, sorted(test_seeds)) if c.get("a") else None
+    meas = c.get("measure", pre.get("measure", "equal nodes"))
+    res.detail["measure"] = meas
+    sb = strength(obs, names["b"], ref, stage, sorted(test_seeds), meas)
+    sa = strength(obs, names["a"], ref, stage, sorted(test_seeds), meas) if c.get("a") else None
     need = [s for s in ([sb] + ([sa] if c.get("a") else []))]
     if any(s is None for s in need):
         res.findings.append(Finding(INFO, "completeness", f"no {stage} results yet"))
@@ -328,7 +357,9 @@ def _difference(res, c, sa: Strength, sb: Strength):
     res.detail.update({"diff": round(d.diff, 2), "threshold": round(thr, 2), "z": round(d.z, 3), "p": round(d.p, 5),
                        "per_seed_diff": {str(k): round(v, 2) for k, v in per.items()}, "method": d.note})
     if passes_mag and same:
-        res.verdict = "confirmed"
+        winner = sb.model if d.diff > 0 else sa.model
+        res.detail["winner"] = winner
+        _set(res, "superiority", f"{winner} confirmed better")
         res.findings.append(Finding(PASS, "threshold", f"diff {_fmt(d.diff)} > {thr:.1f} and the same sign on all "
                                     f"{len(per)} seeds"))
     else:
@@ -339,7 +370,8 @@ def _difference(res, c, sa: Strength, sb: Strength):
             why.append("seeds disagree in sign")
         ruled_out = direction != "either" and (
             (direction == "b_better" and d.diff + thr < 0) or (direction == "a_better" and d.diff - thr > 0))
-        res.verdict = "failed" if ruled_out else "inconclusive"
+        _set(res, "failed" if ruled_out else "inconclusive",
+             "claimed direction ruled out" if ruled_out else "no difference demonstrated")
         res.findings.append(Finding(INFO, "threshold", "; ".join(why)))
     try:
         pd = _paired_or_unpaired(sa, sb)
@@ -364,16 +396,19 @@ def _superiority(res, c, sb: Strength):
     signs_ok = all(v.elo > thr for v in sb.per_seed.values())
     res.detail.update({"elo": round(e.elo, 2), "lo": round(e.lo, 2), "hi": round(e.hi, 2), "threshold": thr,
                        "z": round(z, 3)})
+    res.detail["label_if_not_shown"] = "not demonstrated"
     if e.lo > thr and signs_ok:
-        res.verdict = "confirmed"
+        _set(res, "superiority", "stronger: confirmed")
         res.findings.append(Finding(PASS, "threshold", f"lower bound (z={z:.3f}) {_fmt(e.lo)} > {thr:+g} and every seed above it"))
     elif e.hi < thr:
-        res.verdict = "failed"
+        _set(res, "failed", "weaker: ruled out at the threshold")
         res.findings.append(Finding(INFO, "threshold", f"95% upper bound {_fmt(e.hi)} < {thr:+g}: improvement ruled out"))
     else:
-        res.verdict = "inconclusive"
+        _set(res, "inconclusive", "not demonstrated")
         res.findings.append(Finding(INFO, "threshold", f"interval {_fmt(e.lo)} .. {_fmt(e.hi)} includes {thr:+g}"
-                                    + ("" if signs_ok else "; not every seed above the threshold")))
+                                    + ("" if signs_ok else "; not every seed above the threshold")
+                                    + ". Not demonstrated is not evidence of no effect"
+                                    + (f" ({c['power_note']})" if c.get("power_note") else "")))
 
 
 def _equivalence(res, c, sb: Strength, kind):
@@ -388,14 +423,14 @@ def _equivalence(res, c, sb: Strength, kind):
         res.detail.update({"elo": round(e.elo, 2), "lo": round(lo, 2), "hi": round(e.elo + z * e.se, 2),
                            "threshold": -m, "z": round(z, 3)})
         if lo > -m and seeds_ok:
-            res.verdict = "confirmed"
+            _set(res, "non-inferiority", f"not measurably weaker within -{m:g} Elo (not equivalence)")
             res.findings.append(Finding(PASS, "threshold", f"lower end (z={z:.2f}) {_fmt(lo)} > -{m:g}"
                                         + (" and every seed above -%g" % m if c.get("seeds_above_margin") else "")))
         elif e.elo + z * e.se < -m:
-            res.verdict = "failed"
+            _set(res, "failed", f"weaker by more than {m:g} Elo")
             res.findings.append(Finding(INFO, "threshold", f"upper end {_fmt(e.elo + z * e.se)} < -{m:g}: weaker by more than the margin"))
         else:
-            res.verdict = "inconclusive"
+            _set(res, "inconclusive", f"not shown to be within -{m:g} Elo")
             res.findings.append(Finding(INFO, "threshold", f"interval {_fmt(lo)} .. {_fmt(e.elo + z * e.se)} reaches below -{m:g}"
                                         + ("" if seeds_ok else "; a seed is below the margin")
                                         + "; not finding a difference is not equivalence"))
@@ -406,12 +441,13 @@ def _equivalence(res, c, sb: Strength, kind):
                        "p_tost": round(t.p_tost, 5)})
     ok = t.equivalent if kind == "equivalence" else t.non_inferior
     if ok:
-        res.verdict = "confirmed"
+        _set(res, "equivalence" if kind == "equivalence" else "non-inferiority",
+             f"equivalent within ±{m:g} Elo" if kind == "equivalence" else f"not measurably weaker within -{m:g} Elo (not equivalence)")
         res.findings.append(Finding(PASS, "threshold", f"90% interval {_fmt(t.lo90)} .. {_fmt(t.hi90)} inside "
                                     + (f"±{m:g}" if kind == "equivalence" else f"> -{m:g}")))
     elif (kind == "equivalence" and (t.lo90 >= m or t.hi90 <= -m)) or (kind == "non_inferiority" and t.hi90 <= -m):
-        res.verdict = "failed"
+        _set(res, "failed", "outside the margin")
         res.findings.append(Finding(INFO, "threshold", f"90% interval {_fmt(t.lo90)} .. {_fmt(t.hi90)} lies outside the margin"))
     else:
-        res.verdict = "inconclusive"
+        _set(res, "inconclusive", "not shown within the margin")
         res.findings.append(Finding(INFO, "threshold", f"90% interval {_fmt(t.lo90)} .. {_fmt(t.hi90)} crosses the margin ±{m:g}"))

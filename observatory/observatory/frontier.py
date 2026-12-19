@@ -1,4 +1,8 @@
-"""Strength-versus-size frontier.
+"""Strength-versus-size frontier: a Pareto classification, nothing more.
+
+Being on the frontier says only that no smaller-or-equal model is stronger. It is
+never a claim that a model is as strong as the original; that takes a preregistered
+non-inferiority or equivalence claim.
 
 Each model gets its best available estimate (final > confirmation > screening) against
 one reference under one set of match conditions. Models measured under different
@@ -8,8 +12,9 @@ Dominance is decided with the uncertainty, not the point estimates:
   dominated         another model is no larger AND significantly stronger
                     (difference > 1.96 x combined se)
   tied              another model is no larger and stronger on the point estimate,
-                    but not significantly: indistinguishable from a frontier point
-  frontier          nothing no larger is stronger, even on the point estimate
+                    but not significantly
+  frontier          (shown as "Pareto-optimal") nothing no larger is stronger, even on
+                    the point estimate
 """
 
 from __future__ import annotations
@@ -21,14 +26,14 @@ from .analysis import best_strength
 from .records import Registry
 
 
-def points(reg: Registry, reference: str, models: list | None = None) -> list[dict]:
+def points(reg: Registry, reference: str, models: list | None = None, measure: str = "equal nodes") -> list[dict]:
     out = []
     for mid, m in reg.models.items():
         if models is not None and mid not in models:
             continue
         if mid == reference:
             continue
-        s = best_strength(reg, mid, reference)
+        s = best_strength(reg, mid, reference, measure)
         if not s or m.size_bytes is None:
             continue
         out.append({"model": mid, "label": m.label or mid, "size": m.size_bytes, "size_exact": m.size_exact,

@@ -15,7 +15,7 @@ configurations, checkpoints or output directories.
 cd observatory
 python3 -m observatory check                  # validate the registry
 python3 -m observatory report                 # out/report.json, out/report.md, out/index.html
-python3 -m pytest -q tests                    # 21 tests
+python3 -m pytest -q tests                    # 24 tests
 ```
 
 `out/index.html` is one self-contained page (no server, works on a phone, light
@@ -28,21 +28,38 @@ final seeds > confirmation seeds > screening. Elo with 95% intervals over
 colour-reversed pairs (pentanomial; the same numbers as fastchess and the chess
 lab's `e1/site.combine`, checked in the tests). Per model: size, parameter
 count, compression method and allocation, training history, seeds, opponent and
-match conditions. Results under different conditions (nodes, book, engine) are
-never put on one frontier. A model is:
+match conditions.
+
+**Three measures, never combined.** Equal nodes (evaluation quality), equal time
+(practical strength) and equal memory (deployment efficiency) each get their own
+section; a result is never pooled or ranked across them. An observation's
+measure comes from its conditions (`tc` = equal time, `memory` = equal memory,
+otherwise equal nodes, or an explicit `measure`).
+
+**The frontier is a Pareto classification only.** It never claims that a model
+is as strong as the original; only a preregistered non-inferiority or
+equivalence claim does that.
 
 | | |
 |---|---|
-| frontier | nothing no larger is stronger, even on the point estimate |
+| Pareto-optimal | nothing no larger is stronger, even on the point estimate |
 | tied | something no larger is stronger, but not significantly |
 | dominated | something no larger is significantly stronger (difference > 1.96 × combined se) |
 
-Filled points come from fresh seeds, hollow ones from screening only. Screening
-estimates of selected winners are biased upwards; the page says so.
+Filled points come from fresh seeds, hollow ones from screening only. A
+screening result is never shown as a verdict.
 
-**Status** per model: `screening`, `measured (confirmation)`, or the verdict of a
-preregistered claim that names it: `confirmed`, `failed`, `inconclusive`,
-`pending`.
+**Claim verdicts** (per preregistered claim, shown beside the model it is about):
+
+| Verdict | Meaning |
+|---|---|
+| superiority | stronger, by the protocol's own rule (for a comparison: the winner) |
+| non-inferiority | not measurably weaker within the stated margin. Not equivalence |
+| inconclusive | the rule was not met and the opposite was not shown either. For a superiority claim this reads "not demonstrated", which is not evidence of no effect |
+| failed | the claimed effect is ruled out (e.g. weaker by more than the margin) |
+| pending | results not in yet |
+
+(`equivalence` exists only for a protocol that asks for two one-sided tests.)
 
 ## The statistical audit
 
@@ -56,7 +73,7 @@ For each protocol in `registry/prereg/` the report checks:
 | Threshold | each claim's own frozen rule decides the verdict (below) |
 | Per-seed consistency | the seeds agree on the sign and, by Cochran's Q, on the size |
 | Paired comparison | when opening-level pair scores are imported, the opening-paired difference is reported beside the frozen rule (tighter when both candidates met the same openings) |
-| Multiple comparisons | Holm over the protocol's primary claims (Benjamini-Hochberg shown for reference); it decides the verdict only when the protocol names it, otherwise it is reported |
+| Multiple comparisons | Holm within each declared family of a protocol (a claim's `family`; default `primary`, or `secondary` for reported-only checks), never across protocols; Benjamini-Hochberg shown for reference. It decides a verdict only for the primary family of a protocol that names it, otherwise it is reported |
 
 Claim kinds:
 

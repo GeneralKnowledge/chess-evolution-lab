@@ -97,9 +97,22 @@ class Observation:
             return stats.pentanomial(self.ptnml)
         return stats.from_summary(self.elo, self.err)
 
+    def measure(self) -> str:
+        """Which budget is held equal: nodes (evaluation quality), time (practical strength) or
+        memory (deployment efficiency). Never pooled or ranked together."""
+        c = self.conditions
+        if c.get("measure"):
+            return c["measure"]
+        if c.get("tc"):
+            return "equal time"
+        if c.get("memory"):
+            return "equal memory"
+        return "equal nodes"
+
     def condition_key(self) -> str:
         c = self.conditions
-        return "|".join(f"{k}={c[k]}" for k in sorted(c) if k in ("nodes", "book", "engine", "tc"))
+        return self.measure() + "|" + "|".join(f"{k}={c[k]}" for k in sorted(c)
+                                               if k in ("nodes", "book", "engine", "tc", "memory"))
 
 
 @dataclass

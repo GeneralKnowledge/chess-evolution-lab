@@ -30,9 +30,10 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 th{color:var(--text-secondary);font-weight:600}td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .scroll{overflow-x:auto}
 .badge{display:inline-block;padding:1px 7px;border-radius:9px;font-size:12px;border:1px solid var(--border);white-space:nowrap}
-.b-confirmed::before{content:"✔ ";color:var(--good)}.b-failed::before{content:"✖ ";color:var(--critical)}
-.b-inconclusive::before{content:"◐ ";color:var(--serious)}.b-screening::before{content:"○ ";color:var(--text-secondary)}
-.b-pending::before{content:"… "}
+.b-superiority::before{content:"▲ ";color:var(--good)}.b-non-inferiority::before{content:"≥ ";color:var(--good)}
+.b-equivalence::before{content:"= ";color:var(--good)}.b-failed::before{content:"✖ ";color:var(--critical)}
+.b-inconclusive::before{content:"◐ ";color:var(--serious)}.b-pending::before{content:"… "}
+.note{font-size:12px;color:var(--text-secondary);margin:6px 0 0}
 .lv-pass::before{content:"✔ ";color:var(--good)}.lv-fail::before{content:"✖ ";color:var(--critical)}
 .lv-warn::before{content:"⚠ ";color:var(--serious)}.lv-info::before{content:"ℹ ";color:var(--text-secondary)}
 ul.f{margin:4px 0;padding-left:18px}ul.f li{margin:2px 0;list-style:none;margin-left:-18px}
@@ -128,7 +129,8 @@ def chart(board: dict) -> str:
         filled = r["stage"] in ("confirmation", "final")
         tipt = (f"<b>{E(r['label'])}</b><br>{_fmt_size(r['size'])}{'' if r['size_exact'] else ' (budget)'} · "
                 f"{E(r['method'] or 'original')}<br>Elo {E(_elo(r))} ({E(r['stage'])}, seeds {E(', '.join(map(str, r['seeds'])))})"
-                f"<br>{E(r['frontier'])}{(' by ' + E(r['dominated_by'])) if r['dominated_by'] else ''} · {E(r['status'])}")
+                f"<br>Pareto: {E(r['frontier_label'])}{(' by ' + E(r['dominated_by'])) if r['dominated_by'] else ''}"
+                f"{('<br>claim: ' + E(r['verdict'])) if r['verdict'] else ''}")
         if r["elo"] is None or r["elo"] < FLOOR:
             y = Y(y0 + 10)
             out.append(f'<g data-tip="{E(tipt)}"><circle cx="{x:.1f}" cy="{y:.1f}" r="12" fill="transparent"/>'
@@ -148,26 +150,36 @@ def chart(board: dict) -> str:
                    f'<rect x="{x - 5:.1f}" y="{y - 5:.1f}" width="10" height="10" transform="rotate(45 {x:.1f} {y:.1f})" '
                    f'fill="var(--text-primary)"/><circle cx="{x:.1f}" cy="{y:.1f}" r="12" fill="transparent"/></g>')
     out.append("</svg>")
-    legend = ('<div class="legend"><span><span class="sw" style="background:var(--series-1)"></span>frontier</span>'
+    legend = ('<div class="legend"><span><span class="sw" style="background:var(--series-1)"></span>Pareto-optimal</span>'
               '<span><span class="sw" style="background:var(--series-2)"></span>tied with a smaller model (not significant)</span>'
               '<span><span class="sw" style="background:var(--muted)"></span>dominated (significantly)</span>'
               '<span>● fresh seeds (confirmation/final) · ○ screening only</span>'
               f'<span>▼ below {FLOOR:+.0f} Elo</span><span>◆ original</span></div>')
-    return legend + "".join(out)
+    note = ('<p class="note">Pareto classification only: a point on the line means no smaller-or-equal model is '
+            'stronger. It is not a claim that the model is as strong as the original; only a preregistered '
+            'non-inferiority or equivalence claim says that.</p>')
+    return legend + "".join(out) + note
+
+
+def _badges(claims):
+    if not claims:
+        return "—"
+    return " ".join(f"<span class='badge b-{E(c['verdict'])}' title='{E(c['protocol'] + ' / ' + c['claim'])}'>"
+                    f"{E(c['verdict'])}</span><br><small>{E(c['label'])}</small>" for c in claims)
 
 
 def board_table(board):
     h = ['<div class="scroll"><table><tr><th>Model</th><th>Size</th><th>Method / allocation</th><th>Training</th>'
-         '<th>Evidence</th><th class="num">Elo ± 95%</th><th>Frontier</th><th>Status</th></tr>']
+         '<th>Evidence</th><th class="num">Elo ± 95%</th><th>Pareto</th><th>Claim verdict</th></tr>']
     for r in board["rows"]:
         h.append(
             f"<tr><td>{E(r['label'])}</td><td class='num'>{_fmt_size(r['size'])}{'' if r['size_exact'] else ' ≤'}</td>"
             f"<td>{E(r['method'])}<br><small>{E(str(r['allocation']))}</small></td><td>{E(r['training'])}</td>"
-            f"<td>{E(r['stage'])}<br><small>seeds {E(', '.join(map(str, r['seeds'])))}"
+            f"<td>{E(r['evidence'])}<br><small>seeds {E(', '.join(map(str, r['seeds'])))}"
             f"{' · summary' if r['summary_only'] else ''}</small></td>"
-            f"<td class='num'>{E(_elo(r))}</td><td>{E(r['frontier'])}"
+            f"<td class='num'>{E(_elo(r))}</td><td>{E(r['frontier_label'])}"
             f"{('<br><small>by ' + E(r['dominated_by']) + '</small>') if r['dominated_by'] else ''}</td>"
-            f"<td><span class='badge b-{E(r['status'].split()[0])}'>{E(r['status'])}</span></td></tr>")
+            f"<td>{_badges(r['claims'])}</td></tr>")
     h.append("</table></div>")
     return "".join(h)
 
@@ -176,7 +188,7 @@ def audit_html(a):
     h = [f"<div class='card'><h3>{E(a['title'] or a['id'])}</h3><p class='sub'>Protocol <code>{E(a['path'] or '')}</code>, "
          f"judged at the {E(a['stage'])} stage.</p><ul class='f'>"]
     h += [f"<li class='lv-{E(f['level'])}'><b>{E(f['check'])}</b>: {E(f['text'])}</li>" for f in a["findings"]]
-    h.append("</ul><div class='scroll'><table><tr><th>Claim</th><th>Result</th><th>Verdict</th><th>Holm</th></tr>")
+    h.append("</ul><div class='scroll'><table><tr><th>Claim</th><th>Family</th><th>Result</th><th>Verdict</th><th>Holm within family</th></tr>")
     for c in a["claims"]:
         d = c["detail"]
         if c["kind"] == "difference" and "diff" in d:
@@ -189,13 +201,15 @@ def audit_html(a):
         else:
             res = "no data yet"
         hm = d.get("holm")
-        hcell = "" if not hm else f"{hm['p_adj']:.4f} {'✔' if hm['survives'] else '✖'}"
+        hcell = "" if not hm else f"{hm['p_adj']:.4f} {'✔' if hm['survives'] else '✖'} (of {hm['family_size']})"
         notes = "".join(f"<li class='lv-{E(f['level'])}'>{E(f['text'])}</li>" for f in c["findings"])
         warns = [f for f in c["findings"] if f["level"] in ("warn", "fail")]
         flag = "".join(f"<div class='lv-{E(f['level'])}'><small>{E(f['text'])}</small></div>" for f in warns
                        if f["check"] != "evidence")
         h.append(f"<tr><td>{E(c['statement'] or c['id'])}<details><summary>checks</summary><ul class='f'>{notes}</ul>"
-                 f"</details></td><td>{E(res)}{flag}</td><td><span class='badge b-{E(c['verdict'])}'>{E(c['verdict'])}</span></td>"
+                 f"</details></td><td>{E(d.get('family', ''))}</td><td>{E(res)}{flag}</td>"
+                 f"<td><span class='badge b-{E(c['verdict'])}'>{E(c['verdict'])}</span>"
+                 f"{('<br><small>' + E(d['label']) + '</small>') if d.get('label') and d['label'] != c['verdict'] else ''}</td>"
                  f"<td class='num'>{E(hcell)}</td></tr>")
     h.append("</table></div></div>")
     return "".join(h)
@@ -219,17 +233,28 @@ def plan_html(p):
 
 def render(rep: dict) -> str:
     n_conf = sum(1 for b in rep["boards"] for r in b["rows"] if r["stage"] in ("confirmation", "final"))
-    n_claims = sum(len(a["claims"]) for a in rep["audits"])
-    n_ok = sum(1 for a in rep["audits"] for c in a["claims"] if c["verdict"] == "confirmed")
     tiles = (f"<div class='tiles'><div class='card tile'><div class='v'>{rep['models']}</div><div class='k'>models registered</div></div>"
              f"<div class='card tile'><div class='v'>{rep['observations']}</div><div class='k'>match results</div></div>"
-             f"<div class='card tile'><div class='v'>{n_conf}</div><div class='k'>measured on fresh seeds</div></div>"
-             f"<div class='card tile'><div class='v'>{n_ok} / {n_claims}</div><div class='k'>preregistered claims confirmed</div></div></div>")
+             f"<div class='card tile'><div class='v'>{n_conf}</div><div class='k'>measured on fresh seeds</div></div></div>")
+    # claim counts per protocol (never pooled across protocols or families)
+    rows = []
+    for a in rep["audits"]:
+        cnt = {}
+        for c in a["claims"]:
+            cnt[c["verdict"]] = cnt.get(c["verdict"], 0) + 1
+        cells = "".join(f"<td class='num'>{cnt.get(v, 0) or ''}</td>" for v in
+                        ("superiority", "non-inferiority", "inconclusive", "failed", "pending"))
+        rows.append(f"<tr><td>{E(a['title'] or a['id'])}</td>{cells}</tr>")
+    tiles += ("<div class='card'><div class='scroll'><table><tr><th>Protocol</th><th class='num'>superiority</th>"
+              "<th class='num'>non-inferiority</th><th class='num'>inconclusive</th><th class='num'>failed</th>"
+              "<th class='num'>pending</th></tr>" + "".join(rows) + "</table></div><p class='note'>Counted per protocol; "
+              "Holm is applied within each protocol's declared families, never across protocols.</p></div>")
     body = [f"<h1>Model Strength Observatory</h1><p class='sub'>Generated {E(rep['generated_at'])}. Elo is against the "
             "original net in each section's title, ± the 95% interval over colour-reversed pairs. Screening results of "
-            "selected winners are biased upwards; only fresh-seed results decide.</p>", tiles]
+            "selected winners are biased upwards; only fresh-seed results decide. Equal nodes (evaluation quality), equal "
+            "time (practical strength) and equal memory (deployment efficiency) are reported separately and never combined.</p>", tiles]
     for b in rep["boards"]:
-        body.append(f"<h2>Strength vs {E(b['reference_label'])}</h2><div class='card'>{chart(b)}</div>")
+        body.append(f"<h2>Strength vs {E(b['reference_label'])}: {E(b['measure'])}</h2><div class='card'>{chart(b)}</div>")
         body.append(f"<details open><summary>Table ({len(b['rows'])} models)</summary>{board_table(b)}</details>")
     body.append("<h2>Statistical audit</h2>")
     body += [audit_html(a) for a in rep["audits"]]

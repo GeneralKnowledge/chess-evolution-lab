@@ -52,14 +52,14 @@
    "margin_elo": 20,
    "z": 1.959963984540054,
    "seeds_above_margin": true,
-   "secondary": true,
    "b": {
     "select": {
      "compression.allocation": "evo-activity",
      "compression.budget_bytes": 1750000
     }
    },
-   "statement": "1.75 MB evo-activity: not measurably weaker than the original (pooled 95% lower end > -20 and both seeds > -20)"
+   "statement": "1.75 MB evo-activity: not measurably weaker than the original within -20 Elo (pooled 95% lower end > -20 and both seeds > -20)",
+   "family": "non-inferiority"
   },
   {
    "id": "noninf-1.75MB-evo-sensitivity",
@@ -67,14 +67,14 @@
    "margin_elo": 20,
    "z": 1.959963984540054,
    "seeds_above_margin": true,
-   "secondary": true,
    "b": {
     "select": {
      "compression.allocation": "evo-sensitivity",
      "compression.budget_bytes": 1750000
     }
    },
-   "statement": "1.75 MB evo-sensitivity: not measurably weaker than the original (pooled 95% lower end > -20 and both seeds > -20)"
+   "statement": "1.75 MB evo-sensitivity: not measurably weaker than the original within -20 Elo (pooled 95% lower end > -20 and both seeds > -20)",
+   "family": "non-inferiority"
   },
   {
    "id": "primary-2.00MB",
@@ -100,14 +100,14 @@
    "margin_elo": 20,
    "z": 1.959963984540054,
    "seeds_above_margin": true,
-   "secondary": true,
    "b": {
     "select": {
      "compression.allocation": "evo-activity",
      "compression.budget_bytes": 2000000
     }
    },
-   "statement": "2.00 MB evo-activity: not measurably weaker than the original (pooled 95% lower end > -20 and both seeds > -20)"
+   "statement": "2.00 MB evo-activity: not measurably weaker than the original within -20 Elo (pooled 95% lower end > -20 and both seeds > -20)",
+   "family": "non-inferiority"
   },
   {
    "id": "noninf-2.00MB-evo-sensitivity",
@@ -115,14 +115,14 @@
    "margin_elo": 20,
    "z": 1.959963984540054,
    "seeds_above_margin": true,
-   "secondary": true,
    "b": {
     "select": {
      "compression.allocation": "evo-sensitivity",
      "compression.budget_bytes": 2000000
     }
    },
-   "statement": "2.00 MB evo-sensitivity: not measurably weaker than the original (pooled 95% lower end > -20 and both seeds > -20)"
+   "statement": "2.00 MB evo-sensitivity: not measurably weaker than the original within -20 Elo (pooled 95% lower end > -20 and both seeds > -20)",
+   "family": "non-inferiority"
   },
   {
    "id": "primary-2.50MB",
@@ -148,14 +148,14 @@
    "margin_elo": 20,
    "z": 1.959963984540054,
    "seeds_above_margin": true,
-   "secondary": true,
    "b": {
     "select": {
      "compression.allocation": "evo-activity",
      "compression.budget_bytes": 2500000
     }
    },
-   "statement": "2.50 MB evo-activity: not measurably weaker than the original (pooled 95% lower end > -20 and both seeds > -20)"
+   "statement": "2.50 MB evo-activity: not measurably weaker than the original within -20 Elo (pooled 95% lower end > -20 and both seeds > -20)",
+   "family": "non-inferiority"
   },
   {
    "id": "noninf-2.50MB-evo-sensitivity",
@@ -163,14 +163,14 @@
    "margin_elo": 20,
    "z": 1.959963984540054,
    "seeds_above_margin": true,
-   "secondary": true,
    "b": {
     "select": {
      "compression.allocation": "evo-sensitivity",
      "compression.budget_bytes": 2500000
     }
    },
-   "statement": "2.50 MB evo-sensitivity: not measurably weaker than the original (pooled 95% lower end > -20 and both seeds > -20)"
+   "statement": "2.50 MB evo-sensitivity: not measurably weaker than the original within -20 Elo (pooled 95% lower end > -20 and both seeds > -20)",
+   "family": "non-inferiority"
   },
   {
    "id": "primary-2.90MB",
@@ -196,14 +196,14 @@
    "margin_elo": 20,
    "z": 1.959963984540054,
    "seeds_above_margin": true,
-   "secondary": true,
    "b": {
     "select": {
      "compression.allocation": "evo-activity",
      "compression.budget_bytes": 2900000
     }
    },
-   "statement": "2.90 MB evo-activity: not measurably weaker than the original (pooled 95% lower end > -20 and both seeds > -20)"
+   "statement": "2.90 MB evo-activity: not measurably weaker than the original within -20 Elo (pooled 95% lower end > -20 and both seeds > -20)",
+   "family": "non-inferiority"
   },
   {
    "id": "noninf-2.90MB-evo-sensitivity",
@@ -211,14 +211,14 @@
    "margin_elo": 20,
    "z": 1.959963984540054,
    "seeds_above_margin": true,
-   "secondary": true,
    "b": {
     "select": {
      "compression.allocation": "evo-sensitivity",
      "compression.budget_bytes": 2900000
     }
    },
-   "statement": "2.90 MB evo-sensitivity: not measurably weaker than the original (pooled 95% lower end > -20 and both seeds > -20)"
+   "statement": "2.90 MB evo-sensitivity: not measurably weaker than the original within -20 Elo (pooled 95% lower end > -20 and both seeds > -20)",
+   "family": "non-inferiority"
   }
  ]
 }

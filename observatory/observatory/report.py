@@ -17,40 +17,53 @@ def _n(x, nd=1, sign=True):
     return f"{x:+.{nd}f}" if sign else f"{x:.{nd}f}"
 
 
-def model_status(mid: str, audits: list[dict], stage: str | None) -> str:
-    """screening / measured on fresh seeds, or a claim verdict where a claim names the model."""
-    verdicts = []
+FRONTIER_LABEL = {"frontier": "Pareto-optimal", "tied": "tied (not significant)", "dominated": "dominated",
+                  "unmeasurable": "unmeasurable"}
+
+
+def model_claims(mid: str, audits: list[dict]) -> list[dict]:
+    """Verdicts of preregistered claims about this model. A difference claim counts for the
+    model it found better (superiority over the other); the other model gets no verdict from it."""
+    out = []
     for a in audits:
         for c in a["claims"]:
             d = c.get("detail", {})
+            involved = mid in (d.get("a", {}).get("model"), d.get("b", {}).get("model"))
             if c["kind"] == "difference":
-                if mid not in (d.get("a", {}).get("model"), d.get("b", {}).get("model")):
+                if not involved or (c["verdict"] == "superiority" and d.get("winner") != mid):
                     continue
-                if c["verdict"] == "confirmed":
-                    winner = d["b"]["model"] if d.get("diff", 0) > 0 else d["a"]["model"]
-                    verdicts.append("confirmed" if winner == mid else "failed")
-                else:
-                    verdicts.append(c["verdict"])
-            elif d.get("b", {}).get("model") == mid:
-                verdicts.append(c["verdict"])
-    for v in ("confirmed", "failed", "inconclusive", "pending"):
-        if v in verdicts:
+            elif d.get("b", {}).get("model") != mid:
+                continue
+            out.append({"protocol": a["id"], "claim": c["id"], "verdict": c["verdict"],
+                        "label": d.get("label", c["verdict"]), "family": d.get("family"),
+                        "vs": d.get("b", {}).get("reference")})
+    return out
+
+
+def model_verdict(claims: list[dict]) -> str:
+    """One of superiority / non-inferiority / equivalence / inconclusive / failed / pending, or '' (no claim)."""
+    prim = [c for c in claims if c.get("family") != "secondary"] or claims
+    for v in ("superiority", "non-inferiority", "equivalence", "failed", "inconclusive", "pending"):
+        if any(c["verdict"] == v for c in prim):
             return v
-    return {"screening": "screening", "exploratory": "screening"}.get(stage, f"measured ({stage})" if stage else "no data")
+    return ""
 
 
 def build(reg: Registry) -> dict:
     audits = [audit_prereg(reg, p) for p in sorted(reg.preregs.values(), key=lambda p: p.get("frozen_at") or "")]
-    refs = sorted({o.reference for o in reg.active_observations()})
+    pairs = sorted({(o.reference, o.measure()) for o in reg.active_observations()})
     boards = []
-    for ref in refs:
-        pts = frontier.classify(frontier.points(reg, ref))
+    for ref, meas in pairs:
+        pts = frontier.classify(frontier.points(reg, ref, measure=meas))
+        if not pts:
+            continue
         rows = []
         for p in sorted(pts, key=lambda p: (-p["size"])):
             m = reg.models[p["model"]]
             e = p["est"]
-            s_all = {st: strength(reg.active_observations(), p["model"], ref, st)
+            s_all = {st: strength(reg.active_observations(), p["model"], ref, st, measure=meas)
                      for st in ("screening", "confirmation", "final")}
+            mc = [c for c in model_claims(p["model"], audits) if c["vs"] in (None, ref)]
             rows.append({
                 "model": p["model"], "label": p["label"], "size": p["size"], "size_exact": p["size_exact"],
                 "params": m.params, "method": m.compression.get("method", ""),
@@ -58,16 +71,22 @@ def build(reg: Registry) -> dict:
                 "history": m.training.get("history", []), "stage": p["stage"], "seeds": p["seeds"],
                 "elo": _json(e.elo), "err": _json(e.err), "lo": _json(e.lo), "hi": _json(e.hi), "pairs": e.pairs,
                 "summary_only": p["summary_only"], "conditions": p["conditions"],
-                "frontier": p["frontier_status"], "dominated_by": p["dominated_by"],
-                "status": model_status(p["model"], audits, p["stage"]),
+                "frontier": p["frontier_status"], "frontier_label": FRONTIER_LABEL[p["frontier_status"]],
+                "dominated_by": p["dominated_by"],
+                "evidence": {"screening": "screening only", "exploratory": "screening only"}.get(p["stage"], f"fresh seeds ({p['stage']})"),
+                "verdict": model_verdict(mc), "claims": mc,
                 "by_stage": {st: ({"elo": _json(s.pooled.elo), "err": _json(s.pooled.err), "seeds": s.seeds}
                                   if s else None) for st, s in s_all.items()},
                 "opponents": ref,
             })
         rm = reg.models.get(ref)
-        boards.append({"reference": ref, "reference_label": rm.label if rm else ref,
+        boards.append({"reference": ref, "measure": meas, "reference_label": rm.label if rm else ref,
                        "reference_size": rm.size_bytes if rm else None, "rows": rows})
-    boards.sort(key=lambda b: -len(b["rows"]))
+    order = {"equal nodes": 0, "equal time": 1, "equal memory": 2}
+    size = {}
+    for b in boards:
+        size[b["reference"]] = max(size.get(b["reference"], 0), len(b["rows"]))
+    boards.sort(key=lambda b: (-size[b["reference"]], b["reference"], order.get(b["measure"], 9)))
     plans = [{k: v for k, v in p.items()} for p in reg.plans.values()]
     return {"generated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "models": len(reg.models), "observations": len(reg.active_observations()),
@@ -85,24 +104,29 @@ def markdown(rep: dict) -> str:
          f"Generated {rep['generated_at']} from {rep['models']} models and {rep['observations']} observations. "
          "Elo is each model against the reference named in the heading, ± the 95% interval "
          "(pentanomial pairs). Stage = the strongest evidence available: final > confirmation > screening. "
-         "Screening estimates of selected winners are biased upwards (they were picked for scoring well).", ""]
+         "Screening estimates of selected winners are biased upwards (they were picked for scoring well); "
+         "a screening result is never shown as a verdict. Equal nodes (evaluation quality), equal time "
+         "(practical strength) and equal memory (deployment efficiency) are separate sections and are never "
+         "combined into one score. The frontier column is a Pareto classification only: it is not a claim "
+         "that a model is as strong as the original.", ""]
     for b in rep["boards"]:
-        L += [f"## Strength vs {b['reference_label']}", "",
-              "| Model | Size | Method | Allocation | Stage (seeds) | Elo | Frontier | Status |",
+        L += [f"## Strength vs {b['reference_label']}: {b['measure']}", "",
+              "| Model | Size | Method | Allocation | Evidence (seeds) | Elo | Pareto | Claim verdict |",
               "|---|---|---|---|---|---|---|---|"]
         for r in b["rows"]:
             size = f"{r['size'] / 1e6:.2f} MB" + ("" if r["size_exact"] else " (≤)")
             elo = "unmeasurable" if r["elo"] is None else (_n(r["elo"], 0) + (f" ± {r['err']:.0f}" if r["err"] is not None else " (no interval)"))
-            fr = r["frontier"] + (f" (by {r['dominated_by']})" if r["dominated_by"] else "")
-            L.append(f"| {r['label']} | {size} | {r['method']} | {r['allocation']} | {r['stage']} "
-                     f"({', '.join(map(str, r['seeds']))}) | {elo}{' †' if r['summary_only'] else ''} | {fr} | {r['status']} |")
+            fr = r["frontier_label"] + (f" (by {r['dominated_by']})" if r["dominated_by"] else "")
+            verdict = "; ".join(f"{c['verdict']}: {c['label']}" for c in r["claims"]) or "—"
+            L.append(f"| {r['label']} | {size} | {r['method']} | {r['allocation']} | {r['evidence']} "
+                     f"({', '.join(map(str, r['seeds']))}) | {elo}{' †' if r['summary_only'] else ''} | {fr} | {verdict} |")
         L += ["", "† summary figures copied from a report; counts not yet imported.", ""]
     L += ["## Statistical audit", ""]
     for a in rep["audits"]:
         L += [f"### {a['title'] or a['id']}", "", f"Protocol: `{a['path']}`, judged at the {a['stage']} stage.", ""]
         for f in a["findings"]:
             L.append(f"- **{f['level']}** {f['check']}: {f['text']}")
-        L += ["", "| Claim | Kind | Result | Verdict | Holm |", "|---|---|---|---|---|"]
+        L += ["", "| Claim | Kind | Family | Result | Verdict | Holm (within family) |", "|---|---|---|---|---|---|"]
         for c in a["claims"]:
             d = c["detail"]
             if c["kind"] == "difference" and "diff" in d:
@@ -115,8 +139,10 @@ def markdown(rep: dict) -> str:
             else:
                 res = "no data yet"
             h = d.get("holm")
-            holm = "" if not h else f"p_adj {h['p_adj']:.4f} ({'survives' if h['survives'] else 'does not survive'})"
-            L.append(f"| {c['statement'] or c['id']} | {c['kind']} | {res} | **{c['verdict']}** | {holm} |")
+            holm = "" if not h else f"p_adj {h['p_adj']:.4f} of {h['family_size']} ({'survives' if h['survives'] else 'does not survive'})"
+            lab = d.get("label")
+            L.append(f"| {c['statement'] or c['id']} | {c['kind']} | {d.get('family', '')} | {res} | "
+                     f"**{c['verdict']}**{(': ' + lab) if lab and lab != c['verdict'] else ''} | {holm} |")
         L.append("")
         for c in a["claims"]:
             notes = [f for f in c["findings"] if f["level"] in ("warn", "fail")]

@@ -1,10 +1,11 @@
 {
- "generated_at": "2026-12-19T20:30:34Z",
+ "generated_at": "2026-12-19T20:36:14Z",
  "models": 34,
  "observations": 30,
  "boards": [
   {
    "reference": "sf18-small/K0",
+   "measure": "equal nodes",
    "reference_label": "SF18 small net (original)",
    "reference_size": 2897476,
    "rows": [
@@ -30,10 +31,13 @@
      "hi": 33.6,
      "pairs": 100,
      "summary_only": false,
-     "conditions": "book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+     "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
      "frontier": "tied",
+     "frontier_label": "tied (not significant)",
      "dominated_by": "sf18-small/K1",
-     "status": "screening",
+     "evidence": "screening only",
+     "verdict": "",
+     "claims": [],
      "by_stage": {
       "screening": {
        "elo": -1.74,
@@ -69,10 +73,13 @@
      "hi": null,
      "pairs": 100,
      "summary_only": false,
-     "conditions": "book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+     "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
      "frontier": "frontier",
+     "frontier_label": "Pareto-optimal",
      "dominated_by": null,
-     "status": "screening",
+     "evidence": "screening only",
+     "verdict": "",
+     "claims": [],
      "by_stage": {
       "screening": {
        "elo": -0.0,
@@ -108,10 +115,13 @@
      "hi": -55.21,
      "pairs": 100,
      "summary_only": false,
-     "conditions": "book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+     "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
      "frontier": "dominated",
+     "frontier_label": "dominated",
      "dominated_by": "sf18-small/U1",
-     "status": "screening",
+     "evidence": "screening only",
+     "verdict": "",
+     "claims": [],
      "by_stage": {
       "screening": {
        "elo": -94.32,
@@ -147,10 +157,13 @@
      "hi": -275.05,
      "pairs": 100,
      "summary_only": false,
-     "conditions": "book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+     "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
      "frontier": "dominated",
+     "frontier_label": "dominated",
      "dominated_by": "sf18-small/U1",
-     "status": "screening",
+     "evidence": "screening only",
+     "verdict": "",
+     "claims": [],
      "by_stage": {
       "screening": {
        "elo": -342.04,
@@ -188,10 +201,22 @@
      "hi": -7,
      "pairs": null,
      "summary_only": true,
-     "conditions": "book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+     "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
      "frontier": "frontier",
+     "frontier_label": "Pareto-optimal",
      "dominated_by": null,
-     "status": "inconclusive",
+     "evidence": "fresh seeds (confirmation)",
+     "verdict": "inconclusive",
+     "claims": [
+      {
+       "protocol": "e1-confirm",
+       "claim": "primary-1.50MB",
+       "verdict": "inconclusive",
+       "label": "no difference demonstrated",
+       "family": "primary",
+       "vs": "sf18-small/K0"
+      }
+     ],
      "by_stage": {
       "screening": null,
       "confirmation": {
@@ -230,10 +255,22 @@
      "hi": -16,
      "pairs": null,
      "summary_only": true,
-     "conditions": "book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+     "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
      "frontier": "tied",
+     "frontier_label": "tied (not significant)",
      "dominated_by": "e1c/evo-activity@1.50MB",
-     "status": "inconclusive",
+     "evidence": "fresh seeds (confirmation)",
+     "verdict": "inconclusive",
+     "claims": [
+      {
+       "protocol": "e1-confirm",
+       "claim": "primary-1.50MB",
+       "verdict": "inconclusive",
+       "label": "no difference demonstrated",
+       "family": "primary",
+       "vs": "sf18-small/K0"
+      }
+     ],
      "by_stage": {
       "screening": null,
       "confirmation": {
@@ -270,10 +307,13 @@
      "hi": -16.54,
      "pairs": 400,
      "summary_only": false,
-     "conditions": "book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+     "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
      "frontier": "tied",
+     "frontier_label": "tied (not significant)",
      "dominated_by": "e1c/evo-sensitivity@1.25MB",
-     "status": "screening",
+     "evidence": "screening only",
+     "verdict": "",
+     "claims": [],
      "by_stage": {
       "screening": {
        "elo": -35.74,
@@ -311,10 +351,22 @@
      "hi": -30,
      "pairs": null,
      "summary_only": true,
-     "conditions": "book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+     "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
      "frontier": "tied",
+     "frontier_label": "tied (not significant)",
      "dominated_by": "e1c/evo-sensitivity@1.25MB",
-     "status": "inconclusive",
+     "evidence": "fresh seeds (confirmation)",
+     "verdict": "inconclusive",
+     "claims": [
+      {
+       "protocol": "e1-confirm",
+       "claim": "primary-1.25MB",
+       "verdict": "inconclusive",
+       "label": "no difference demonstrated",
+       "family": "primary",
+       "vs": "sf18-small/K0"
+      }
+     ],
      "by_stage": {
       "screening": null,
       "confirmation": {
@@ -353,10 +405,22 @@
      "hi": -10,
      "pairs": null,
      "summary_only": true,
-     "conditions": "book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+     "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
      "frontier": "frontier",
+     "frontier_label": "Pareto-optimal",
      "dominated_by": null,
-     "status": "inconclusive",
+     "evidence": "fresh seeds (confirmation)",
+     "verdict": "inconclusive",
+     "claims": [
+      {
+       "protocol": "e1-confirm",
+       "claim": "primary-1.25MB",
+       "verdict": "inconclusive",
+       "label": "no difference demonstrated",
+       "family": "primary",
+       "vs": "sf18-small/K0"
+      }
+     ],
      "by_stage": {
       "screening": null,
       "confirmation": {
@@ -394,10 +458,13 @@
      "hi": -28.29,
      "pairs": 150,
      "summary_only": false,
-     "conditions": "book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+     "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
      "frontier": "frontier",
+     "frontier_label": "Pareto-optimal",
      "dominated_by": null,
-     "status": "screening",
+     "evidence": "screening only",
+     "verdict": "",
+     "claims": [],
      "by_stage": {
       "screening": {
        "elo": -64.42,
@@ -433,10 +500,13 @@
      "hi": -107.15,
      "pairs": 100,
      "summary_only": false,
-     "conditions": "book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+     "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
      "frontier": "dominated",
+     "frontier_label": "dominated",
      "dominated_by": "e1c/evo-sensitivity@1.00MB",
-     "status": "screening",
+     "evidence": "screening only",
+     "verdict": "",
+     "claims": [],
      "by_stage": {
       "screening": {
        "elo": -149.26,
@@ -474,10 +544,13 @@
      "hi": -97,
      "pairs": null,
      "summary_only": true,
-     "conditions": "book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+     "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
      "frontier": "dominated",
+     "frontier_label": "dominated",
      "dominated_by": "e1c/evo-sensitivity@1.00MB",
-     "status": "failed",
+     "evidence": "fresh seeds (confirmation)",
+     "verdict": "",
+     "claims": [],
      "by_stage": {
       "screening": null,
       "confirmation": {
@@ -516,10 +589,22 @@
      "hi": -49,
      "pairs": null,
      "summary_only": true,
-     "conditions": "book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+     "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
      "frontier": "frontier",
+     "frontier_label": "Pareto-optimal",
      "dominated_by": null,
-     "status": "confirmed",
+     "evidence": "fresh seeds (confirmation)",
+     "verdict": "superiority",
+     "claims": [
+      {
+       "protocol": "e1-confirm",
+       "claim": "primary-1.00MB",
+       "verdict": "superiority",
+       "label": "e1c/evo-sensitivity@1.00MB confirmed better",
+       "family": "primary",
+       "vs": "sf18-small/K0"
+      }
+     ],
      "by_stage": {
       "screening": null,
       "confirmation": {
@@ -556,10 +641,13 @@
      "hi": null,
      "pairs": 100,
      "summary_only": false,
-     "conditions": "book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+     "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
      "frontier": "unmeasurable",
+     "frontier_label": "unmeasurable",
      "dominated_by": null,
-     "status": "screening",
+     "evidence": "screening only",
+     "verdict": "",
+     "claims": [],
      "by_stage": {
       "screening": {
        "elo": null,
@@ -596,10 +684,13 @@
      "hi": -77.89,
      "pairs": 150,
      "summary_only": false,
-     "conditions": "book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+     "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
      "frontier": "frontier",
+     "frontier_label": "Pareto-optimal",
      "dominated_by": null,
-     "status": "screening",
+     "evidence": "screening only",
+     "verdict": "",
+     "claims": [],
      "by_stage": {
       "screening": {
        "elo": -112.65,
@@ -636,10 +727,13 @@
      "hi": -110.39,
      "pairs": 100,
      "summary_only": false,
-     "conditions": "book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+     "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
      "frontier": "frontier",
+     "frontier_label": "Pareto-optimal",
      "dominated_by": null,
-     "status": "screening",
+     "evidence": "screening only",
+     "verdict": "",
+     "claims": [],
      "by_stage": {
       "screening": {
        "elo": -151.35,
@@ -676,10 +770,13 @@
      "hi": -273.99,
      "pairs": 100,
      "summary_only": false,
-     "conditions": "book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+     "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
      "frontier": "dominated",
+     "frontier_label": "dominated",
      "dominated_by": "sf18-small/Q3",
-     "status": "screening",
+     "evidence": "screening only",
+     "verdict": "",
+     "claims": [],
      "by_stage": {
       "screening": {
        "elo": -342.04,
@@ -715,10 +812,13 @@
      "hi": -536.21,
      "pairs": 100,
      "summary_only": false,
-     "conditions": "book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+     "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
      "frontier": "dominated",
+     "frontier_label": "dominated",
      "dominated_by": "sf18-small/Q3",
-     "status": "screening",
+     "evidence": "screening only",
+     "verdict": "",
+     "claims": [],
      "by_stage": {
       "screening": {
        "elo": -759.05,
@@ -755,10 +855,13 @@
      "hi": -179.66,
      "pairs": 100,
      "summary_only": false,
-     "conditions": "book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+     "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
      "frontier": "dominated",
+     "frontier_label": "dominated",
      "dominated_by": "e1c/evo-sensitivity@0.75MB",
-     "status": "screening",
+     "evidence": "screening only",
+     "verdict": "",
+     "claims": [],
      "by_stage": {
       "screening": {
        "elo": -232.79,
@@ -796,10 +899,13 @@
      "hi": -209,
      "pairs": null,
      "summary_only": true,
-     "conditions": "book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+     "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
      "frontier": "dominated",
+     "frontier_label": "dominated",
      "dominated_by": "e1c/evo-sensitivity@0.75MB",
-     "status": "failed",
+     "evidence": "fresh seeds (confirmation)",
+     "verdict": "",
+     "claims": [],
      "by_stage": {
       "screening": null,
       "confirmation": {
@@ -838,10 +944,22 @@
      "hi": -151,
      "pairs": null,
      "summary_only": true,
-     "conditions": "book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+     "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
      "frontier": "frontier",
+     "frontier_label": "Pareto-optimal",
      "dominated_by": null,
-     "status": "confirmed",
+     "evidence": "fresh seeds (confirmation)",
+     "verdict": "superiority",
+     "claims": [
+      {
+       "protocol": "e1-confirm",
+       "claim": "primary-0.75MB",
+       "verdict": "superiority",
+       "label": "e1c/evo-sensitivity@0.75MB confirmed better",
+       "family": "primary",
+       "vs": "sf18-small/K0"
+      }
+     ],
      "by_stage": {
       "screening": null,
       "confirmation": {
@@ -878,10 +996,13 @@
      "hi": -469.1,
      "pairs": 100,
      "summary_only": false,
-     "conditions": "book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+     "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
      "frontier": "frontier",
+     "frontier_label": "Pareto-optimal",
      "dominated_by": null,
-     "status": "screening",
+     "evidence": "screening only",
+     "verdict": "",
+     "claims": [],
      "by_stage": {
       "screening": {
        "elo": -676.08,
@@ -917,10 +1038,13 @@
      "hi": null,
      "pairs": 100,
      "summary_only": false,
-     "conditions": "book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+     "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
      "frontier": "unmeasurable",
+     "frontier_label": "unmeasurable",
      "dominated_by": null,
-     "status": "screening",
+     "evidence": "screening only",
+     "verdict": "",
+     "claims": [],
      "by_stage": {
       "screening": {
        "elo": null,
@@ -938,6 +1062,7 @@
   },
   {
    "reference": "sf18-big/K0",
+   "measure": "equal nodes",
    "reference_label": "SF18 big net (original)",
    "reference_size": 69677016,
    "rows": [
@@ -963,10 +1088,13 @@
      "hi": null,
      "pairs": 100,
      "summary_only": false,
-     "conditions": "book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+     "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
      "frontier": "tied",
+     "frontier_label": "tied (not significant)",
      "dominated_by": "sf18-big/K2",
-     "status": "screening",
+     "evidence": "screening only",
+     "verdict": "",
+     "claims": [],
      "by_stage": {
       "screening": {
        "elo": -0.0,
@@ -1002,10 +1130,13 @@
      "hi": 30.08,
      "pairs": 100,
      "summary_only": false,
-     "conditions": "book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+     "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
      "frontier": "frontier",
+     "frontier_label": "Pareto-optimal",
      "dominated_by": null,
-     "status": "screening",
+     "evidence": "screening only",
+     "verdict": "",
+     "claims": [],
      "by_stage": {
       "screening": {
        "elo": 1.74,
@@ -1041,10 +1172,13 @@
      "hi": -55.13,
      "pairs": 100,
      "summary_only": false,
-     "conditions": "book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+     "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
      "frontier": "frontier",
+     "frontier_label": "Pareto-optimal",
      "dominated_by": null,
-     "status": "screening",
+     "evidence": "screening only",
+     "verdict": "",
+     "claims": [],
      "by_stage": {
       "screening": {
        "elo": -88.74,
@@ -1080,10 +1214,13 @@
      "hi": 933.81,
      "pairs": 100,
      "summary_only": false,
-     "conditions": "book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+     "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
      "frontier": "tied",
+     "frontier_label": "tied (not significant)",
      "dominated_by": "sf18-big/M1",
-     "status": "screening",
+     "evidence": "screening only",
+     "verdict": "",
+     "claims": [],
      "by_stage": {
       "screening": {
        "elo": -1040.39,
@@ -1119,10 +1256,13 @@
      "hi": -389.94,
      "pairs": 100,
      "summary_only": false,
-     "conditions": "book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+     "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
      "frontier": "frontier",
+     "frontier_label": "Pareto-optimal",
      "dominated_by": null,
-     "status": "screening",
+     "evidence": "screening only",
+     "verdict": "",
+     "claims": [],
      "by_stage": {
       "screening": {
        "elo": -485.85,
@@ -1158,10 +1298,13 @@
      "hi": -406.98,
      "pairs": 100,
      "summary_only": false,
-     "conditions": "book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+     "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
      "frontier": "frontier",
+     "frontier_label": "Pareto-optimal",
      "dominated_by": null,
-     "status": "screening",
+     "evidence": "screening only",
+     "verdict": "",
+     "claims": [],
      "by_stage": {
       "screening": {
        "elo": -511.5,
@@ -1197,10 +1340,13 @@
      "hi": null,
      "pairs": 100,
      "summary_only": false,
-     "conditions": "book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+     "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
      "frontier": "unmeasurable",
+     "frontier_label": "unmeasurable",
      "dominated_by": null,
-     "status": "screening",
+     "evidence": "screening only",
+     "verdict": "",
+     "claims": [],
      "by_stage": {
       "screening": {
        "elo": null,
@@ -1247,7 +1393,7 @@
     {
      "level": "info",
      "check": "multiple-comparisons",
-     "text": "the protocol names no correction; Holm over its 4 claims is reported alongside"
+     "text": "the protocol names no correction; Holm within each of its declared families (primary: 4 claims) is reported alongside"
     }
    ],
    "claims": [
@@ -1255,14 +1401,16 @@
      "id": "primary-0.75MB",
      "kind": "difference",
      "statement": "0.75 MB: evo-sensitivity finalist differs from evo-activity finalist",
-     "verdict": "confirmed",
+     "verdict": "superiority",
      "p": 0.0005728183886122668,
      "detail": {
+      "measure": "equal nodes",
       "b": {
        "model": "e1c/evo-sensitivity@0.75MB",
        "reference": "sf18-small/K0",
        "stage": "confirmation",
-       "conditions": "book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+       "measure": "equal nodes",
+       "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
        "seeds": [
         100001,
         100002
@@ -1302,7 +1450,8 @@
        "model": "e1c/evo-activity@0.75MB",
        "reference": "sf18-small/K0",
        "stage": "confirmation",
-       "conditions": "book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+       "measure": "equal nodes",
+       "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
        "seeds": [
         100001,
         100002
@@ -1352,9 +1501,14 @@
        "100002": 15
       },
       "method": "unpaired (independent errors combined); conservative if the openings were shared",
+      "winner": "e1c/evo-sensitivity@0.75MB",
+      "label": "e1c/evo-sensitivity@0.75MB confirmed better",
+      "family": "primary",
       "holm": {
        "p_adj": 0.00229,
-       "survives": true
+       "survives": true,
+       "family": "primary",
+       "family_size": 4
       },
       "bh": {
        "q": 0.00185,
@@ -1395,7 +1549,7 @@
       {
        "level": "pass",
        "check": "multiple-comparisons",
-       "text": "survives Holm over 4 claims (adjusted p 0.0023)"
+       "text": "survives Holm within the primary family of 4 claims (adjusted p 0.0023)"
       }
      ]
     },
@@ -1403,14 +1557,16 @@
      "id": "primary-1.00MB",
      "kind": "difference",
      "statement": "1.00 MB: evo-sensitivity finalist differs from evo-activity finalist",
-     "verdict": "confirmed",
+     "verdict": "superiority",
      "p": 0.0009274309935158045,
      "detail": {
+      "measure": "equal nodes",
       "b": {
        "model": "e1c/evo-sensitivity@1.00MB",
        "reference": "sf18-small/K0",
        "stage": "confirmation",
-       "conditions": "book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+       "measure": "equal nodes",
+       "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
        "seeds": [
         100001,
         100002
@@ -1450,7 +1606,8 @@
        "model": "e1c/evo-activity@1.00MB",
        "reference": "sf18-small/K0",
        "stage": "confirmation",
-       "conditions": "book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+       "measure": "equal nodes",
+       "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
        "seeds": [
         100001,
         100002
@@ -1500,9 +1657,14 @@
        "100002": 63
       },
       "method": "unpaired (independent errors combined); conservative if the openings were shared",
+      "winner": "e1c/evo-sensitivity@1.00MB",
+      "label": "e1c/evo-sensitivity@1.00MB confirmed better",
+      "family": "primary",
       "holm": {
        "p_adj": 0.00278,
-       "survives": true
+       "survives": true,
+       "family": "primary",
+       "family_size": 4
       },
       "bh": {
        "q": 0.00185,
@@ -1543,7 +1705,7 @@
       {
        "level": "pass",
        "check": "multiple-comparisons",
-       "text": "survives Holm over 4 claims (adjusted p 0.0028)"
+       "text": "survives Holm within the primary family of 4 claims (adjusted p 0.0028)"
       }
      ]
     },
@@ -1554,11 +1716,13 @@
      "verdict": "inconclusive",
      "p": 0.14460746252905238,
      "detail": {
+      "measure": "equal nodes",
       "b": {
        "model": "e1c/evo-sensitivity@1.25MB",
        "reference": "sf18-small/K0",
        "stage": "confirmation",
-       "conditions": "book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+       "measure": "equal nodes",
+       "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
        "seeds": [
         100001,
         100002
@@ -1598,7 +1762,8 @@
        "model": "e1c/evo-activity@1.25MB",
        "reference": "sf18-small/K0",
        "stage": "confirmation",
-       "conditions": "book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+       "measure": "equal nodes",
+       "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
        "seeds": [
         100001,
         100002
@@ -1648,9 +1813,13 @@
        "100002": 10
       },
       "method": "unpaired (independent errors combined); conservative if the openings were shared",
+      "label": "no difference demonstrated",
+      "family": "primary",
       "holm": {
        "p_adj": 0.28921,
-       "survives": false
+       "survives": false,
+       "family": "primary",
+       "family_size": 4
       },
       "bh": {
        "q": 0.19281,
@@ -1697,11 +1866,13 @@
      "verdict": "inconclusive",
      "p": 0.5115148436596126,
      "detail": {
+      "measure": "equal nodes",
       "b": {
        "model": "e1c/evo-sensitivity@1.50MB",
        "reference": "sf18-small/K0",
        "stage": "confirmation",
-       "conditions": "book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+       "measure": "equal nodes",
+       "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
        "seeds": [
         100001,
         100002
@@ -1741,7 +1912,8 @@
        "model": "e1c/evo-activity@1.50MB",
        "reference": "sf18-small/K0",
        "stage": "confirmation",
-       "conditions": "book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
+       "measure": "equal nodes",
+       "conditions": "equal nodes|book=UHO_Lichess_4852_v1|engine=sf_18+sf18-chesslab.patch|nodes=20000",
        "seeds": [
         100001,
         100002
@@ -1791,9 +1963,13 @@
        "100002": -10
       },
       "method": "unpaired (independent errors combined); conservative if the openings were shared",
+      "label": "no difference demonstrated",
+      "family": "primary",
       "holm": {
        "p_adj": 0.51151,
-       "survives": false
+       "survives": false,
+       "family": "primary",
+       "family_size": 4
       },
       "bh": {
        "q": 0.51151,
@@ -1835,9 +2011,10 @@
     }
    ],
    "multiple_comparisons": {
-    "family_size": 4,
-    "method": "holm (bh shown for reference)",
-    "required": "none"
+    "required": "none",
+    "families": {
+     "primary": 4
+    }
    }
   },
   {
@@ -1874,7 +2051,10 @@
      "statement": "D1 is stronger than the original: pooled 95% interval above 0 AND both seeds positive",
      "verdict": "pending",
      "p": null,
-     "detail": {},
+     "detail": {
+      "measure": "equal nodes",
+      "family": "primary"
+     },
      "findings": [
       {
        "level": "info",
@@ -1889,7 +2069,10 @@
      "statement": "Shared-opponent check: D1 and the original each vs stock SF18, 250 pairs per seed (reported, not a decision rule)",
      "verdict": "pending",
      "p": null,
-     "detail": {},
+     "detail": {
+      "measure": "equal nodes",
+      "family": "secondary"
+     },
      "findings": [
       {
        "level": "info",
@@ -1899,7 +2082,10 @@
      ]
     }
    ],
-   "multiple_comparisons": {}
+   "multiple_comparisons": {
+    "required": "none",
+    "families": {}
+   }
   },
   {
    "id": "e1-ladder",
@@ -1935,7 +2121,9 @@
      "statement": "1.75 MB: evo-sensitivity finalist differs from evo-activity finalist",
      "verdict": "pending",
      "p": null,
-     "detail": {},
+     "detail": {
+      "family": "primary"
+     },
      "findings": [
       {
        "level": "info",
@@ -1947,10 +2135,12 @@
     {
      "id": "noninf-1.75MB-evo-activity",
      "kind": "non_inferiority",
-     "statement": "1.75 MB evo-activity: not measurably weaker than the original (pooled 95% lower end > -20 and both seeds > -20)",
+     "statement": "1.75 MB evo-activity: not measurably weaker than the original within -20 Elo (pooled 95% lower end > -20 and both seeds > -20)",
      "verdict": "pending",
      "p": null,
-     "detail": {},
+     "detail": {
+      "family": "non-inferiority"
+     },
      "findings": [
       {
        "level": "info",
@@ -1962,10 +2152,12 @@
     {
      "id": "noninf-1.75MB-evo-sensitivity",
      "kind": "non_inferiority",
-     "statement": "1.75 MB evo-sensitivity: not measurably weaker than the original (pooled 95% lower end > -20 and both seeds > -20)",
+     "statement": "1.75 MB evo-sensitivity: not measurably weaker than the original within -20 Elo (pooled 95% lower end > -20 and both seeds > -20)",
      "verdict": "pending",
      "p": null,
-     "detail": {},
+     "detail": {
+      "family": "non-inferiority"
+     },
      "findings": [
       {
        "level": "info",
@@ -1980,7 +2172,9 @@
      "statement": "2.00 MB: evo-sensitivity finalist differs from evo-activity finalist",
      "verdict": "pending",
      "p": null,
-     "detail": {},
+     "detail": {
+      "family": "primary"
+     },
      "findings": [
       {
        "level": "info",
@@ -1992,10 +2186,12 @@
     {
      "id": "noninf-2.00MB-evo-activity",
      "kind": "non_inferiority",
-     "statement": "2.00 MB evo-activity: not measurably weaker than the original (pooled 95% lower end > -20 and both seeds > -20)",
+     "statement": "2.00 MB evo-activity: not measurably weaker than the original within -20 Elo (pooled 95% lower end > -20 and both seeds > -20)",
      "verdict": "pending",
      "p": null,
-     "detail": {},
+     "detail": {
+      "family": "non-inferiority"
+     },
      "findings": [
       {
        "level": "info",
@@ -2007,10 +2203,12 @@
     {
      "id": "noninf-2.00MB-evo-sensitivity",
      "kind": "non_inferiority",
-     "statement": "2.00 MB evo-sensitivity: not measurably weaker than the original (pooled 95% lower end > -20 and both seeds > -20)",
+     "statement": "2.00 MB evo-sensitivity: not measurably weaker than the original within -20 Elo (pooled 95% lower end > -20 and both seeds > -20)",
      "verdict": "pending",
      "p": null,
-     "detail": {},
+     "detail": {
+      "family": "non-inferiority"
+     },
      "findings": [
       {
        "level": "info",
@@ -2025,7 +2223,9 @@
      "statement": "2.50 MB: evo-sensitivity finalist differs from evo-activity finalist",
      "verdict": "pending",
      "p": null,
-     "detail": {},
+     "detail": {
+      "family": "primary"
+     },
      "findings": [
       {
        "level": "info",
@@ -2037,10 +2237,12 @@
     {
      "id": "noninf-2.50MB-evo-activity",
      "kind": "non_inferiority",
-     "statement": "2.50 MB evo-activity: not measurably weaker than the original (pooled 95% lower end > -20 and both seeds > -20)",
+     "statement": "2.50 MB evo-activity: not measurably weaker than the original within -20 Elo (pooled 95% lower end > -20 and both seeds > -20)",
      "verdict": "pending",
      "p": null,
-     "detail": {},
+     "detail": {
+      "family": "non-inferiority"
+     },
      "findings": [
       {
        "level": "info",
@@ -2052,10 +2254,12 @@
     {
      "id": "noninf-2.50MB-evo-sensitivity",
      "kind": "non_inferiority",
-     "statement": "2.50 MB evo-sensitivity: not measurably weaker than the original (pooled 95% lower end > -20 and both seeds > -20)",
+     "statement": "2.50 MB evo-sensitivity: not measurably weaker than the original within -20 Elo (pooled 95% lower end > -20 and both seeds > -20)",
      "verdict": "pending",
      "p": null,
-     "detail": {},
+     "detail": {
+      "family": "non-inferiority"
+     },
      "findings": [
       {
        "level": "info",
@@ -2070,7 +2274,9 @@
      "statement": "2.90 MB: evo-sensitivity finalist differs from evo-activity finalist",
      "verdict": "pending",
      "p": null,
-     "detail": {},
+     "detail": {
+      "family": "primary"
+     },
      "findings": [
       {
        "level": "info",
@@ -2082,10 +2288,12 @@
     {
      "id": "noninf-2.90MB-evo-activity",
      "kind": "non_inferiority",
-     "statement": "2.90 MB evo-activity: not measurably weaker than the original (pooled 95% lower end > -20 and both seeds > -20)",
+     "statement": "2.90 MB evo-activity: not measurably weaker than the original within -20 Elo (pooled 95% lower end > -20 and both seeds > -20)",
      "verdict": "pending",
      "p": null,
-     "detail": {},
+     "detail": {
+      "family": "non-inferiority"
+     },
      "findings": [
       {
        "level": "info",
@@ -2097,10 +2305,12 @@
     {
      "id": "noninf-2.90MB-evo-sensitivity",
      "kind": "non_inferiority",
-     "statement": "2.90 MB evo-sensitivity: not measurably weaker than the original (pooled 95% lower end > -20 and both seeds > -20)",
+     "statement": "2.90 MB evo-sensitivity: not measurably weaker than the original within -20 Elo (pooled 95% lower end > -20 and both seeds > -20)",
      "verdict": "pending",
      "p": null,
-     "detail": {},
+     "detail": {
+      "family": "non-inferiority"
+     },
      "findings": [
       {
        "level": "info",
@@ -2110,7 +2320,10 @@
      ]
     }
    ],
-   "multiple_comparisons": {}
+   "multiple_comparisons": {
+    "required": "none",
+    "families": {}
+   }
   }
  ],
  "plans": [

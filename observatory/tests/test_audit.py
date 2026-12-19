@@ -25,8 +25,9 @@ def _claims(rep, pid):
 def test_registry_loads_and_e1_verdicts_match_the_lab():
     rep = report.build(records.load(REG))
     c = _claims(rep, "e1-confirm")
-    assert c["primary-0.75MB"]["verdict"] == "confirmed"
-    assert c["primary-1.00MB"]["verdict"] == "confirmed"
+    assert c["primary-0.75MB"]["verdict"] == "superiority"
+    assert c["primary-0.75MB"]["detail"]["winner"] == "e1c/evo-sensitivity@0.75MB"
+    assert c["primary-1.00MB"]["verdict"] == "superiority"
     assert c["primary-1.25MB"]["verdict"] == "inconclusive"
     assert c["primary-1.50MB"]["verdict"] == "inconclusive"
     assert c["primary-1.25MB"]["detail"]["threshold"] == pytest.approx(26.87, abs=0.05)   # lab said 27
@@ -200,7 +201,7 @@ def test_sequential_protocol_judged_at_first_complete_look(reg_dir):
     a = analysis.audit_prereg(reg, reg.preregs["toy-seq"])
     c = {x["id"]: x for x in a["claims"]}
     assert any("look 1 of 2" in f["text"] for f in a["findings"])
-    assert c["primary"]["verdict"] == "confirmed" and c["primary"]["detail"]["z"] == 2.178
+    assert c["primary"]["verdict"] == "superiority" and c["primary"]["detail"]["z"] == 2.178
     assert "holm" not in c["eq"]["detail"]
 
 
@@ -221,13 +222,16 @@ def test_distill_protocol_mirrors_the_lab(reg_dir):
     reg = records.load(reg_dir)
     a = analysis.audit_prereg(reg, reg.preregs["e1-distill"])
     c = {x["id"]: x for x in a["claims"]}
-    assert c["primary"]["verdict"] == "confirmed"           # pooled +17.4, lower bound > 0 at 1.96
+    assert c["primary"]["verdict"] == "superiority"         # pooled +17.4, lower bound > 0 at 1.96
     assert c["shared-opponent"]["verdict"] == "inconclusive"
     assert c["shared-opponent"]["detail"]["b"]["reference"] == "sf18-stock"
     assert any("before the first confirmation result" in f["text"] for f in a["findings"])
     row = [r for b in report.build(reg)["boards"] for r in b["rows"] if r["model"] == "e2g1/small-bigteacher"
            and r["opponents"] == "sf18-small/K0"][0]
-    assert row["status"] == "confirmed"
+    assert row["verdict"] == "superiority"
+    # the original gets no verdict from the shared-opponent comparison it did not win
+    k0 = report.model_claims("sf18-small/K0", [a])
+    assert all(x["verdict"] != "superiority" for x in k0)
 
 
 def test_ladder_noninferiority_rule():
@@ -239,8 +243,53 @@ def test_ladder_noninferiority_rule():
         _equivalence(r, c, Strength("m", "r", "confirmation", "", per, pooled, [], False), "non_inferiority")
         return r.verdict
     ok = {1: stats.from_summary(-5, 15), 2: stats.from_summary(-2, 15)}
-    assert run(ok, stats.from_summary(-4, 11)) == "confirmed"
+    assert run(ok, stats.from_summary(-4, 11)) == "non-inferiority"
     assert run(ok, stats.from_summary(-12, 11)) == "inconclusive"     # lower end -23
     bad_seed = {1: stats.from_summary(-25, 15), 2: stats.from_summary(10, 15)}
     assert run(bad_seed, stats.from_summary(-7, 11)) == "inconclusive"
     assert run(ok, stats.from_summary(-40, 11)) == "failed"
+
+
+def test_d1_miss_is_not_demonstrated(reg_dir):
+    rows = [{"id": f"d1/{s}", "model": "e2g1/small-bigteacher", "reference": "sf18-small/K0", "stage": "confirmation",
+             "seed": s, "ptnml": [50, 100, 200, 100, 50], "conditions": {}} for s in (400001, 400002)]
+    _write(reg_dir, "observations/zz-d1.jsonl", rows)
+    reg = records.load(reg_dir)
+    c = {x["id"]: x for x in analysis.audit_prereg(reg, reg.preregs["e1-distill"])["claims"]}
+    assert c["primary"]["verdict"] == "inconclusive"
+    assert c["primary"]["detail"]["label"] == "not demonstrated"
+    assert any("not evidence of no effect" in f["text"] for f in c["primary"]["findings"])
+
+
+def test_holm_stays_within_declared_families(reg_dir):
+    """Ladder: 4 primary differences and 8 non-inferiority claims are separate families."""
+    m = json.load(open(os.path.join(reg_dir, "models.json")))
+    rows = []
+    for b in (1750000, 2000000, 2500000, 2900000):
+        for pop, ptn in (("evo-activity", [55, 100, 190, 105, 50]), ("evo-sensitivity", [50, 100, 195, 105, 50])):
+            mid = f"lad/{pop}/{b}"
+            m.append({"id": mid, "size_bytes": b - 1000, "compression": {"allocation": pop, "budget_bytes": b}})
+            rows += [{"id": f"{mid}/{s}", "model": mid, "reference": "sf18-small/K0", "stage": "confirmation",
+                      "seed": s, "ptnml": ptn, "conditions": {}} for s in (300001, 300002)]
+    json.dump(m, open(os.path.join(reg_dir, "models.json"), "w"))
+    _write(reg_dir, "observations/zz-lad.jsonl", rows)
+    reg = records.load(reg_dir)
+    a = analysis.audit_prereg(reg, reg.preregs["e1-ladder"])
+    assert a["multiple_comparisons"]["families"] == {"primary": 4, "non-inferiority": 8}
+    for c in a["claims"]:
+        h = c["detail"].get("holm")
+        assert h and h["family_size"] == (4 if c["id"].startswith("primary") else 8)
+    ni = [c for c in a["claims"] if c["kind"] == "non_inferiority" and c["verdict"] == "non-inferiority"]
+    assert ni and all("not measurably weaker within -20" in c["detail"]["label"] for c in ni)
+
+
+def test_equal_time_is_a_separate_board(reg_dir):
+    _write(reg_dir, "observations/zz-time.jsonl", [{
+        "id": "t1", "model": "sf18-small/U1", "reference": "sf18-small/K0", "stage": "screening", "seed": 5,
+        "ptnml": [10, 20, 40, 20, 10], "conditions": {"tc": "10+0.1"}}])
+    rep = report.build(records.load(reg_dir))
+    boards = {(b["reference"], b["measure"]): b for b in rep["boards"]}
+    assert ("sf18-small/K0", "equal time") in boards
+    assert [r["model"] for r in boards[("sf18-small/K0", "equal time")]["rows"]] == ["sf18-small/U1"]
+    nodes_u1 = [r for r in boards[("sf18-small/K0", "equal nodes")]["rows"] if r["model"] == "sf18-small/U1"][0]
+    assert nodes_u1["elo"] == pytest.approx(-35.74, abs=0.01)      # not pooled with the equal-time match

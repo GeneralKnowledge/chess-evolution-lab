@@ -29,7 +29,8 @@
    "kind": "superiority",
    "b": "e2g1/small-bigteacher",
    "threshold_elo": 0,
-   "statement": "D1 is stronger than the original: pooled 95% interval above 0 AND both seeds positive"
+   "statement": "D1 is stronger than the original: pooled 95% interval above 0 AND both seeds positive",
+   "power_note": "1,000 pairs detect a true +15 Elo only about 72% of the time, so a miss does not rule out a modest gain"
   },
   {
    "id": "shared-opponent",
