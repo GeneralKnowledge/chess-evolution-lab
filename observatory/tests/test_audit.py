@@ -162,40 +162,85 @@ def test_report_and_site_render():
     assert "Strength vs SF18 small net (original)" in md
     assert html.startswith("<!DOCTYPE html>") and "<svg" in html
     assert {p["id"] for p in rep["plans"]} == {"distill-v1", "n1a"}
+    assert {a["id"] for a in rep["audits"]} == {"e1-confirm", "e1-distill", "e1-ladder"}
+
+
+def _plan(reg_dir, looks=True):
+    proto = {"id": "toy-seq", "stage": "confirmation", "reference": "sf18-small/K0",
+             "seeds": {"screening": [], "confirmation": [300001, 300002, 300003, 300004], "final": []},
+             "multiple_comparisons": "holm",
+             "claims": [{"id": "primary", "kind": "superiority", "b": "e2g1/small-bigteacher", "threshold_elo": 0, "z": 2.178},
+                        {"id": "eq", "kind": "equivalence", "b": "e2g1/small-bigteacher", "margin_elo": 15, "secondary": True}]}
+    if looks:
+        proto["looks"] = [{"after_seeds": [300001, 300002], "z": 2.178}, {"after_seeds": [300003, 300004], "z": 2.178}]
+    path = os.path.join(reg_dir, "distill", "toy.json")
+    json.dump({"id": "toy", "protocol": proto}, open(path, "w"))
+    return path
 
 
 def test_freeze_never_overwrites(reg_dir):
     from observatory.__main__ import main
-    plan = os.path.join(reg_dir, "distill", "distill-v1.json")
+    plan = _plan(reg_dir)
     main(["--registry", reg_dir, "freeze", plan])
     reg = records.load(reg_dir)
-    a = analysis.audit_prereg(reg, reg.preregs["distill-v1"])
-    assert all(c["verdict"] == "pending" for c in a["claims"])
+    a = analysis.audit_prereg(reg, reg.preregs["toy-seq"])
     assert any(f["check"] == "looks" for f in a["findings"])
     with pytest.raises(SystemExit):
         main(["--registry", reg_dir, "freeze", plan])
 
 
-def test_distill_protocol_judged_at_first_complete_look(reg_dir):
+def test_sequential_protocol_judged_at_first_complete_look(reg_dir):
     from observatory.__main__ import main
-    main(["--registry", reg_dir, "freeze", os.path.join(reg_dir, "distill", "distill-v1.json")])
+    main(["--registry", reg_dir, "freeze", _plan(reg_dir)])
+    rows = [{"id": f"d/{s}", "model": "e2g1/small-bigteacher", "reference": "sf18-small/K0", "stage": "confirmation",
+             "seed": s, "ptnml": [40, 100, 190, 110, 60], "conditions": {}, "time": "2099-01-01T00:00:00Z"}
+            for s in (300001, 300002)]
+    _write(reg_dir, "observations/zz-seq.jsonl", rows)
+    reg = records.load(reg_dir)
+    a = analysis.audit_prereg(reg, reg.preregs["toy-seq"])
+    c = {x["id"]: x for x in a["claims"]}
+    assert any("look 1 of 2" in f["text"] for f in a["findings"])
+    assert c["primary"]["verdict"] == "confirmed" and c["primary"]["detail"]["z"] == 2.178
+    assert "holm" not in c["eq"]["detail"]
+
+
+def test_distill_protocol_mirrors_the_lab(reg_dir):
     m = json.load(open(os.path.join(reg_dir, "models.json")))
     for x in m:
         if x["id"] == "e2g1/small-bigteacher":
             x["size_bytes"] = 2897000
     json.dump(m, open(os.path.join(reg_dir, "models.json"), "w"))
-    rows = [{"id": f"d/{s}", "model": "e2g1/small-bigteacher", "reference": "sf18-small/K0", "stage": "confirmation",
-             "seed": s, "ptnml": [40, 100, 190, 110, 60], "conditions": {}, "time": "2099-01-01T00:00:00Z"}
-            for s in (300001, 300002)]
-    _write(reg_dir, "observations/zz-distill.jsonl", rows)
+    rows = []
+    for s in (400001, 400002):
+        rows.append({"id": f"d1/{s}", "model": "e2g1/small-bigteacher", "reference": "sf18-small/K0", "stage": "confirmation",
+                     "seed": s, "ptnml": [40, 100, 190, 110, 60], "conditions": {}, "time": "2099-01-01T00:00:00Z"})
+        for mid, p in (("e2g1/small-bigteacher", [20, 50, 110, 50, 20]), ("sf18-small/K0", [25, 55, 105, 45, 20])):
+            rows.append({"id": f"so/{mid}/{s}", "model": mid, "reference": "sf18-stock", "stage": "confirmation",
+                         "seed": s, "ptnml": p, "conditions": {}, "time": "2099-01-01T00:00:00Z"})
+    _write(reg_dir, "observations/zz-d1.jsonl", rows)
     reg = records.load(reg_dir)
-    a = analysis.audit_prereg(reg, reg.preregs["distill-v1"])
+    a = analysis.audit_prereg(reg, reg.preregs["e1-distill"])
     c = {x["id"]: x for x in a["claims"]}
-    assert any("look 1 of 2" in f["text"] for f in a["findings"])
-    assert c["primary"]["verdict"] == "confirmed"        # +17.4 Elo over 1,000 pairs, z > 2.178
-    assert c["primary"]["detail"]["z"] == 2.178
-    assert "holm" not in c["equivalence"]["detail"]      # secondary: outside the family
-    assert c["equivalence"]["verdict"] in ("inconclusive", "failed")
-    rep = report.build(reg)
-    row = [r for b in rep["boards"] for r in b["rows"] if r["model"] == "e2g1/small-bigteacher"][0]
+    assert c["primary"]["verdict"] == "confirmed"           # pooled +17.4, lower bound > 0 at 1.96
+    assert c["shared-opponent"]["verdict"] == "inconclusive"
+    assert c["shared-opponent"]["detail"]["b"]["reference"] == "sf18-stock"
+    assert any("before the first confirmation result" in f["text"] for f in a["findings"])
+    row = [r for b in report.build(reg)["boards"] for r in b["rows"] if r["model"] == "e2g1/small-bigteacher"
+           and r["opponents"] == "sf18-small/K0"][0]
     assert row["status"] == "confirmed"
+
+
+def test_ladder_noninferiority_rule():
+    from observatory import stats
+    from observatory.analysis import ClaimResult, Strength, _equivalence
+    c = {"margin_elo": 20, "z": stats.Z95, "seeds_above_margin": True}
+    def run(per, pooled):
+        r = ClaimResult("x", "non_inferiority", "", "pending")
+        _equivalence(r, c, Strength("m", "r", "confirmation", "", per, pooled, [], False), "non_inferiority")
+        return r.verdict
+    ok = {1: stats.from_summary(-5, 15), 2: stats.from_summary(-2, 15)}
+    assert run(ok, stats.from_summary(-4, 11)) == "confirmed"
+    assert run(ok, stats.from_summary(-12, 11)) == "inconclusive"     # lower end -23
+    bad_seed = {1: stats.from_summary(-25, 15), 2: stats.from_summary(10, 15)}
+    assert run(bad_seed, stats.from_summary(-7, 11)) == "inconclusive"
+    assert run(ok, stats.from_summary(-40, 11)) == "failed"

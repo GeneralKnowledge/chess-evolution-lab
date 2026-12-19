@@ -1,0 +1,224 @@
+{
+ "id": "e1-ladder",
+ "title": "E1 budget ladder 1.75-2.9 MB (chess lab plan)",
+ "source": "chesslab results/e1-ladder-plan.json on GeneralKnowledge/1060 claude/project-thread-r7kwmj (commit 6fb4be6, amendment 603deb9); mirrored here, the chess lab's file is authoritative",
+ "frozen_at": "2026-12-19T20:35:00Z",
+ "frozen_commit": "6fb4be6",
+ "stage": "confirmation",
+ "reference": "sf18-small/K0",
+ "seeds": {
+  "screening": [],
+  "confirmation": [
+   300001,
+   300002
+  ],
+  "final": [
+   200001,
+   200002
+  ],
+  "note": "screening is static/phase/decision tests only (no games); 200001-2 stay E1's untouched final seeds"
+ },
+ "pairs_per_seed": 500,
+ "conditions": {
+  "nodes": 20000,
+  "engine": "sf_18+sf18-chesslab.patch",
+  "book": "UHO_Lichess_4852_v1"
+ },
+ "rule": "primary per budget = E1 rule; non-inferiority margin 20 Elo (failing to find a difference is not equivalence); ceiling = smallest budget whose best candidate passes",
+ "multiple_comparisons": "none",
+ "alpha": 0.05,
+ "claims": [
+  {
+   "id": "primary-1.75MB",
+   "kind": "difference",
+   "direction": "either",
+   "statement": "1.75 MB: evo-sensitivity finalist differs from evo-activity finalist",
+   "a": {
+    "select": {
+     "compression.allocation": "evo-activity",
+     "compression.budget_bytes": 1750000
+    }
+   },
+   "b": {
+    "select": {
+     "compression.allocation": "evo-sensitivity",
+     "compression.budget_bytes": 1750000
+    }
+   }
+  },
+  {
+   "id": "noninf-1.75MB-evo-activity",
+   "kind": "non_inferiority",
+   "margin_elo": 20,
+   "z": 1.959963984540054,
+   "seeds_above_margin": true,
+   "secondary": true,
+   "b": {
+    "select": {
+     "compression.allocation": "evo-activity",
+     "compression.budget_bytes": 1750000
+    }
+   },
+   "statement": "1.75 MB evo-activity: not measurably weaker than the original (pooled 95% lower end > -20 and both seeds > -20)"
+  },
+  {
+   "id": "noninf-1.75MB-evo-sensitivity",
+   "kind": "non_inferiority",
+   "margin_elo": 20,
+   "z": 1.959963984540054,
+   "seeds_above_margin": true,
+   "secondary": true,
+   "b": {
+    "select": {
+     "compression.allocation": "evo-sensitivity",
+     "compression.budget_bytes": 1750000
+    }
+   },
+   "statement": "1.75 MB evo-sensitivity: not measurably weaker than the original (pooled 95% lower end > -20 and both seeds > -20)"
+  },
+  {
+   "id": "primary-2.00MB",
+   "kind": "difference",
+   "direction": "either",
+   "statement": "2.00 MB: evo-sensitivity finalist differs from evo-activity finalist",
+   "a": {
+    "select": {
+     "compression.allocation": "evo-activity",
+     "compression.budget_bytes": 2000000
+    }
+   },
+   "b": {
+    "select": {
+     "compression.allocation": "evo-sensitivity",
+     "compression.budget_bytes": 2000000
+    }
+   }
+  },
+  {
+   "id": "noninf-2.00MB-evo-activity",
+   "kind": "non_inferiority",
+   "margin_elo": 20,
+   "z": 1.959963984540054,
+   "seeds_above_margin": true,
+   "secondary": true,
+   "b": {
+    "select": {
+     "compression.allocation": "evo-activity",
+     "compression.budget_bytes": 2000000
+    }
+   },
+   "statement": "2.00 MB evo-activity: not measurably weaker than the original (pooled 95% lower end > -20 and both seeds > -20)"
+  },
+  {
+   "id": "noninf-2.00MB-evo-sensitivity",
+   "kind": "non_inferiority",
+   "margin_elo": 20,
+   "z": 1.959963984540054,
+   "seeds_above_margin": true,
+   "secondary": true,
+   "b": {
+    "select": {
+     "compression.allocation": "evo-sensitivity",
+     "compression.budget_bytes": 2000000
+    }
+   },
+   "statement": "2.00 MB evo-sensitivity: not measurably weaker than the original (pooled 95% lower end > -20 and both seeds > -20)"
+  },
+  {
+   "id": "primary-2.50MB",
+   "kind": "difference",
+   "direction": "either",
+   "statement": "2.50 MB: evo-sensitivity finalist differs from evo-activity finalist",
+   "a": {
+    "select": {
+     "compression.allocation": "evo-activity",
+     "compression.budget_bytes": 2500000
+    }
+   },
+   "b": {
+    "select": {
+     "compression.allocation": "evo-sensitivity",
+     "compression.budget_bytes": 2500000
+    }
+   }
+  },
+  {
+   "id": "noninf-2.50MB-evo-activity",
+   "kind": "non_inferiority",
+   "margin_elo": 20,
+   "z": 1.959963984540054,
+   "seeds_above_margin": true,
+   "secondary": true,
+   "b": {
+    "select": {
+     "compression.allocation": "evo-activity",
+     "compression.budget_bytes": 2500000
+    }
+   },
+   "statement": "2.50 MB evo-activity: not measurably weaker than the original (pooled 95% lower end > -20 and both seeds > -20)"
+  },
+  {
+   "id": "noninf-2.50MB-evo-sensitivity",
+   "kind": "non_inferiority",
+   "margin_elo": 20,
+   "z": 1.959963984540054,
+   "seeds_above_margin": true,
+   "secondary": true,
+   "b": {
+    "select": {
+     "compression.allocation": "evo-sensitivity",
+     "compression.budget_bytes": 2500000
+    }
+   },
+   "statement": "2.50 MB evo-sensitivity: not measurably weaker than the original (pooled 95% lower end > -20 and both seeds > -20)"
+  },
+  {
+   "id": "primary-2.90MB",
+   "kind": "difference",
+   "direction": "either",
+   "statement": "2.90 MB: evo-sensitivity finalist differs from evo-activity finalist",
+   "a": {
+    "select": {
+     "compression.allocation": "evo-activity",
+     "compression.budget_bytes": 2900000
+    }
+   },
+   "b": {
+    "select": {
+     "compression.allocation": "evo-sensitivity",
+     "compression.budget_bytes": 2900000
+    }
+   }
+  },
+  {
+   "id": "noninf-2.90MB-evo-activity",
+   "kind": "non_inferiority",
+   "margin_elo": 20,
+   "z": 1.959963984540054,
+   "seeds_above_margin": true,
+   "secondary": true,
+   "b": {
+    "select": {
+     "compression.allocation": "evo-activity",
+     "compression.budget_bytes": 2900000
+    }
+   },
+   "statement": "2.90 MB evo-activity: not measurably weaker than the original (pooled 95% lower end > -20 and both seeds > -20)"
+  },
+  {
+   "id": "noninf-2.90MB-evo-sensitivity",
+   "kind": "non_inferiority",
+   "margin_elo": 20,
+   "z": 1.959963984540054,
+   "seeds_above_margin": true,
+   "secondary": true,
+   "b": {
+    "select": {
+     "compression.allocation": "evo-sensitivity",
+     "compression.budget_bytes": 2900000
+    }
+   },
+   "statement": "2.90 MB evo-sensitivity: not measurably weaker than the original (pooled 95% lower end > -20 and both seeds > -20)"
+  }
+ ]
+}

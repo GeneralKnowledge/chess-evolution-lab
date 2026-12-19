@@ -123,7 +123,7 @@ def audit_prereg(reg: Registry, pre: dict) -> dict:
         for k in ("a", "b"):
             if c.get(k):
                 for st in ("screening", "confirmation", "final"):
-                    claim_models.update(resolve(reg.models, obs, c[k], ref, st))
+                    claim_models.update(resolve(reg.models, obs, c[k], c.get("reference", ref), st))
 
     # 1. seed separation
     overlap = [(x, y, sorted(s1 & s2)) for (x, s1), (y, s2) in
@@ -234,6 +234,7 @@ def resolve(reg_models: dict, obs, spec, ref: str, stage: str) -> list[str]:
 
 def evaluate_claim(obs, c: dict, ref: str, stage: str, test_seeds: set, pre: dict, models=None) -> ClaimResult:
     kind = c["kind"]
+    ref = c.get("reference", ref)     # e.g. a shared-opponent check against another opponent
     res = ClaimResult(c["id"], kind, c.get("statement", ""), "pending")
     names = {}
     for k in ("a", "b"):
@@ -376,8 +377,29 @@ def _superiority(res, c, sb: Strength):
 
 
 def _equivalence(res, c, sb: Strength, kind):
-    m = c["margin_elo"]
+    m = abs(c["margin_elo"])
     e = sb.pooled
+    if kind == "non_inferiority" and "z" in c:
+        # a protocol may define non-inferiority with its own interval (e.g. the two-sided 95% lower end)
+        z = c["z"]
+        lo = e.elo - z * e.se
+        seeds_ok = (not c.get("seeds_above_margin")) or all(v.elo > -m for v in sb.per_seed.values())
+        res.p = stats.norm_sf((e.elo + m) / e.se) if e.se > 0 else None
+        res.detail.update({"elo": round(e.elo, 2), "lo": round(lo, 2), "hi": round(e.elo + z * e.se, 2),
+                           "threshold": -m, "z": round(z, 3)})
+        if lo > -m and seeds_ok:
+            res.verdict = "confirmed"
+            res.findings.append(Finding(PASS, "threshold", f"lower end (z={z:.2f}) {_fmt(lo)} > -{m:g}"
+                                        + (" and every seed above -%g" % m if c.get("seeds_above_margin") else "")))
+        elif e.elo + z * e.se < -m:
+            res.verdict = "failed"
+            res.findings.append(Finding(INFO, "threshold", f"upper end {_fmt(e.elo + z * e.se)} < -{m:g}: weaker by more than the margin"))
+        else:
+            res.verdict = "inconclusive"
+            res.findings.append(Finding(INFO, "threshold", f"interval {_fmt(lo)} .. {_fmt(e.elo + z * e.se)} reaches below -{m:g}"
+                                        + ("" if seeds_ok else "; a seed is below the margin")
+                                        + "; not finding a difference is not equivalence"))
+        return
     t = stats.tost(e.elo, e.se, m)
     res.p = t.p_tost
     res.detail.update({"elo": round(e.elo, 2), "ci90": [round(t.lo90, 2), round(t.hi90, 2)], "margin": m,

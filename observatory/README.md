@@ -15,7 +15,7 @@ configurations, checkpoints or output directories.
 cd observatory
 python3 -m observatory check                  # validate the registry
 python3 -m observatory report                 # out/report.json, out/report.md, out/index.html
-python3 -m pytest -q tests                    # 19 tests
+python3 -m pytest -q tests                    # 21 tests
 ```
 
 `out/index.html` is one self-contained page (no server, works on a phone, light
@@ -65,9 +65,9 @@ Claim kinds:
 | `difference` (E1's rule) | \|Elo(b) − Elo(a)\| > z × combined se AND the same sign on every seed | the claimed direction is ruled out |
 | `superiority` | lower bound (z, default 1.96; 2.178 for a two-look Pocock design) > threshold AND every seed above it | upper bound < threshold |
 | `equivalence` | the 90% interval lies inside ±margin (two one-sided tests at 5%) | the interval lies entirely outside the margin |
-| `non_inferiority` | the 90% interval's lower end > −margin | the interval lies below −margin |
+| `non_inferiority` | the lower end > −margin (90% interval by default; a protocol can set its own z and require every seed above −margin, as the ladder does) | the interval lies below −margin |
 
-A claim can name a model by id, or by a selector such as
+A claim can name its own opponent (`reference`), as the distillation match's shared-opponent check does. A claim can name a model by id, or by a selector such as
 `{"select": {"compression.allocation": "evo-sensitivity", "compression.budget_bytes": 750000}}`,
 so a protocol frozen before the finalists were known can still name "the
 finalist of X". A selector that matches two models with results fails the claim
@@ -80,7 +80,7 @@ as ambiguous.
 | `registry/models.json` | model cards: size, size kind, parameters, layout, compression method and allocation, training history, teacher, speed, provenance |
 | `registry/observations/*.jsonl` | one match result per line: model, reference, stage, seed, pentanomial counts from the candidate's side, conditions, source commit |
 | `registry/prereg/*.json` | frozen protocols (claims, seeds, looks, correction) |
-| `registry/distill/*.json` | planned experiments, not run: `distill-v1` (the distillation match) and `n1a` (wider students, GPU) |
+| `registry/distill/*.json` | planned experiments: `distill-v1` (the distillation match and its N1a decision) and `n1a` (wider students, GPU) |
 
 What is in it today:
 
@@ -92,11 +92,15 @@ What is in it today:
   them as summaries. They are replaced automatically when the lab's
   `results/e1-confirm.json` (from `e1/confirm_report.py`) or a copy of its
   `lab.db` is imported.
-- **The E1 confirmation protocol** (`prereg/e1-confirm.json`), copied from
-  `results/e1-confirm-freeze.json` (commit `cda7e4b`).
+- **The chess lab's frozen protocols**, mirrored (the lab's files are
+  authoritative): E1 confirmation (`prereg/e1-confirm.json`, from
+  `results/e1-confirm-freeze.json`, commit `cda7e4b`), the 1.75–2.9 MB budget
+  ladder (`prereg/e1-ladder.json`) and the distillation match
+  (`prereg/e1-distill.json`), both from `results/e1-ladder-plan.json`
+  (commit `6fb4be6`, amended `603deb9`).
 - **The distillation registry**: the original small net, the
-  big-net-distilled small net (fields still to confirm are listed in its card),
-  the equal-budget match and the N1a specification. See
+  big-net-distilled small net D1, the equal-budget match, what result would
+  justify N1a, and the N1a width ladder with its GPU requirements. See
   [`registry/distill/README.md`](registry/distill/README.md).
 
 ## Importers

@@ -3,7 +3,7 @@
  "title": "N1a: distil wider NNUEs from the big net (GPU)",
  "status": "specified, not started; justified only by a GO from distill-v1; needs a GPU source decision",
  "question": "Does a wider student, distilled from the SF18 big net, beat the original small net (and later the big net) at equal nodes, and does it still win at equal time?",
- "depends_on": "distill-v1 decision_rule 'GO for N1a'",
+ "depends_on": "distill-v1 decision_rule 'GO for N1a' (D1 stronger than the original AND stronger than the same-procedure control)",
  "rungs": [
   {
    "id": "N1a-1",
@@ -18,7 +18,7 @@
    },
    "opponents": [
     "sf18-small/K0",
-    "e2g1/small-bigteacher"
+    "e2g1/small-bigteacher (D1)"
    ],
    "gate": "each width beats the width below it at equal nodes (superiority, lower bound > 0, fresh seeds), then reported at equal time"
   },

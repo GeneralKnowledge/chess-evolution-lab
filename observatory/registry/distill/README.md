@@ -9,53 +9,53 @@ before any of its games are played.
 | Model | Size | Layout | Training provenance | Speed |
 |---|---|---|---|---|
 | `sf18-small/K0`, SF18 small net (original) | 3,519,630 bytes file; 2.90 MB packed+xz | HalfKAv2_hm 22,528 → 128 ×2, 8 layer stacks; 2.88M feature-transformer weights + 0.18M PSQT | Stockfish 18 release net `nn-37f18f62d772` (recovered from npm stockfish@18.0.8, SHA verified, bench 2050811) | bench 1.58M nps on the cloud lab |
-| `e2g1/small-bigteacher`, small net distilled from the big net | same layout as the original (exact bytes to record) | same | E2 gate 1 single-net control: student initialised from the original, trained on the big net's static evals (`e1b/data.py --teacher big`, `e1b/train.py`, commit `5e5a42d`); win-probability error vs the big net 0.090 → 0.074 | to measure (expected equal) |
+| `e2g1/small-bigteacher`, D1 (g1-Gp): small net distilled from the big net | same layout and integer format as the original (export scheme none) | same | Initialised from the original; 6 epochs (g1-G) + 3 (g1-Gp), batch 4,096, on 619,276 positions from 8,340 games, big-net static evals as targets, 5% validation held out by game, data seed 2 (`e1b/train.py`, `e1b/data.py --teacher big`, commit `5e5a42d`). Win-probability error vs the big net 0.090 → 0.074. SHA-256 `8de27d6d…`, file `/tmp/clw/g1-Gp/net.nnue` | expected equal (same layout); measured by bench before the match |
 | `sf18-big/K0`, SF18 big net (original) | 108,919,594 bytes file | FullThreats 79,856 + HalfKAv2_hm 22,528 → 1,024 ×2 | Stockfish 18 release net `nn-c288c895ea92` | — |
-
-Still to confirm for the distilled net (listed under `training.to_confirm` in
-its card): the exact file and SHA-256 under `/tmp/clw/g1-*`, the precision of
-the exported net, training positions/epochs/seed, and which openings started
-the games its training positions came from.
+| `sf18-stock`, Stockfish 18 stock | both nets | big net, small net for simple positions (auto mode) | Stockfish 18 release | shared opponent |
 
 ## `distill-v1`: the equal-budget match
 
-**Question.** At equal size and equal search, does distilling the small net
-from the big net make it stronger than the original?
+The chess lab froze this match in its own plan before this registry existed
+(`results/e1-ladder-plan.json` on GeneralKnowledge/1060 branch
+`claude/project-thread-r7kwmj`, commit `6fb4be6`, amended in `603deb9` before
+any game). `prereg/e1-distill.json` mirrors it; the lab's file is
+authoritative.
 
-**Equal budget.** Same layout and file size, same Stockfish 18 binary and
-patch, 1 thread, 16 MB hash, 20,000 nodes per move for both, the same openings
-and seeds on both sides of every pair. Equal speed is checked, not assumed: if
-the two nets' bench nps differ by more than 2%, an equal-time match (10+0.1) is
+**Question.** At equal size and equal search, does D1 play stronger than the
+original?
+
+**Equal budget.** Same layout, integer format and file size, the same
+Stockfish 18 binary and patch in small-net mode, 20,000 nodes per move for
+both, and the same openings and seeds on both sides of every pair. Both nets'
+bench nps are recorded; if they differ by more than 2%, an equal-time match is
 added.
 
-**Seeds.** No screening stage, because the candidate was fixed before any game
-(selected on static error only). Confirmation seeds 300001 and 300002 (500
-pairs each), an optional second look on 300003 and 300004, and final seeds
-400001 and 400002 reserved. E1's seeds (100001–2, 200001–2) are not reused.
+**Openings.** `UHO_distill_disjoint.epd`: UHO_Lichess_4852_v1 minus the 1,599
+start positions of the 8,340 games D1's training positions came from (2,630,437
+openings left, SHA-256 `ea1834c5…`).
 
-**Primary claim.** The distilled net is stronger: lower bound > 0 Elo at
-z = 2.178 (the Pocock boundary for two looks at an overall 5%), and every seed
-positive. The secondary claim, equivalence within ±15 Elo, is reported but is
-outside the correction family.
+**Seeds.** 400001 and 400002, 500 pairs each. D1 is one predeclared candidate
+with no selection step, so these are its confirmation and there is no separate
+final set. The budget ladder uses 300001–2; E1's final seeds 200001–2 stay
+untouched.
+
+**Rule.** D1 is stronger only if the pooled 95% interval lies above 0 AND both
+seeds are positive. **Shared-opponent check** (reported, not a decision rule):
+D1 and the original each play stock SF18, 250 pairs per seed.
 
 **Power and cost.** Pair-score sd near the original is about 0.27 (E1's K2 and
-U1 matches), so 1,000 pairs give ±11.6 Elo. A true +15 Elo is detected at look
-1 with about 64% probability and by look 2 with about 92%. Look 1 is 2,000
-games, about 30–35 minutes on the 4-vCPU cloud lab.
-
-**Contamination checks.** If any test opening also started a game whose
-positions were used for training, report the overlap and re-run the primary on
-the openings that did not. Evaluation and decision sets were already excluded
-from training.
+U1 matches), so 1,000 pairs give about ±11.6 Elo. A true +15 Elo passes with
+about 72% probability, +20 with about 92%. About an hour on the 4-vCPU cloud
+lab for the primary and the shared-opponent check together.
 
 ## What result would justify N1a
 
 | Outcome | Rule | Consequence |
 |---|---|---|
-| **GO** | Primary confirmed at look 1 or 2, AND the re-measure on final seeds 400001–2 (500 pairs each) has a point estimate above 0 | Distilling at larger widths (N1a-1) is justified |
-| **Equivalent** | ±15 Elo equivalence confirmed | A better teacher adds nothing at width 128. N1a becomes a pure capacity bet that this experiment does not support: your decision |
-| **NO-GO** | Upper bound below 0 | Distillation from the big net hurts at width 128. Stop and look at data coverage (endgames) before spending on a GPU |
-| **Inconclusive** | Neither after look 2 | Report the interval; no further extension without a new protocol |
+| **D1 stronger** | pooled 95% interval above 0 and both seeds positive | Next run: the same-procedure control, trained toward the original small net instead of the big net (the lab's stated known limit) |
+| **GO for N1a** | D1 also beats that control under the same rule | The gain comes from the big-net teacher, not from extra training. Distilling at larger widths (N1a-1) is justified |
+| **Not stronger** | the interval includes 0, or a seed is negative | No N1a on this evidence. Not finding a difference is not equivalence; that would need its own margin and protocol |
+| **Weaker** | interval below 0 | Stop and look at data coverage (endgames) before spending on a GPU |
 
 ## `n1a`: wider students (GPU)
 

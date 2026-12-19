@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-19T20:25:36Z",
- "models": 33,
+ "generated_at": "2026-12-19T20:30:34Z",
+ "models": 34,
  "observations": 30,
  "boards": [
   {
@@ -1839,120 +1839,312 @@
     "method": "holm (bh shown for reference)",
     "required": "none"
    }
+  },
+  {
+   "id": "e1-distill",
+   "title": "Distillation match D1 vs the original small net (chess lab plan)",
+   "path": "prereg/e1-distill.json",
+   "stage": "confirmation",
+   "findings": [
+    {
+     "level": "pass",
+     "check": "seed-separation",
+     "text": "screening [], confirmation [400001, 400002] and final [] are disjoint"
+    },
+    {
+     "level": "pass",
+     "check": "seed-separation",
+     "text": "no claim model's results use a seed outside its stage"
+    },
+    {
+     "level": "info",
+     "check": "preregistration",
+     "text": "frozen 2026-12-19T20:35:00Z; confirmation results carry no timestamps to compare"
+    },
+    {
+     "level": "info",
+     "check": "preregistration",
+     "text": "protocol recorded in commit 6fb4be6 (+ amendment 603deb9 at 20:40Z, before any game)"
+    }
+   ],
+   "claims": [
+    {
+     "id": "primary",
+     "kind": "superiority",
+     "statement": "D1 is stronger than the original: pooled 95% interval above 0 AND both seeds positive",
+     "verdict": "pending",
+     "p": null,
+     "detail": {},
+     "findings": [
+      {
+       "level": "info",
+       "check": "completeness",
+       "text": "no confirmation results yet"
+      }
+     ]
+    },
+    {
+     "id": "shared-opponent",
+     "kind": "difference",
+     "statement": "Shared-opponent check: D1 and the original each vs stock SF18, 250 pairs per seed (reported, not a decision rule)",
+     "verdict": "pending",
+     "p": null,
+     "detail": {},
+     "findings": [
+      {
+       "level": "info",
+       "check": "completeness",
+       "text": "no confirmation results yet"
+      }
+     ]
+    }
+   ],
+   "multiple_comparisons": {}
+  },
+  {
+   "id": "e1-ladder",
+   "title": "E1 budget ladder 1.75-2.9 MB (chess lab plan)",
+   "path": "prereg/e1-ladder.json",
+   "stage": "confirmation",
+   "findings": [
+    {
+     "level": "pass",
+     "check": "seed-separation",
+     "text": "screening [], confirmation [300001, 300002] and final [200001, 200002] are disjoint"
+    },
+    {
+     "level": "pass",
+     "check": "seed-separation",
+     "text": "no claim model's results use a seed outside its stage"
+    },
+    {
+     "level": "info",
+     "check": "preregistration",
+     "text": "frozen 2026-12-19T20:35:00Z; confirmation results carry no timestamps to compare"
+    },
+    {
+     "level": "info",
+     "check": "preregistration",
+     "text": "protocol recorded in commit 6fb4be6"
+    }
+   ],
+   "claims": [
+    {
+     "id": "primary-1.75MB",
+     "kind": "difference",
+     "statement": "1.75 MB: evo-sensitivity finalist differs from evo-activity finalist",
+     "verdict": "pending",
+     "p": null,
+     "detail": {},
+     "findings": [
+      {
+       "level": "info",
+       "check": "completeness",
+       "text": "no confirmation results yet for a"
+      }
+     ]
+    },
+    {
+     "id": "noninf-1.75MB-evo-activity",
+     "kind": "non_inferiority",
+     "statement": "1.75 MB evo-activity: not measurably weaker than the original (pooled 95% lower end > -20 and both seeds > -20)",
+     "verdict": "pending",
+     "p": null,
+     "detail": {},
+     "findings": [
+      {
+       "level": "info",
+       "check": "completeness",
+       "text": "no confirmation results yet for b"
+      }
+     ]
+    },
+    {
+     "id": "noninf-1.75MB-evo-sensitivity",
+     "kind": "non_inferiority",
+     "statement": "1.75 MB evo-sensitivity: not measurably weaker than the original (pooled 95% lower end > -20 and both seeds > -20)",
+     "verdict": "pending",
+     "p": null,
+     "detail": {},
+     "findings": [
+      {
+       "level": "info",
+       "check": "completeness",
+       "text": "no confirmation results yet for b"
+      }
+     ]
+    },
+    {
+     "id": "primary-2.00MB",
+     "kind": "difference",
+     "statement": "2.00 MB: evo-sensitivity finalist differs from evo-activity finalist",
+     "verdict": "pending",
+     "p": null,
+     "detail": {},
+     "findings": [
+      {
+       "level": "info",
+       "check": "completeness",
+       "text": "no confirmation results yet for a"
+      }
+     ]
+    },
+    {
+     "id": "noninf-2.00MB-evo-activity",
+     "kind": "non_inferiority",
+     "statement": "2.00 MB evo-activity: not measurably weaker than the original (pooled 95% lower end > -20 and both seeds > -20)",
+     "verdict": "pending",
+     "p": null,
+     "detail": {},
+     "findings": [
+      {
+       "level": "info",
+       "check": "completeness",
+       "text": "no confirmation results yet for b"
+      }
+     ]
+    },
+    {
+     "id": "noninf-2.00MB-evo-sensitivity",
+     "kind": "non_inferiority",
+     "statement": "2.00 MB evo-sensitivity: not measurably weaker than the original (pooled 95% lower end > -20 and both seeds > -20)",
+     "verdict": "pending",
+     "p": null,
+     "detail": {},
+     "findings": [
+      {
+       "level": "info",
+       "check": "completeness",
+       "text": "no confirmation results yet for b"
+      }
+     ]
+    },
+    {
+     "id": "primary-2.50MB",
+     "kind": "difference",
+     "statement": "2.50 MB: evo-sensitivity finalist differs from evo-activity finalist",
+     "verdict": "pending",
+     "p": null,
+     "detail": {},
+     "findings": [
+      {
+       "level": "info",
+       "check": "completeness",
+       "text": "no confirmation results yet for a"
+      }
+     ]
+    },
+    {
+     "id": "noninf-2.50MB-evo-activity",
+     "kind": "non_inferiority",
+     "statement": "2.50 MB evo-activity: not measurably weaker than the original (pooled 95% lower end > -20 and both seeds > -20)",
+     "verdict": "pending",
+     "p": null,
+     "detail": {},
+     "findings": [
+      {
+       "level": "info",
+       "check": "completeness",
+       "text": "no confirmation results yet for b"
+      }
+     ]
+    },
+    {
+     "id": "noninf-2.50MB-evo-sensitivity",
+     "kind": "non_inferiority",
+     "statement": "2.50 MB evo-sensitivity: not measurably weaker than the original (pooled 95% lower end > -20 and both seeds > -20)",
+     "verdict": "pending",
+     "p": null,
+     "detail": {},
+     "findings": [
+      {
+       "level": "info",
+       "check": "completeness",
+       "text": "no confirmation results yet for b"
+      }
+     ]
+    },
+    {
+     "id": "primary-2.90MB",
+     "kind": "difference",
+     "statement": "2.90 MB: evo-sensitivity finalist differs from evo-activity finalist",
+     "verdict": "pending",
+     "p": null,
+     "detail": {},
+     "findings": [
+      {
+       "level": "info",
+       "check": "completeness",
+       "text": "no confirmation results yet for a"
+      }
+     ]
+    },
+    {
+     "id": "noninf-2.90MB-evo-activity",
+     "kind": "non_inferiority",
+     "statement": "2.90 MB evo-activity: not measurably weaker than the original (pooled 95% lower end > -20 and both seeds > -20)",
+     "verdict": "pending",
+     "p": null,
+     "detail": {},
+     "findings": [
+      {
+       "level": "info",
+       "check": "completeness",
+       "text": "no confirmation results yet for b"
+      }
+     ]
+    },
+    {
+     "id": "noninf-2.90MB-evo-sensitivity",
+     "kind": "non_inferiority",
+     "statement": "2.90 MB evo-sensitivity: not measurably weaker than the original (pooled 95% lower end > -20 and both seeds > -20)",
+     "verdict": "pending",
+     "p": null,
+     "detail": {},
+     "findings": [
+      {
+       "level": "info",
+       "check": "completeness",
+       "text": "no confirmation results yet for b"
+      }
+     ]
+    }
+   ],
+   "multiple_comparisons": {}
   }
  ],
  "plans": [
   {
    "id": "distill-v1",
-   "title": "Distillation match: big-net-distilled small net vs the original small net",
-   "status": "registered, not started (needs a CPU slot in the E1 lab; no GPU)",
-   "question": "At equal size and equal search (same layout, same nodes), does distilling the small net from the big net make it play stronger than the original?",
+   "title": "Distillation match and what it means for N1a",
+   "status": "frozen by the chess lab (prereg/e1-distill.json mirrors it); runs on cloud CPU after the finalists",
+   "question": "At equal size and equal search (same layout, same integer format, same nodes), does a small net distilled from the big net play stronger than the original?",
+   "protocol_ref": "prereg/e1-distill.json",
    "models": {
     "original": "sf18-small/K0",
-    "distilled": "e2g1/small-bigteacher"
+    "distilled": "e2g1/small-bigteacher (D1 = g1-Gp)",
+    "shared_opponent": "sf18-stock"
    },
    "conditions": {
-    "engine": "sf_18 + patches/sf18-chesslab.patch (bench 2050811), 1 thread, Hash 16 MB",
+    "engine": "sf_18 + patches/sf18-chesslab.patch, small-net mode for both",
     "nodes": 20000,
-    "book": "UHO_Lichess_4852_v1 (primary); noob_3moves or 8moves (secondary, as in the Challenger Lab)",
-    "pairs": "colour-reversed pairs, pentanomial; 500 pairs per seed",
+    "book": "UHO_distill_disjoint.epd: UHO_Lichess_4852_v1 minus the 1,599 start positions of the training games (sha256 ea1834c52e85f3f1...)",
+    "pairs": "colour-reversed, pentanomial; 500 pairs per seed on 400001 and 400002; shared opponent 250 pairs per seed each",
     "equal_budget": [
-     "identical network layout and file size (both HalfKAv2_hm x128)",
-     "identical node limit per move (20k)",
-     "equal speed checked, not assumed: bench nps of both nets within 2% on the same machine, else an equal-time match (10+0.1) is added",
-     "same binary, same openings, same seeds for both sides of every pair"
+     "identical layout, integer format and file size (export scheme none)",
+     "identical node limit (20k per move)",
+     "equal speed expected (same layout); bench nps of both recorded, equal-time match added if they differ by more than 2%",
+     "same binary, openings and seeds on both sides of every pair"
     ]
    },
-   "seeds": {
-    "screening": [],
-    "confirmation": [
-     300001,
-     300002
-    ],
-    "extension": [
-     300003,
-     300004
-    ],
-    "final": [
-     400001,
-     400002
-    ],
-    "note": "No screening stage: the candidate was fixed before any match (selected on static error only). Seeds 100001-2 and 200001-2 belong to E1 and are not reused."
-   },
-   "contamination_checks": [
-    "the training games' openings: if any test opening also started a training game, report the overlap and re-run the primary on the openings that did not",
-    "evaluation positions (positions-v1.tsv, decisions-v1.json) were excluded from training (e1b/data.py --exclude)"
-   ],
    "decision_rule": {
-    "GO for N1a": "Primary confirmed at look 1 or look 2 (Pocock z=2.178: lower bound > 0, every seed positive) AND the re-measure on final seeds 400001-2 (500 pairs each) has a point estimate > 0. Then distilling at larger widths (N1a-1) is justified.",
-    "NO-GO": "Primary failed (upper bound < 0): distillation from the big net hurts at width 128. Stop; look at data coverage (endgames) before any GPU spend.",
-    "EQUIVALENT": "Equivalence within ±15 Elo confirmed (secondary): the better teacher adds nothing at width 128. N1a is then a pure capacity bet that this experiment does not support; the user decides.",
-    "INCONCLUSIVE": "After look 2, neither: report the interval; no further extension without a new protocol."
+    "D1 stronger": "pooled 95% interval above 0 AND both seeds positive (the chess lab's frozen rule)",
+    "GO for N1a": "D1 stronger, AND the next run, the same-procedure control trained toward the original small net (the chess lab's known limit), is beaten by D1 under the same rule. Only then is the gain attributable to the big-net teacher rather than extra training, which is what N1a scales.",
+    "Not stronger": "the interval includes 0 or a seed is negative: no N1a on this evidence. Failing to find a difference is not equivalence; equivalence would need its own margin and protocol.",
+    "Weaker": "interval below 0: stop; look at data coverage (endgames) before any GPU spend."
    },
-   "cost": "look 1 = 1,000 pairs = 2,000 games ≈ 30-35 min on the 4-vCPU cloud lab (1.09 games/s at 4 workers); look 2 doubles it; final seeds another 30 min",
-   "power": "pair-score sd 0.27 near the original -> 1,000 pairs give ±11.6 Elo (95%); a true +15 Elo is detected at look 1 with ≈ 64% probability and by look 2 with ≈ 92% (Pocock 2.178, normal approximation)",
-   "protocol": {
-    "id": "distill-v1",
-    "title": "Distillation match: distilled small net vs original (frozen protocol)",
-    "stage": "confirmation",
-    "reference": "sf18-small/K0",
-    "seeds": {
-     "screening": [],
-     "confirmation": [
-      300001,
-      300002,
-      300003,
-      300004
-     ],
-     "final": [
-      400001,
-      400002
-     ]
-    },
-    "pairs_per_seed": 500,
-    "conditions": {
-     "nodes": 20000,
-     "book": "UHO_Lichess_4852_v1",
-     "engine": "sf_18+sf18-chesslab.patch"
-    },
-    "looks": [
-     {
-      "after_seeds": [
-       300001,
-       300002
-      ],
-      "z": 2.178
-     },
-     {
-      "after_seeds": [
-       300003,
-       300004
-      ],
-      "z": 2.178,
-      "only_if": "look 1 inconclusive"
-     }
-    ],
-    "multiple_comparisons": "holm",
-    "alpha": 0.05,
-    "claims": [
-     {
-      "id": "primary",
-      "kind": "superiority",
-      "b": "e2g1/small-bigteacher",
-      "threshold_elo": 0,
-      "z": 2.178,
-      "statement": "The distilled small net is stronger than the original at equal size and nodes"
-     },
-     {
-      "id": "equivalence",
-      "kind": "equivalence",
-      "b": "e2g1/small-bigteacher",
-      "margin_elo": 15,
-      "secondary": true,
-      "statement": "The distilled small net is within ±15 Elo of the original (secondary, not in the Holm family)"
-     }
-    ]
-   },
+   "power": "pair-score sd near the original is about 0.27 (E1's K2, U1), so 1,000 pairs give about ±11.6 Elo (95%): a true +15 Elo passes with about 72% probability, +20 with about 92%",
+   "cost": "2,000 games for the primary plus 2,000 for the shared-opponent check, about an hour on the 4-vCPU cloud lab (1.09 games/s at 4 workers)",
    "_path": "distill/distill-v1.json"
   },
   {
@@ -1960,7 +2152,7 @@
    "title": "N1a: distil wider NNUEs from the big net (GPU)",
    "status": "specified, not started; justified only by a GO from distill-v1; needs a GPU source decision",
    "question": "Does a wider student, distilled from the SF18 big net, beat the original small net (and later the big net) at equal nodes, and does it still win at equal time?",
-   "depends_on": "distill-v1 decision_rule 'GO for N1a'",
+   "depends_on": "distill-v1 decision_rule 'GO for N1a' (D1 stronger than the original AND stronger than the same-procedure control)",
    "rungs": [
     {
      "id": "N1a-1",
@@ -1975,7 +2167,7 @@
      },
      "opponents": [
       "sf18-small/K0",
-      "e2g1/small-bigteacher"
+      "e2g1/small-bigteacher (D1)"
      ],
      "gate": "each width beats the width below it at equal nodes (superiority, lower bound > 0, fresh seeds), then reported at equal time"
     },

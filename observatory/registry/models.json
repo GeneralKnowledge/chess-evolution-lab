@@ -1126,11 +1126,11 @@
  },
  {
   "id": "e2g1/small-bigteacher",
-  "label": "SF18 small net distilled from the big net (E2 gate 1 control)",
+  "label": "D1 (g1-Gp): small net distilled from the big net",
   "domain": "chess",
   "family": "sf18-small-nnue",
   "size_bytes": null,
-  "size_kind": "same layout as the original (HalfKAv2_hm x128); exact bytes to record from the exported net",
+  "size_kind": "same layout and integer format as the original (exact packed bytes to record at import)",
   "size_exact": false,
   "arch": "HalfKAv2_hm 22,528 -> 128 x2, 8 layer stacks (SF18 small net)",
   "params": 3063808,
@@ -1139,21 +1139,37 @@
    "kind": "distill",
    "teacher": "sf18-big/K0",
    "student_init": "sf18-small/K0",
-   "data": "e1b/data.py --teacher big: game positions (whole-game split), evaluation positions excluded",
-   "code": "chesslab e1b/train.py + e1b/data.py, commit 5e5a42d (E2 gate 1 training support)",
+   "data": "distill-big.npz: 619,276 positions from 8,340 games (1,599 distinct UHO start positions); targets = big-net static evals; validation 5% held out by game; data seed 2",
+   "steps": "6 epochs (g1-G) + 3 epochs (g1-Gp), batch 4,096",
+   "export": "scheme none: the original's own int16/int8 integer format (no quantisation)",
+   "code": "chesslab e1b/train.py + e1b/data.py --teacher big, commit 5e5a42d",
    "result_static": "win-probability error vs the big net 0.090 (original small net) -> 0.074",
    "history": [
     "original SF18 small net",
-    "distilled from the SF18 big net's static evals (E2 gate 1, single-net control)"
-   ],
-   "to_confirm": [
-    "net file name and sha256 under /tmp/clw/g1-*",
-    "precision of the exported net (int16 FT as the original?)",
-    "training positions, epochs and seed",
-    "which openings produced the training games (overlap with test openings)"
+    "E2 gate 1 control g1-G: distilled from the big net's static evals, 6 epochs",
+    "g1-Gp: 3 more epochs"
    ]
   },
-  "provenance": "E1/E2 thread memory notes 2026-12-19 (gate 1 nets in /tmp/clw/g1-* on the E1 container); fields under to_confirm are not verified",
-  "notes": "Registered, not yet matched. Speed should equal the original (same layout); measured by bench before the match."
+  "provenance": "E1 thread message 2026-12-19 20:28Z; file /tmp/clw/g1-Gp/net.nnue on the E1 container; frozen in chesslab results/e1-ladder-plan.json (6fb4be6, amended 603deb9)",
+  "notes": "One predeclared candidate, no selection step. Matched on an opening book disjoint from its training games' openings.",
+  "sha256": "8de27d6de472b17ff020a850dd14d2289477f23cb478333c97c9af2507103cc9"
+ },
+ {
+  "id": "sf18-stock",
+  "label": "Stockfish 18 stock (big + original small net, auto mode)",
+  "domain": "chess",
+  "family": "sf18",
+  "size_bytes": null,
+  "size_kind": "two nets (108.9 MB + 3.5 MB)",
+  "size_exact": false,
+  "arch": "SF18 default: big net with small net for simple positions",
+  "training": {
+   "kind": "none",
+   "history": [
+    "Stockfish 18 release"
+   ]
+  },
+  "provenance": "shared opponent for the distillation match (chesslab e1-ladder-plan.json secondary)",
+  "is_reference": true
  }
 ]
