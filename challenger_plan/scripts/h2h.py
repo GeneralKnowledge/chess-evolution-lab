@@ -1,0 +1,43 @@
+"""Student vs reference head-to-head (both small-net mode, fixed nodes), openings sampled from
+Challenger Lab's role pools (dev_heldout through a logged grant). Paired, colours reversed,
+openings played in order (no repeats).
+usage: h2h.py --role search --seed 830001 --per-set 100 --cand NAME=net --ref D1=net --out DIR [--purpose P]"""
+import argparse, json, os, subprocess, sys, time
+sys.path.insert(0, "/tmp/rv/chess-evolution-lab/challenger"); sys.path.insert(0, "/tmp/rv/cel3")
+from challenger import config
+from challenger.__main__ import _plan, _grant, _paths
+from challenger.openings import Pools
+from evolution_core.experiments.heldout import AccessLog
+from e1.match import parse, wrapper
+ap = argparse.ArgumentParser()
+ap.add_argument("--role"); ap.add_argument("--seed", type=int); ap.add_argument("--per-set", type=int)
+ap.add_argument("--cand"); ap.add_argument("--ref"); ap.add_argument("--out"); ap.add_argument("--purpose")
+ap.add_argument("--nodes", type=int, default=20000); ap.add_argument("--conc", type=int, default=4)
+ap.add_argument("--sf", default="/tmp/clh/sf18/src/stockfish")
+a = ap.parse_args()
+cfg = config.load(); P = _paths(config.home()); plan = _plan(cfg, P)
+pools = Pools(P["pools"], plan, AccessLog(P["log"]))
+cname = a.cand.split("=")[0]
+grant = _grant(a.role, a.purpose, plan)
+ops = []
+for s in pools.sets():
+    ops += pools.sample(s, a.role, a.per_set, a.seed, grant=grant, candidate=cname)
+os.makedirs(a.out, exist_ok=True)
+book = os.path.join(a.out, "openings.epd"); open(book, "w").write("\n".join(ops) + "\n")
+w = wrapper(os.path.join(a.out, "sf.sh"), os.path.abspath(a.sf), "small")
+eng = []
+for spec in (a.ref, a.cand):
+    n, net = spec.split("=", 1)
+    eng += ["-engine", f"cmd={w}", f"name={n}", f"option.EvalFileSmall={os.path.abspath(net)}"]
+cmd = [P["fastchess"], *eng, "-each", "tc=inf", f"nodes={a.nodes}", "option.Threads=1", "option.Hash=16",
+       "-openings", f"file={book}", "format=epd", "order=sequential",
+       "-games", "2", "-rounds", str(len(ops)), "-repeat", "-concurrency", str(a.conc),
+       "-report", "penta=true", "-pgnout", f"file={os.path.join(a.out, 'games.pgn')}", "nodes=true", "-recover"]
+t = time.time(); p = subprocess.run(cmd, capture_output=True, text=True, cwd=a.out)
+log = p.stdout + p.stderr; open(os.path.join(a.out, "fastchess.log"), "w").write(log)
+res = parse(log); res.update(cand=a.cand, ref=a.ref, role=a.role, seed=a.seed, pairs=len(ops), nodes=a.nodes,
+                             seconds=round(time.time() - t, 1), purpose=a.purpose)
+for k in ("elo", "nelo"):
+    if k in res: res[f"{k}_cand_vs_ref"] = -res[k]
+json.dump(res, open(os.path.join(a.out, "result.json"), "w"), indent=1)
+print(json.dumps({k: v for k, v in res.items() if k not in ("cmd",)}))

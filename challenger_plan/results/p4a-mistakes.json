@@ -1,0 +1,27 @@
+{
+ "fen_check": [
+  976,
+  976
+ ],
+ "N": 1643329,
+ "turning_points": 1001,
+ "turn_rows": 12165,
+ "dis_rows": 164333,
+ "M_rows": 172786,
+ "M_train": 164186,
+ "train": 1560883,
+ "val": 82446,
+ "d1_wp_err_all_val": 0.09897135943174362,
+ "d1_wp_err_M_val": 0.32460838556289673,
+ "natural_M_share_train": 0.10518789685069284,
+ "w25": {
+  "copies": 3,
+  "train_rows": 1889255,
+  "M_share": 0.2607154672079735
+ },
+ "w50": {
+  "copies": 9,
+  "train_rows": 2874371,
+  "M_share": 0.514086038301945
+ }
+}
