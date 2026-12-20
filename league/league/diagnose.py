@@ -401,8 +401,8 @@ def summarise(recs: list[dict]) -> dict:
 
 
 def run(run_dirs: list[str], out_path: str, judge, verify, workers: int = 1, max_games: int = 0,
-        deeper: float = 4.0, syzygy: str | None = None, args: dict | None = None) -> dict:
-    jobs = jobs_from_runs(run_dirs, judge, verify, "opponent", deeper, syzygy, max_games=max_games)
+        deeper: float = 4.0, syzygy: str | None = None, args: dict | None = None, swap: bool = False) -> dict:
+    jobs = jobs_from_runs(run_dirs, judge, verify, "opponent", deeper, syzygy, max_games=max_games, swap=swap)
     djs = [DJob(j) for j in jobs]
     if workers > 1:
         with ProcessPoolExecutor(workers) as ex:

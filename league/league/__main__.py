@@ -67,6 +67,7 @@ def main(argv=None):
     p.add_argument("--workers", type=int, default=1)
     p.add_argument("--max-games", type=int, default=0)
     p.add_argument("--seeds", default=None, help="only league runs with these seeds")
+    p.add_argument("--swap", action="store_true", help="study side b of the selected runs (its losses and probes)")
     p = sub.add_parser("ideas")
     p.add_argument("--diagnosis", required=True, help="JSON written by `diagnose`")
     p.add_argument("--out", required=True, help="records (JSONL)")
@@ -160,7 +161,7 @@ def main(argv=None):
         judge = _spec(a.judge, "judge", roster.sf)
         verify = _spec(a.verify, "verify", roster.sf)
         s = diagnose.run(runs, a.out, judge, verify, workers=a.workers, max_games=a.max_games, deeper=a.deeper,
-                         syzygy=a.syzygy, args=vars(a))
+                         syzygy=a.syzygy, args=vars(a), swap=a.swap)
         print(json.dumps(s, indent=1))
         print(f"report: {os.path.splitext(a.out)[0]}.md")
 

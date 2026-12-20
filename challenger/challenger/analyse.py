@@ -429,11 +429,14 @@ def summarise(recs: list[dict]) -> dict:
 
 
 def jobs_from_runs(run_dirs, judge, verify=None, reference="opponent", deeper=4.0, syzygy=None,
-                   conv_cp=150, max_games=0) -> list[Job]:
+                   conv_cp=150, max_games=0, swap=False) -> list[Job]:
+    """swap=True analyses the run's opponent as the engine under study (its losses, its probes)."""
     jobs = []
     for d in run_dirs:
         man = json.load(open(os.path.join(d, "manifest.json")))["config"]
         cand, opp = man["candidate"], man["opponent"]
+        if swap:
+            cand, opp = opp, cand
         nodes = _median_nodes(os.path.join(d, "games.pgn"))
         ref = (from_manifest(opp, nodes.get(opp["name"])) if reference == "opponent"
                else reference if isinstance(reference, UciSpec) else None)
