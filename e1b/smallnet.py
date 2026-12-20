@@ -36,7 +36,7 @@ class SmallNet(torch.nn.Module):
     def __init__(self, t: dict):
         super().__init__()
         f = lambda a: torch.nn.Parameter(torch.tensor(np.asarray(a), dtype=torch.float32))
-        self.ft_w = f(t["ft.psq"])                    # (22528, 128), file units
+        self.ft_w = f(t["ft.psq"])                    # (22528, L1), file units
         self.ft_b = f(t["ft.bias"])
         self.psqt = f(t["ft.psqt"])                   # (22528, 8)
         self.w0 = f(np.stack([t[f"s{s}.fc0.w"] for s in range(STACKS)]))
@@ -70,8 +70,9 @@ class SmallNet(torch.nn.Module):
         psqt = torch.div(pus.gather(1, bsel) - pthem.gather(1, bsel), 2, rounding_mode="trunc").squeeze(1)
         def tf(a):
             a = a.clamp(0, 254)
-            return torch.div(a[:, :64] * a[:, 64:], 512, rounding_mode="floor")
-        x = torch.cat([tf(us), tf(them)], 1)                       # (N,128) uint8 range
+            h = a.shape[1] // 2
+            return torch.div(a[:, :h] * a[:, h:], 512, rounding_mode="floor")
+        x = torch.cat([tf(us), tf(them)], 1)                       # (N,L1) uint8 range
         w0, b0 = self.w0.round().long()[bucket], self.b0.round().long()[bucket]
         o = b0 + torch.einsum("noi,ni->no", w0, x)
         sq = torch.clamp(torch.div(o[:, :15] * o[:, :15], 1 << 19, rounding_mode="floor"), max=127)
@@ -98,7 +99,8 @@ class SmallNet(torch.nn.Module):
         psqt = (pus.gather(1, bsel) - pthem.gather(1, bsel)).squeeze(1) / 2
         def tf(a):
             a = a.clamp(0, 254)
-            return a[:, :64] * a[:, 64:] / 512
+            h = a.shape[1] // 2
+            return a[:, :h] * a[:, h:] / 512
         x = torch.cat([tf(us), tf(them)], 1)
         o = self.b0[bucket] + torch.einsum("noi,ni->no", self.w0[bucket], x)
         sq = torch.clamp(o[:, :15] ** 2 / (1 << 19), max=127)

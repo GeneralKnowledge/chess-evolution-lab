@@ -94,7 +94,8 @@ class Student(SmallNet):
 
         def tf(a):
             a = a.clamp(0, 254)
-            return a[:, :64] * a[:, 64:] / 512
+            h = a.shape[1] // 2
+            return a[:, :h] * a[:, h:] / 512
         x = torch.cat([tf(us), tf(them)], 1)
         w0, b0 = round_ste(self.w0, -128, 127), round_ste(self.b0)
         w1, b1 = round_ste(self.w1, -128, 127), round_ste(self.b1)

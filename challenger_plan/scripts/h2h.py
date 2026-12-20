@@ -14,6 +14,9 @@ ap.add_argument("--role"); ap.add_argument("--seed", type=int); ap.add_argument(
 ap.add_argument("--cand"); ap.add_argument("--ref"); ap.add_argument("--out"); ap.add_argument("--purpose")
 ap.add_argument("--nodes", type=int, default=20000); ap.add_argument("--conc", type=int, default=4)
 ap.add_argument("--sf", default="/tmp/clh/sf18/src/stockfish")
+ap.add_argument("--cand-sf"); ap.add_argument("--ref-sf")   # per-engine binary (wide nets need a wide build)
+ap.add_argument("--ref-mode", default="small")             # small | big (109 MB reference, net arg ignored)
+ap.add_argument("--tc")                                    # e.g. 10+0.1 (equal time); default = fixed nodes
 a = ap.parse_args()
 cfg = config.load(); P = _paths(config.home()); plan = _plan(cfg, P)
 pools = Pools(P["pools"], plan, AccessLog(P["log"]))
@@ -24,18 +27,19 @@ for s in pools.sets():
     ops += pools.sample(s, a.role, a.per_set, a.seed, grant=grant, candidate=cname)
 os.makedirs(a.out, exist_ok=True)
 book = os.path.join(a.out, "openings.epd"); open(book, "w").write("\n".join(ops) + "\n")
-w = wrapper(os.path.join(a.out, "sf.sh"), os.path.abspath(a.sf), "small")
 eng = []
-for spec in (a.ref, a.cand):
+for tag, spec, sf, mode in (("ref", a.ref, a.ref_sf or a.sf, a.ref_mode), ("cand", a.cand, a.cand_sf or a.sf, "small")):
     n, net = spec.split("=", 1)
-    eng += ["-engine", f"cmd={w}", f"name={n}", f"option.EvalFileSmall={os.path.abspath(net)}"]
-cmd = [P["fastchess"], *eng, "-each", "tc=inf", f"nodes={a.nodes}", "option.Threads=1", "option.Hash=16",
+    w = wrapper(os.path.join(a.out, f"sf-{tag}.sh"), os.path.abspath(sf), mode)
+    eng += ["-engine", f"cmd={w}", f"name={n}"] + ([f"option.EvalFileSmall={os.path.abspath(net)}"] if mode == "small" else [])
+lim = [f"tc={a.tc}"] if a.tc else ["tc=inf", f"nodes={a.nodes}"]
+cmd = [P["fastchess"], *eng, "-each", *lim, "option.Threads=1", "option.Hash=16",
        "-openings", f"file={book}", "format=epd", "order=sequential",
        "-games", "2", "-rounds", str(len(ops)), "-repeat", "-concurrency", str(a.conc),
        "-report", "penta=true", "-pgnout", f"file={os.path.join(a.out, 'games.pgn')}", "nodes=true", "-recover"]
 t = time.time(); p = subprocess.run(cmd, capture_output=True, text=True, cwd=a.out)
 log = p.stdout + p.stderr; open(os.path.join(a.out, "fastchess.log"), "w").write(log)
-res = parse(log); res.update(cand=a.cand, ref=a.ref, role=a.role, seed=a.seed, pairs=len(ops), nodes=a.nodes,
+res = parse(log); res.update(cand=a.cand, ref=a.ref, role=a.role, seed=a.seed, pairs=len(ops), nodes=None if a.tc else a.nodes, tc=a.tc, ref_mode=a.ref_mode,
                              seconds=round(time.time() - t, 1), purpose=a.purpose)
 for k in ("elo", "nelo"):
     if k in res: res[f"{k}_cand_vs_ref"] = -res[k]

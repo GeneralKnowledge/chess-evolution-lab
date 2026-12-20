@@ -38,6 +38,28 @@ PSQT_BUCKETS = 8
 LAYER_STACKS = 8
 HASH_THREATS = 0x8F234CB8
 HASH_PSQ = 0x7F234CB8
+SMALL_WIDTHS = (128, 256, 512)
+
+
+def arch_hash(l1: int) -> int:
+    """NetworkArchitecture<L1, 15, 32>::get_hash_value() (nnue_architecture.h, layers/*.h)."""
+    m = 0xFFFFFFFF
+
+    def affine(nout, prev):
+        h = (0xCC03DAE4 + nout) & m
+        return h ^ (prev >> 1) ^ ((prev << 31) & m)
+
+    def relu(prev):
+        return (0x538D24C7 + prev) & m
+    h = 0xEC42E90D ^ (l1 * 2)
+    return affine(1, relu(affine(32, relu(affine(16, h)))))
+
+
+def small_hashes(l1: int) -> tuple[int, int, int]:
+    """-> (network hash, feature transformer hash, per-stack hash) of a PSQ-only net of width l1."""
+    ft = HASH_PSQ ^ (l1 * 2)
+    a = arch_hash(l1)
+    return ft ^ a, ft, a
 
 
 @dataclass
@@ -106,8 +128,10 @@ def parse(data: bytes, off: int = 0) -> tuple[Net, int]:
         tp, pp = r.leb(THREAT_DIMS * PSQT_BUCKETS, PSQ_DIMS * PSQT_BUCKETS)
         t["ft.threat_psqt"] = tp.astype(np.int32).reshape(THREAT_DIMS, PSQT_BUCKETS)
         t["ft.psqt"] = pp.astype(np.int32).reshape(PSQ_DIMS, PSQT_BUCKETS)
-    elif ft_hash == HASH_PSQ ^ (128 * 2):
-        kind, l1 = "small", 128
+    elif ft_hash in {HASH_PSQ ^ (w * 2) for w in SMALL_WIDTHS}:
+        # 128 = Stockfish's own small net; wider ones need a binary built with
+        # -DCHESSLAB_SMALL_L1=<width> (patches/sf18-small-l1.patch).
+        kind, l1 = "small", (ft_hash ^ HASH_PSQ) // 2
         t["ft.bias"], = (x.astype(np.int16) for x in r.leb(l1))
         t["ft.psq"], = (x.astype(np.int16).reshape(PSQ_DIMS, l1) for x in r.leb(PSQ_DIMS * l1))
         t["ft.psqt"], = (x.astype(np.int32).reshape(PSQ_DIMS, PSQT_BUCKETS)

@@ -1,0 +1,53 @@
+{
+ "experiment": "N1a: wider small-net evaluator distilled from the big net (first evolved challenger plan, P4 capacity arm)",
+ "plan_doc": "https://claude.ai/artifact/APSowWRSAosawr446gAjgG",
+ "approved": "Reuben 2026-12-20 17:32Z (card: wider evaluator N1a); success criteria and size ladder from Reuben 17:36Z message",
+ "why": "P4a: mistake-weighted training of the 128-wide net lowered static error but lost Elo (S25 -63, control S0 -13 vs D1); reading = 128 wide is saturated, so test capacity.",
+ "champion": {
+  "name": "D1 small",
+  "net_sha256": "8de27d6de472b17ff020a850dd14d2289477f23cb478333c97c9af2507103cc9",
+  "engine": "patched SF18, CHESSLAB_NET=small, 128-wide build"
+ },
+ "reference_109MB": "SF18 big net only (CHESSLAB_NET=big): the frozen teacher and reference; stock dual-net SF18 also reported",
+ "build": {
+  "patch": "patches/sf18-small-l1.patch: -DCHESSLAB_SMALL_L1=<width> (default 128); one binary per width",
+  "check": "widened-but-untrained nets give bench signature 2831131 (16 MB hash, 1 thread, depth 13) on their wide binaries, identical to D1 on the 128 binary: the widening is exact"
+ },
+ "init": "e1b/widen.py from D1, seed 0, noise 2: old FT columns kept in place of their pairwise products, new columns = copies + integer noise in [-2,2], every fc0 weight reading a new product = 0 (wide net == D1 at step 0)",
+ "students": {
+  "W256": {
+   "width": 256,
+   "file_bytes_int16": 6540799
+  },
+  "W512": {
+   "width": 512,
+   "file_bytes_int16": 12582830
+  },
+  "control": "S0L (P4a, 128 wide, same data/epochs/lr, already trained; vs D1 screen -6)"
+ },
+ "training": "e1b/train.py, data /tmp/p4/base.npz (1.64M big-labelled positions from P2/P3 games, as P4a), --scheme none, 6 epochs, batch 4096, lr-ft 0.05 lr-dense 0.02 lr-psqt 1.0, order seed 0, same whole-game validation split",
+ "funnel": {
+  "static": "val wp_err all / low / high, reported; no drop at this tier",
+  "speed": "nps from bench (3 runs, median) for D1/W256/W512 on their binaries, plus ns per eval",
+  "screen_nodes": "each wide student vs D1, 20k nodes both, role search, seed 850001, 100 pairs per book (300 pairs), conc 4",
+  "screen_time": "each wide student vs D1, 10+0.1 both, role search, seed 850002, 50 pairs per book (150 pairs), conc 2",
+  "to_confirmation": "the wide student with the higher equal-time screen score; the other too if its equal-time screen score is above 0",
+  "confirmation": "vs D1, role dev_heldout (grant), seeds 860001 and 860002, 250 pairs per seed; equal time 10+0.1 (primary) and 20k nodes (secondary), reported separately, never pooled",
+  "rule": "'stronger than D1' only at equal time: pooled 95% interval above 0 AND both seeds positive, Holm across confirmed students. An equal-nodes-only win is reported as 'stronger per node, not per second'."
+ },
+ "reported_separately": {
+  "vs_109MB_reference": "confirmed students and D1 vs SF18 big-net-only, paired colours reversed, equal nodes (20k) and equal time (10+0.1) separately, role dev seeds 870001-2",
+  "independent_opponents": "official SF17.1 and SF16 binaries at 10+0.1 (Challenger ladder rungs), same seeds",
+  "tactics_endgames": "e1/decisions.py clear-best-move set (1119 positions, endgame split) and Challenger analyse loss labels on the confirmation games",
+  "cost": "nps, ns/eval, RSS, .nnue bytes, int8-packed bytes"
+ },
+ "size_ladder_mapping": {
+  "note": "Reuben's targets (A ~27 MB, B ~10 MB, C ~2 MB, D <1 MB) are proposed targets, not results. The 109 MB net is not FP32: its threat weights are already int8 and PSQ weights int16, so FP16/INT8 do not halve it; E1 measured big INT8 +2+/-28, INT4 -89.",
+  "A_27MB": "not in this run: needs a PSQ-only 1024-wide build (current patch keys the threat features on width 1024) and more training data; only if W512 beats W256",
+  "B_10MB": "W512 (12.6 MB int16, ~6.5 MB with int8 FT)",
+  "between": "W256 (6.5 MB int16)",
+  "C_2MB": "D1 (3.5 MB) and PH15 (1.53 MB, +32 vs original small net)",
+  "D_under_1MB": "done in E1 (1 MB best -69 vs original small net)"
+ },
+ "not_done": "no quantisation of the wide nets, no search change, no specialist networks (separate topic)"
+}

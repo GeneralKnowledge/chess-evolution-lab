@@ -1,0 +1,19 @@
+diff --git a/src/nnue/nnue_architecture.h b/src/nnue/nnue_architecture.h
+index 71fce9b..1a0ed6d 100644
+--- a/src/nnue/nnue_architecture.h
++++ b/src/nnue/nnue_architecture.h
+@@ -44,7 +44,13 @@ constexpr IndexType TransformedFeatureDimensionsBig = 1024;
+ constexpr int       L2Big                           = 15;
+ constexpr int       L3Big                           = 32;
+ 
+-constexpr IndexType TransformedFeatureDimensionsSmall = 128;
++// chesslab: small-net width is a build option (-DCHESSLAB_SMALL_L1=256); default = SF18's 128.
++#ifndef CHESSLAB_SMALL_L1
++    #define CHESSLAB_SMALL_L1 128
++#endif
++static_assert(CHESSLAB_SMALL_L1 % 64 == 0 && CHESSLAB_SMALL_L1 != 1024,
++              "small width must be a multiple of 64 and differ from the big net's 1024");
++constexpr IndexType TransformedFeatureDimensionsSmall = CHESSLAB_SMALL_L1;
+ constexpr int       L2Small                           = 15;
+ constexpr int       L3Small                           = 32;
+ 
