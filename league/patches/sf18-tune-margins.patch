@@ -1,0 +1,104 @@
+--- a/src/search.cpp	2026-12-20 10:10:52.872596152 +0000
++++ b/src/search.cpp	2026-12-20 17:31:40.466723858 +0000
+@@ -17,6 +17,7 @@
+ */
+ 
+ #include "search.h"
++#include "tune.h"
+ 
+ #include <algorithm>
+ #include <array>
+@@ -64,6 +65,13 @@
+ 
+ namespace {
+ 
++// league arm S: search margins exposed for SPSA (defaults = SF18)
++int razorA = 485, razorB = 281, futBase = 76, futTtMiss = 23, nmpDepth = 18, nmpBase = 350,
++    lmrBase = 714, capFutA = 232, capFutB = 217, capSee = 166, qFutA = 42, qFutB = 127,
++    singA = 53, singB = 75, qsFut = 351;
++TUNE(razorA, razorB, futBase, futTtMiss, nmpDepth, nmpBase, lmrBase, capFutA, capFutB, capSee,
++     qFutA, qFutB, singA, singB, qsFut);
++
+ constexpr int SEARCHEDLIST_CAPACITY = 32;
+ constexpr int mainHistoryDefault    = 68;
+ using SearchedList                  = ValueList<Move, SEARCHEDLIST_CAPACITY>;
+@@ -874,14 +882,14 @@
+     // Step 7. Razoring
+     // If eval is really low, skip search entirely and return the qsearch value.
+     // For PvNodes, we must have a guard against mates being returned.
+-    if (!PvNode && eval < alpha - 485 - 281 * depth * depth)
++    if (!PvNode && eval < alpha - razorA - razorB * depth * depth)
+         return qsearch<NonPV>(pos, ss, alpha, beta);
+ 
+     // Step 8. Futility pruning: child node
+     // The depth condition is important for mate finding.
+     {
+         auto futility_margin = [&](Depth d) {
+-            Value futilityMult = 76 - 23 * !ss->ttHit;
++            Value futilityMult = futBase - futTtMiss * !ss->ttHit;
+ 
+             return futilityMult * d
+                  - (2474 * improving + 331 * opponentWorsening) * futilityMult / 1024  //
+@@ -894,7 +902,7 @@
+     }
+ 
+     // Step 9. Null move search with verification search
+-    if (cutNode && ss->staticEval >= beta - 18 * depth + 350 && !excludedMove
++    if (cutNode && ss->staticEval >= beta - nmpDepth * depth + nmpBase && !excludedMove
+         && pos.non_pawn_material(us) && ss->ply >= nmpMinPly && !is_loss(beta))
+     {
+         assert((ss - 1)->currentMove != Move::null());
+@@ -1069,7 +1077,7 @@
+                 // Futility pruning for captures
+                 if (!givesCheck && lmrDepth < 7)
+                 {
+-                    Value futilityValue = ss->staticEval + 232 + 217 * lmrDepth
++                    Value futilityValue = ss->staticEval + capFutA + capFutB * lmrDepth
+                                         + PieceValue[capturedPiece] + 131 * captHist / 1024;
+ 
+                     if (futilityValue <= alpha)
+@@ -1078,7 +1086,7 @@
+ 
+                 // SEE based pruning for captures and checks
+                 // Avoid pruning sacrifices of our last piece for stalemate
+-                int margin = std::max(166 * depth + captHist / 29, 0);
++                int margin = std::max(capSee * depth + captHist / 29, 0);
+                 if ((alpha >= VALUE_DRAW || pos.non_pawn_material(us) != PieceValue[movedPiece])
+                     && !pos.see_ge(move, -margin))
+                     continue;
+@@ -1098,7 +1106,7 @@
+                 // (*Scaler): Generally, lower divisors scales well
+                 lmrDepth += history / 3208;
+ 
+-                Value futilityValue = ss->staticEval + 42 + 161 * !bestMove + 127 * lmrDepth
++                Value futilityValue = ss->staticEval + qFutA + 161 * !bestMove + qFutB * lmrDepth
+                                     + 85 * (ss->staticEval > alpha);
+ 
+                 // Futility pruning: parent node
+@@ -1134,7 +1142,7 @@
+             && is_valid(ttData.value) && !is_decisive(ttData.value) && (ttData.bound & BOUND_LOWER)
+             && ttData.depth >= depth - 3 && !is_shuffling(move, ss, pos))
+         {
+-            Value singularBeta  = ttData.value - (53 + 75 * (ss->ttPv && !PvNode)) * depth / 60;
++            Value singularBeta  = ttData.value - (singA + singB * (ss->ttPv && !PvNode)) * depth / 60;
+             Depth singularDepth = newDepth / 2;
+ 
+             ss->excludedMove = move;
+@@ -1196,7 +1204,7 @@
+             r -= 2719 + PvNode * 983 + (ttData.value > alpha) * 922
+                + (ttData.depth >= depth) * (934 + cutNode * 1011);
+ 
+-        r += 714;  // Base reduction offset to compensate for other tweaks
++        r += lmrBase;  // Base reduction offset to compensate for other tweaks
+         r -= moveCount * 73;
+         r -= std::abs(correctionValue) / 30370;
+ 
+@@ -1605,7 +1613,7 @@
+         if (bestValue > alpha)
+             alpha = bestValue;
+ 
+-        futilityBase = ss->staticEval + 351;
++        futilityBase = ss->staticEval + qsFut;
+     }
+ 
+     const PieceToHistory* contHist[] = {(ss - 1)->continuationHistory};

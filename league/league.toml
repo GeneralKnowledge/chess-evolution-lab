@@ -149,6 +149,31 @@ ours = true
 generation = 1
 note = "D1: SF18 search, big-net-distilled small net forced (frozen champion)"
 
+[engines.exp-d0]
+family = "ours"
+candidate = "exp-d0"
+ours = true
+generation = 1
+note = "experiment D0 (control): D1 on the tune binary"
+[engines.exp-s]
+family = "ours"
+candidate = "exp-s"
+ours = true
+generation = 1
+note = "experiment arm S: tuned search margins, D1 net"
+[engines.exp-v]
+family = "ours"
+candidate = "exp-v"
+ours = true
+generation = 1
+note = "experiment arm V: SF18 search, fine-tuned net"
+[engines.exp-sv]
+family = "ours"
+candidate = "exp-sv"
+ours = true
+generation = 1
+note = "experiment arm SV: arm S search + arm V net"
+
 # Pinned downloads (setup.sh checks every sha256).
 [[downloads]]
 file = "nets/t1-256x10-distilled-swa-2432500.pb.gz"

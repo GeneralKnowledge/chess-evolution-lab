@@ -16,7 +16,7 @@ def test_roster_parses_and_every_engine_has_one_source():
     assert es["lc0-t1"].unit_class == "nn-playout"
     assert es["ethereal14"].unit_class == "ab"
     assert es["maia1100"].native == {"nodes": 1}
-    assert [e.id for e in es.values() if e.ours] == ["k0-small", "d1-small"]
+    assert [e.id for e in es.values() if e.ours][:2] == ["k0-small", "d1-small"]
 
 
 def test_both_conditions_are_configured():
@@ -171,3 +171,27 @@ def test_equal_time_sets_the_same_move_overhead_for_everyone():
     assert es["lc0-t1"].overhead_option == "MoveOverheadMs" and es["maia1900"].overhead_option == "MoveOverheadMs"
     assert es["ethereal14"].overhead_option == "MoveOverhead" and es["sf18"].overhead_option == "Move Overhead"
     assert _cfg()["conditions"]["equal_time"]["move_overhead_ms"] == 10
+
+
+def test_experiment_budget_and_items():
+    from league import train_search as ts
+    rec = {"split": "train", "kind": "our_turn", "confidence": "A",
+           "position": {"fen": "8/8/8/8/8/8/8/K6k w - - 0 1"}, "moves": {"ours": "a1a2", "investigated": "a1b1"},
+           "provenance": {"our_engine": "d1-small@native-n256"},
+           "label": {"lesson": "search_budget", "best_move": "a1b1"}}
+    assert ts.budget(rec) == 256
+    assert ts.budget({"provenance": {"our_engine": "d1-small@tc5+0.05"}}) == 2048
+    its = ts.items([rec], "train")
+    assert its == [{"fen": rec["position"]["fen"], "move": "a1b1", "nodes": 256, "kind": "target",
+                    "lesson": "search_budget"}]
+    assert ts.items([rec], "heldout") == []
+    rec2 = dict(rec, label=None, confidence="C", split="heldout")
+    assert ts.tier_items([rec2])[0]["kind"] == "calibration"
+
+
+def test_experiment_raw_target_sign():
+    import chess
+    from league.train_eval_data import raw_target
+    b = chess.Board()
+    assert raw_target(100, b) > 0 > raw_target(-100, b)
+    assert raw_target(5000, b) == raw_target(2000, b)
