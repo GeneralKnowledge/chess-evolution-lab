@@ -1,0 +1,57 @@
+[
+ {
+  "id": "e1-screening-rank-unreliable",
+  "title": "Screening rank does not predict confirmation rank (E1 compression)",
+  "kind": "methodological",
+  "statement": "Screening rankings are not reliable predictors of confirmation rankings for these compression configurations. Within budgets, 10 of 14 finalists changed rank between screening (seed 11, 100 pairs) and reserved-seed confirmation (seeds 100001-2, 400 pairs), and the screening leader stayed first at only 2 of 4 budgets.",
+  "consequence": "Model selection must be based on reserved-seed confirmation, never on screening rank. The observatory never shows a screening result as a verdict; ladder candidates are not promoted until they have their own reserved-seed confirmation.",
+  "scope": "E1 sensitivity/activity/hand/fixed-reference finalists at 0.75, 1, 1.25 and 1.5 MB, small SF18 net, 20k nodes, equal nodes",
+  "evidence": "chesslab results/e1-confirm.json @ 47c7319 (GeneralKnowledge/1060 claude/project-thread-r7kwmj)",
+  "decided_by": "Reuben Dennison (E1 review)",
+  "decided_at": "2026-12-19T20:53Z",
+  "check": {
+   "type": "rank_stability",
+   "reference": "sf18-small/K0",
+   "group_by": "compression.budget_bytes",
+   "models": ["e1/cand-101", "e1/cand-200", "e1/cand-395", "e1/cand-26", "e1/cand-324", "e1/cand-396", "e1/cand-399",
+              "e1/cand-151", "e1/cand-348", "e1/cand-397", "e1/cand-400", "e1/cand-175", "e1/cand-275", "e1/cand-398"],
+   "expect": {"rank_changed": 10, "models": 14, "groups": 4, "leader_kept": 2}
+  }
+ },
+ {
+  "id": "e1-fixed-q4-q5-negative",
+  "title": "Fixed Q4 and Q5 distilled nets: no demonstrated advantage (completed negative)",
+  "kind": "negative",
+  "statement": "The fixed QAT-distilled nets entered as reference finalists show no demonstrated advantage: Q4 (947 KB) scored -103 +/- 21 and Q5 (1.13 MB) -72 +/- 20 Elo against the original on reserved seeds. Neither is promoted. Recorded as a completed negative result.",
+  "consequence": "Neither is promoted; the fixed Q4/Q5 line is recorded as a completed negative. This says nothing about distillation toward the big-net teacher (D1), which tests a different hypothesis and stays open.",
+  "evidence": "chesslab results/e1-confirm.json @ 47c7319",
+  "decided_by": "Reuben Dennison (E1 review)",
+  "decided_at": "2026-12-19T20:53Z",
+  "check": {
+   "type": "estimates",
+   "reference": "sf18-small/K0",
+   "stage": "confirmation",
+   "models": ["e1/cand-399", "e1/cand-400"],
+   "expect": {"models": 2}
+  }
+ },
+ {
+  "id": "e1-no-noninferior-finalist",
+  "title": "No E1 finalist is non-inferior within -20 Elo (descriptive)",
+  "kind": "descriptive",
+  "statement": "Descriptive only: the -20 Elo non-inferiority rule was declared for the ladder, not for E1. Even so, no E1 finalist passes it. The closest is the 1.5 MB hand layout at -19 +/- 21: its point estimate clears -20 but its lower bound does not. The strongest confirmed compressed finalist at 1.25 MB is the hand layout at -28 +/- 20, still below the original.",
+  "consequence": "The 1.5 MB result is encouraging as compression but is not evidence that compression improves playing strength; distillation (D1) remains the open strength-improvement experiment.",
+  "evidence": "chesslab results/e1-confirm.json @ 47c7319",
+  "decided_by": "Reuben Dennison (E1 review)",
+  "decided_at": "2026-12-19T20:53Z",
+  "check": {
+   "type": "noninferiority",
+   "reference": "sf18-small/K0",
+   "stage": "confirmation",
+   "margin": -20,
+   "models": ["e1/cand-101", "e1/cand-200", "e1/cand-395", "e1/cand-26", "e1/cand-324", "e1/cand-396", "e1/cand-399",
+              "e1/cand-151", "e1/cand-348", "e1/cand-397", "e1/cand-400", "e1/cand-175", "e1/cand-275", "e1/cand-398"],
+   "expect": {"models": 14, "pass": 0, "closest": "e1/cand-398"}
+  }
+ }
+]

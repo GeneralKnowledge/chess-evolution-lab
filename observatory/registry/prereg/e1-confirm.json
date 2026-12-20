@@ -1,0 +1,107 @@
+{
+ "id": "e1-confirm",
+ "title": "E1 confirmation: sensitivity vs activity bit allocation",
+ "source": "chesslab results/e1-confirm-freeze.json (commit cda7e4b); protocol text copied from its 'protocol' block",
+ "frozen_at": "2026-12-19T18:10:03Z",
+ "frozen_commit": "cda7e4b",
+ "stage": "confirmation",
+ "reference": "sf18-small/K0",
+ "seeds": {
+  "screening": [
+   1,
+   2,
+   11
+  ],
+  "confirmation": [
+   100001,
+   100002
+  ],
+  "final": [
+   200001,
+   200002
+  ]
+ },
+ "pairs_per_seed": 200,
+ "conditions": {
+  "nodes": 20000,
+  "book": "UHO_Lichess_4852_v1",
+  "engine": "sf_18+sf18-chesslab.patch"
+ },
+ "rule": "Confirmed if the pooled Elo difference exceeds 1.96 x sqrt(se_a^2 + se_b^2) AND has the same sign on seed 100001 and seed 100002.",
+ "multiple_comparisons": "none",
+ "alpha": 0.05,
+ "claims": [
+  {
+   "id": "primary-0.75MB",
+   "kind": "difference",
+   "direction": "either",
+   "statement": "0.75 MB: evo-sensitivity finalist differs from evo-activity finalist",
+   "a": {
+    "select": {
+     "compression.allocation": "evo-activity",
+     "compression.budget_bytes": 750000
+    }
+   },
+   "b": {
+    "select": {
+     "compression.allocation": "evo-sensitivity",
+     "compression.budget_bytes": 750000
+    }
+   }
+  },
+  {
+   "id": "primary-1.00MB",
+   "kind": "difference",
+   "direction": "either",
+   "statement": "1.00 MB: evo-sensitivity finalist differs from evo-activity finalist",
+   "a": {
+    "select": {
+     "compression.allocation": "evo-activity",
+     "compression.budget_bytes": 1000000
+    }
+   },
+   "b": {
+    "select": {
+     "compression.allocation": "evo-sensitivity",
+     "compression.budget_bytes": 1000000
+    }
+   }
+  },
+  {
+   "id": "primary-1.25MB",
+   "kind": "difference",
+   "direction": "either",
+   "statement": "1.25 MB: evo-sensitivity finalist differs from evo-activity finalist",
+   "a": {
+    "select": {
+     "compression.allocation": "evo-activity",
+     "compression.budget_bytes": 1250000
+    }
+   },
+   "b": {
+    "select": {
+     "compression.allocation": "evo-sensitivity",
+     "compression.budget_bytes": 1250000
+    }
+   }
+  },
+  {
+   "id": "primary-1.50MB",
+   "kind": "difference",
+   "direction": "either",
+   "statement": "1.50 MB: evo-sensitivity finalist differs from evo-activity finalist",
+   "a": {
+    "select": {
+     "compression.allocation": "evo-activity",
+     "compression.budget_bytes": 1500000
+    }
+   },
+   "b": {
+    "select": {
+     "compression.allocation": "evo-sensitivity",
+     "compression.budget_bytes": 1500000
+    }
+   }
+  }
+ ]
+}

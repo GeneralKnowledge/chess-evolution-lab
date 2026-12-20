@@ -1,0 +1,32 @@
+{
+ "id": "distill-v1",
+ "title": "Distillation match and what it means for N1a",
+ "status": "frozen by the chess lab (prereg/e1-distill.json mirrors it); runs on cloud CPU after the finalists",
+ "question": "At equal size and equal search (same layout, same integer format, same nodes), does a small net distilled from the big net play stronger than the original?",
+ "protocol_ref": "prereg/e1-distill.json",
+ "models": {
+  "original": "sf18-small/K0",
+  "distilled": "e2g1/small-bigteacher (D1 = g1-Gp)",
+  "shared_opponent": "sf18-stock"
+ },
+ "conditions": {
+  "engine": "sf_18 + patches/sf18-chesslab.patch, small-net mode for both",
+  "nodes": 20000,
+  "book": "UHO_distill_disjoint.epd: UHO_Lichess_4852_v1 minus the 1,599 start positions of the training games (sha256 ea1834c52e85f3f1...)",
+  "pairs": "colour-reversed, pentanomial; 500 pairs per seed on 400001 and 400002; shared opponent 250 pairs per seed each",
+  "equal_budget": [
+   "identical layout, integer format and file size (export scheme none)",
+   "identical node limit (20k per move)",
+   "equal speed expected (same layout); bench nps of both recorded, equal-time match added if they differ by more than 2%",
+   "same binary, openings and seeds on both sides of every pair"
+  ]
+ },
+ "decision_rule": {
+  "D1 stronger": "pooled 95% interval above 0 AND both seeds positive (the chess lab's frozen rule)",
+  "GO for N1a": "D1 stronger, AND the next run, the same-procedure control trained toward the original small net (the chess lab's known limit), is beaten by D1 under the same rule. Only then is the gain attributable to the big-net teacher rather than extra training, which is what N1a scales.",
+  "Not stronger": "the interval includes 0 or a seed is negative: no N1a on this evidence. Failing to find a difference is not equivalence; equivalence would need its own margin and protocol.",
+  "Weaker": "interval below 0: stop; look at data coverage (endgames) before any GPU spend."
+ },
+ "power": "pair-score sd near the original is about 0.27 (E1's K2, U1), so 1,000 pairs give about ±11.6 Elo (95%): a true +15 Elo passes with about 72% probability, +20 with about 92%",
+ "cost": "2,000 games for the primary plus 2,000 for the shared-opponent check, about an hour on the 4-vCPU cloud lab (1.09 games/s at 4 workers)"
+}
