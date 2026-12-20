@@ -1,0 +1,1376 @@
+{
+ "sims": "stateful",
+ "library": [
+  "sf18-n2k",
+  "sf18-n16k",
+  "sf18-n128k",
+  "sf17.1-n16k",
+  "sf16-n16k",
+  "sf18-skill5",
+  "sf18-skill12",
+  "chessbot-grit"
+ ],
+ "held_out": {
+  "sf18-n48k": {
+   "games": 24,
+   "mean_posterior": {
+    "sf18-n2k": 0.0,
+    "sf18-n16k": 0.068,
+    "sf18-n128k": 0.177,
+    "sf17.1-n16k": 0.0,
+    "sf16-n16k": 0.002,
+    "sf18-skill5": 0.0,
+    "sf18-skill12": 0.736,
+    "chessbot-grit": 0.017
+   },
+   "top_counts": {
+    "sf18-n2k": 0,
+    "sf18-n16k": 2,
+    "sf18-n128k": 4,
+    "sf17.1-n16k": 0,
+    "sf16-n16k": 0,
+    "sf18-skill5": 0,
+    "sf18-skill12": 18,
+    "chessbot-grit": 0
+   },
+   "flagged_unknown": 0.25,
+   "prediction": {
+    "ref128_top": {
+     "top1": 0.6685,
+     "top3": 0.6919,
+     "nll": 2.3215,
+     "n": 899
+    },
+    "pooled": {
+     "top1": 0.7275,
+     "top3": 0.9232,
+     "nll": 0.8812,
+     "n": 899
+    },
+    "online_fingerprint": {
+     "top1": 0.7286,
+     "top3": 0.9266,
+     "nll": 1.0741,
+     "n": 899
+    },
+    "online_minus_pooled_top1": {
+     "diff": 0.0011,
+     "ci95": [
+      -0.0194,
+      0.021
+     ]
+    },
+    "pooled_minus_online_nll": {
+     "diff": -0.1929,
+     "ci95": [
+      -0.2388,
+      -0.1475
+     ]
+    }
+   }
+  }
+ },
+ "features": [
+  "loss_1000",
+  "loss_16000",
+  "loss_128000",
+  "top_1000",
+  "top_16000",
+  "top_128000",
+  "unlisted_1000",
+  "unlisted_16000",
+  "unlisted_128000",
+  "simstate_sf18-n2k",
+  "simstate_sf18-n16k",
+  "simstate_sf18-n128k",
+  "simstate_sf17.1-n16k",
+  "simstate_sf16-n16k",
+  "capture",
+  "check",
+  "pawn",
+  "promotion",
+  "castle",
+  "retreat",
+  "king",
+  "hanging"
+ ],
+ "split_games": {
+  "sf18-n2k": {
+   "fit": 12,
+   "cal": 4,
+   "test": 8
+  },
+  "sf18-n16k": {
+   "fit": 12,
+   "cal": 4,
+   "test": 8
+  },
+  "sf18-n128k": {
+   "fit": 12,
+   "cal": 4,
+   "test": 8
+  },
+  "sf17.1-n16k": {
+   "fit": 12,
+   "cal": 4,
+   "test": 8
+  },
+  "sf16-n16k": {
+   "fit": 12,
+   "cal": 4,
+   "test": 8
+  },
+  "sf18-skill5": {
+   "fit": 12,
+   "cal": 4,
+   "test": 8
+  },
+  "sf18-skill12": {
+   "fit": 12,
+   "cal": 4,
+   "test": 8
+  },
+  "chessbot-grit": {
+   "fit": 12,
+   "cal": 4,
+   "test": 8
+  }
+ },
+ "weights": {
+  "sf18-n2k": {
+   "loss_1000": -0.219,
+   "loss_16000": -0.203,
+   "loss_128000": -0.095,
+   "top_1000": 0.119,
+   "top_16000": 0.192,
+   "top_128000": 0.015,
+   "unlisted_1000": -0.456,
+   "unlisted_16000": -0.565,
+   "unlisted_128000": -0.571,
+   "simstate_sf18-n2k": 6.635,
+   "simstate_sf18-n16k": 0.185,
+   "simstate_sf18-n128k": 0.187,
+   "simstate_sf17.1-n16k": 0.348,
+   "simstate_sf16-n16k": 0.215,
+   "capture": 0.059,
+   "check": 0.11,
+   "pawn": 0.103,
+   "promotion": 0.029,
+   "castle": -0.01,
+   "retreat": -0.061,
+   "king": 0.016,
+   "hanging": -0.135
+  },
+  "sf18-n16k": {
+   "loss_1000": -0.219,
+   "loss_16000": -0.277,
+   "loss_128000": -0.206,
+   "top_1000": 0.145,
+   "top_16000": 0.18,
+   "top_128000": 0.348,
+   "unlisted_1000": -0.297,
+   "unlisted_16000": -0.431,
+   "unlisted_128000": -0.891,
+   "simstate_sf18-n2k": 0.399,
+   "simstate_sf18-n16k": 5.555,
+   "simstate_sf18-n128k": 0.505,
+   "simstate_sf17.1-n16k": 0.509,
+   "simstate_sf16-n16k": 0.543,
+   "capture": 0.111,
+   "check": 0.139,
+   "pawn": 0.014,
+   "promotion": 0.018,
+   "castle": -0.099,
+   "retreat": -0.053,
+   "king": -0.013,
+   "hanging": -0.149
+  },
+  "sf18-n128k": {
+   "loss_1000": -0.211,
+   "loss_16000": -0.178,
+   "loss_128000": -0.506,
+   "top_1000": -0.028,
+   "top_16000": 0.158,
+   "top_128000": 0.445,
+   "unlisted_1000": -0.135,
+   "unlisted_16000": -0.346,
+   "unlisted_128000": -0.691,
+   "simstate_sf18-n2k": 0.081,
+   "simstate_sf18-n16k": 0.523,
+   "simstate_sf18-n128k": 5.719,
+   "simstate_sf17.1-n16k": 0.382,
+   "simstate_sf16-n16k": 0.487,
+   "capture": 0.209,
+   "check": -0.043,
+   "pawn": -0.047,
+   "promotion": 0.004,
+   "castle": -0.014,
+   "retreat": -0.065,
+   "king": -0.014,
+   "hanging": -0.196
+  },
+  "sf17.1-n16k": {
+   "loss_1000": -0.182,
+   "loss_16000": -0.174,
+   "loss_128000": -0.138,
+   "top_1000": 0.062,
+   "top_16000": 0.147,
+   "top_128000": 0.229,
+   "unlisted_1000": -0.346,
+   "unlisted_16000": -0.437,
+   "unlisted_128000": -0.532,
+   "simstate_sf18-n2k": 0.312,
+   "simstate_sf18-n16k": 0.566,
+   "simstate_sf18-n128k": 0.464,
+   "simstate_sf17.1-n16k": 6.146,
+   "simstate_sf16-n16k": 0.473,
+   "capture": 0.146,
+   "check": -0.137,
+   "pawn": 0.115,
+   "promotion": 0.017,
+   "castle": 0.029,
+   "retreat": -0.051,
+   "king": 0.058,
+   "hanging": -0.226
+  },
+  "sf16-n16k": {
+   "loss_1000": -0.139,
+   "loss_16000": -0.14,
+   "loss_128000": -0.355,
+   "top_1000": 0.004,
+   "top_16000": 0.113,
+   "top_128000": 0.211,
+   "unlisted_1000": -0.428,
+   "unlisted_16000": -0.3,
+   "unlisted_128000": -0.582,
+   "simstate_sf18-n2k": 0.224,
+   "simstate_sf18-n16k": 0.333,
+   "simstate_sf18-n128k": 0.398,
+   "simstate_sf17.1-n16k": 0.364,
+   "simstate_sf16-n16k": 6.428,
+   "capture": 0.248,
+   "check": 0.082,
+   "pawn": 0.226,
+   "promotion": 0.036,
+   "castle": 0.056,
+   "retreat": 0.095,
+   "king": -0.131,
+   "hanging": -0.247
+  },
+  "sf18-skill5": {
+   "loss_1000": -0.247,
+   "loss_16000": -0.281,
+   "loss_128000": -0.202,
+   "top_1000": -0.0,
+   "top_16000": 0.087,
+   "top_128000": -0.119,
+   "unlisted_1000": -0.958,
+   "unlisted_16000": -1.418,
+   "unlisted_128000": -0.619,
+   "simstate_sf18-n2k": 0.185,
+   "simstate_sf18-n16k": 0.374,
+   "simstate_sf18-n128k": 0.056,
+   "simstate_sf17.1-n16k": 0.073,
+   "simstate_sf16-n16k": 0.013,
+   "capture": 0.132,
+   "check": 0.184,
+   "pawn": -0.015,
+   "promotion": 0.751,
+   "castle": 1.16,
+   "retreat": -0.282,
+   "king": -0.247,
+   "hanging": -0.672
+  },
+  "sf18-skill12": {
+   "loss_1000": -0.041,
+   "loss_16000": -0.951,
+   "loss_128000": -0.33,
+   "top_1000": 0.334,
+   "top_16000": -0.009,
+   "top_128000": 0.306,
+   "unlisted_1000": -0.3,
+   "unlisted_16000": -0.377,
+   "unlisted_128000": -2.053,
+   "simstate_sf18-n2k": 0.179,
+   "simstate_sf18-n16k": 0.566,
+   "simstate_sf18-n128k": 0.134,
+   "simstate_sf17.1-n16k": -0.105,
+   "simstate_sf16-n16k": 0.419,
+   "capture": -0.155,
+   "check": 0.488,
+   "pawn": 0.343,
+   "promotion": 1.201,
+   "castle": 1.006,
+   "retreat": -0.021,
+   "king": 0.059,
+   "hanging": -0.517
+  },
+  "chessbot-grit": {
+   "loss_1000": -0.173,
+   "loss_16000": -0.15,
+   "loss_128000": -0.27,
+   "top_1000": -0.46,
+   "top_16000": -0.09,
+   "top_128000": 0.059,
+   "unlisted_1000": 0.136,
+   "unlisted_16000": -0.412,
+   "unlisted_128000": -1.454,
+   "simstate_sf18-n2k": 0.248,
+   "simstate_sf18-n16k": 0.335,
+   "simstate_sf18-n128k": 0.618,
+   "simstate_sf17.1-n16k": -0.193,
+   "simstate_sf16-n16k": 0.657,
+   "capture": 2.354,
+   "check": 0.533,
+   "pawn": 1.155,
+   "promotion": 0.244,
+   "castle": 0.592,
+   "retreat": 0.042,
+   "king": -0.008,
+   "hanging": -0.894
+  },
+  "pooled (position-only)": {
+   "loss_1000": -0.08,
+   "loss_16000": -0.173,
+   "loss_128000": -0.21,
+   "top_1000": -0.082,
+   "top_16000": 0.02,
+   "top_128000": -0.02,
+   "unlisted_1000": -0.4,
+   "unlisted_16000": -0.692,
+   "unlisted_128000": -1.527,
+   "simstate_sf18-n2k": 0.958,
+   "simstate_sf18-n16k": 0.576,
+   "simstate_sf18-n128k": 0.564,
+   "simstate_sf17.1-n16k": 0.638,
+   "simstate_sf16-n16k": 0.937,
+   "capture": 0.375,
+   "check": 0.269,
+   "pawn": 0.336,
+   "promotion": 0.785,
+   "castle": 0.233,
+   "retreat": -0.021,
+   "king": 0.029,
+   "hanging": -0.615
+  }
+ },
+ "tau": 1.0,
+ "gof_per_move": {
+  "sf18-n2k": [
+   -0.01,
+   0.014
+  ],
+  "sf18-n16k": [
+   -0.024,
+   0.11
+  ],
+  "sf18-n128k": [
+   -0.015,
+   0.034
+  ],
+  "sf17.1-n16k": [
+   -0.011,
+   0.02
+  ],
+  "sf16-n16k": [
+   -0.008,
+   0.017
+  ],
+  "sf18-skill5": [
+   -1.879,
+   1.103
+  ],
+  "sf18-skill12": [
+   -1.361,
+   1.439
+  ],
+  "chessbot-grit": [
+   -1.552,
+   1.152
+  ]
+ },
+ "identification": {
+  "1": {
+   "accuracy": 0.297,
+   "mean_p_true": 0.246,
+   "games": 64
+  },
+  "3": {
+   "accuracy": 0.5,
+   "mean_p_true": 0.468,
+   "games": 64
+  },
+  "5": {
+   "accuracy": 0.562,
+   "mean_p_true": 0.536,
+   "games": 64
+  },
+  "10": {
+   "accuracy": 0.746,
+   "mean_p_true": 0.77,
+   "games": 63
+  },
+  "20": {
+   "accuracy": 0.841,
+   "mean_p_true": 0.847,
+   "games": 63
+  },
+  "40": {
+   "accuracy": 0.953,
+   "mean_p_true": 0.945,
+   "games": 43
+  },
+  "all": {
+   "accuracy": 0.969,
+   "mean_p_true": 0.949,
+   "games": 64
+  }
+ },
+ "identification_with_time": {
+  "1": 0.469,
+  "3": 0.75,
+  "5": 0.859,
+  "10": 0.873,
+  "20": 0.937,
+  "40": 0.977,
+  "all": 0.969
+ },
+ "confusion_full_game": {
+  "sf18-n2k": {
+   "sf18-n2k": 8
+  },
+  "sf18-n16k": {
+   "sf18-n16k": 8
+  },
+  "sf18-n128k": {
+   "sf18-n128k": 8
+  },
+  "sf17.1-n16k": {
+   "sf17.1-n16k": 8
+  },
+  "sf16-n16k": {
+   "sf16-n16k": 8
+  },
+  "sf18-skill5": {
+   "sf18-skill5": 8
+  },
+  "sf18-skill12": {
+   "sf18-skill5": 1,
+   "sf18-skill12": 7
+  },
+  "chessbot-grit": {
+   "chessbot-grit": 7,
+   "sf18-skill12": 1
+  }
+ },
+ "test_games": [
+  {
+   "game": "sf18-n2k-g016",
+   "true": "sf18-n2k",
+   "moves": 8,
+   "top": "sf18-n2k",
+   "p_top": 0.994,
+   "p_true": 0.994,
+   "gof_z": 1.14,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf18-n2k-g017",
+   "true": "sf18-n2k",
+   "moves": 55,
+   "top": "sf18-n2k",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": 0.96,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf18-n2k-g018",
+   "true": "sf18-n2k",
+   "moves": 36,
+   "top": "sf18-n2k",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": 0.26,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf18-n2k-g019",
+   "true": "sf18-n2k",
+   "moves": 79,
+   "top": "sf18-n2k",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": 1.4,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf18-n2k-g020",
+   "true": "sf18-n2k",
+   "moves": 70,
+   "top": "sf18-n2k",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": 0.79,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf18-n2k-g021",
+   "true": "sf18-n2k",
+   "moves": 54,
+   "top": "sf18-n2k",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": 0.63,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf18-n2k-g022",
+   "true": "sf18-n2k",
+   "moves": 80,
+   "top": "sf18-n2k",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": 0.34,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf18-n2k-g023",
+   "true": "sf18-n2k",
+   "moves": 65,
+   "top": "sf18-n2k",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": -2.12,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf18-n16k-g016",
+   "true": "sf18-n16k",
+   "moves": 46,
+   "top": "sf18-n16k",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": 0.78,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf18-n16k-g017",
+   "true": "sf18-n16k",
+   "moves": 31,
+   "top": "sf18-n16k",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": 0.3,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf18-n16k-g018",
+   "true": "sf18-n16k",
+   "moves": 33,
+   "top": "sf18-n16k",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": 0.69,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf18-n16k-g019",
+   "true": "sf18-n16k",
+   "moves": 53,
+   "top": "sf18-n16k",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": 1.08,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf18-n16k-g020",
+   "true": "sf18-n16k",
+   "moves": 32,
+   "top": "sf18-n16k",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": 0.84,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf18-n16k-g021",
+   "true": "sf18-n16k",
+   "moves": 53,
+   "top": "sf18-n16k",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": 0.45,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf18-n16k-g022",
+   "true": "sf18-n16k",
+   "moves": 51,
+   "top": "sf18-n16k",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": 0.5,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf18-n16k-g023",
+   "true": "sf18-n16k",
+   "moves": 78,
+   "top": "sf18-n16k",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": 1.09,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf18-n128k-g016",
+   "true": "sf18-n128k",
+   "moves": 28,
+   "top": "sf18-n128k",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": 0.24,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf18-n128k-g017",
+   "true": "sf18-n128k",
+   "moves": 54,
+   "top": "sf18-n128k",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": 1.45,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf18-n128k-g018",
+   "true": "sf18-n128k",
+   "moves": 53,
+   "top": "sf18-n128k",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": 0.35,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf18-n128k-g019",
+   "true": "sf18-n128k",
+   "moves": 25,
+   "top": "sf18-n128k",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": 0.45,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf18-n128k-g020",
+   "true": "sf18-n128k",
+   "moves": 44,
+   "top": "sf18-n128k",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": 1.06,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf18-n128k-g021",
+   "true": "sf18-n128k",
+   "moves": 36,
+   "top": "sf18-n128k",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": 1.42,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf18-n128k-g022",
+   "true": "sf18-n128k",
+   "moves": 40,
+   "top": "sf18-n128k",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": 1.2,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf18-n128k-g023",
+   "true": "sf18-n128k",
+   "moves": 23,
+   "top": "sf18-n128k",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": -1.89,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf17.1-n16k-g016",
+   "true": "sf17.1-n16k",
+   "moves": 51,
+   "top": "sf17.1-n16k",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": 1.42,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf17.1-n16k-g017",
+   "true": "sf17.1-n16k",
+   "moves": 32,
+   "top": "sf17.1-n16k",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": -0.17,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf17.1-n16k-g018",
+   "true": "sf17.1-n16k",
+   "moves": 33,
+   "top": "sf17.1-n16k",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": 1.19,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf17.1-n16k-g019",
+   "true": "sf17.1-n16k",
+   "moves": 40,
+   "top": "sf17.1-n16k",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": 0.75,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf17.1-n16k-g020",
+   "true": "sf17.1-n16k",
+   "moves": 21,
+   "top": "sf17.1-n16k",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": 0.39,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf17.1-n16k-g021",
+   "true": "sf17.1-n16k",
+   "moves": 45,
+   "top": "sf17.1-n16k",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": 1.34,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf17.1-n16k-g022",
+   "true": "sf17.1-n16k",
+   "moves": 46,
+   "top": "sf17.1-n16k",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": 1.92,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf17.1-n16k-g023",
+   "true": "sf17.1-n16k",
+   "moves": 74,
+   "top": "sf17.1-n16k",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": -1.6,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf16-n16k-g016",
+   "true": "sf16-n16k",
+   "moves": 32,
+   "top": "sf16-n16k",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": 1.26,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf16-n16k-g017",
+   "true": "sf16-n16k",
+   "moves": 40,
+   "top": "sf16-n16k",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": 0.03,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf16-n16k-g018",
+   "true": "sf16-n16k",
+   "moves": 69,
+   "top": "sf16-n16k",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": -0.94,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf16-n16k-g019",
+   "true": "sf16-n16k",
+   "moves": 65,
+   "top": "sf16-n16k",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": -5.55,
+   "flag_unknown": true
+  },
+  {
+   "game": "sf16-n16k-g020",
+   "true": "sf16-n16k",
+   "moves": 80,
+   "top": "sf16-n16k",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": -0.27,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf16-n16k-g021",
+   "true": "sf16-n16k",
+   "moves": 80,
+   "top": "sf16-n16k",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": 0.95,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf16-n16k-g022",
+   "true": "sf16-n16k",
+   "moves": 32,
+   "top": "sf16-n16k",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": -0.61,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf16-n16k-g023",
+   "true": "sf16-n16k",
+   "moves": 41,
+   "top": "sf16-n16k",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": -2.5,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf18-skill5-g016",
+   "true": "sf18-skill5",
+   "moves": 33,
+   "top": "sf18-skill5",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": -1.31,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf18-skill5-g017",
+   "true": "sf18-skill5",
+   "moves": 31,
+   "top": "sf18-skill5",
+   "p_top": 0.865,
+   "p_true": 0.865,
+   "gof_z": -0.49,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf18-skill5-g018",
+   "true": "sf18-skill5",
+   "moves": 32,
+   "top": "sf18-skill5",
+   "p_top": 0.988,
+   "p_true": 0.988,
+   "gof_z": -0.32,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf18-skill5-g019",
+   "true": "sf18-skill5",
+   "moves": 42,
+   "top": "sf18-skill5",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": -1.67,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf18-skill5-g020",
+   "true": "sf18-skill5",
+   "moves": 43,
+   "top": "sf18-skill5",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": -1.81,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf18-skill5-g021",
+   "true": "sf18-skill5",
+   "moves": 28,
+   "top": "sf18-skill5",
+   "p_top": 0.941,
+   "p_true": 0.941,
+   "gof_z": 0.07,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf18-skill5-g022",
+   "true": "sf18-skill5",
+   "moves": 43,
+   "top": "sf18-skill5",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": -0.94,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf18-skill5-g023",
+   "true": "sf18-skill5",
+   "moves": 45,
+   "top": "sf18-skill5",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": 0.7,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf18-skill12-g016",
+   "true": "sf18-skill12",
+   "moves": 64,
+   "top": "sf18-skill5",
+   "p_top": 0.865,
+   "p_true": 0.0,
+   "gof_z": 2.72,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf18-skill12-g017",
+   "true": "sf18-skill12",
+   "moves": 56,
+   "top": "sf18-skill12",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": 0.47,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf18-skill12-g018",
+   "true": "sf18-skill12",
+   "moves": 74,
+   "top": "sf18-skill12",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": -1.77,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf18-skill12-g019",
+   "true": "sf18-skill12",
+   "moves": 79,
+   "top": "sf18-skill12",
+   "p_top": 0.997,
+   "p_true": 0.997,
+   "gof_z": -2.69,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf18-skill12-g020",
+   "true": "sf18-skill12",
+   "moves": 63,
+   "top": "sf18-skill12",
+   "p_top": 0.998,
+   "p_true": 0.998,
+   "gof_z": -0.36,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf18-skill12-g021",
+   "true": "sf18-skill12",
+   "moves": 79,
+   "top": "sf18-skill12",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": 0.49,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf18-skill12-g022",
+   "true": "sf18-skill12",
+   "moves": 45,
+   "top": "sf18-skill12",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": -0.38,
+   "flag_unknown": false
+  },
+  {
+   "game": "sf18-skill12-g023",
+   "true": "sf18-skill12",
+   "moves": 56,
+   "top": "sf18-skill12",
+   "p_top": 0.824,
+   "p_true": 0.824,
+   "gof_z": 0.3,
+   "flag_unknown": false
+  },
+  {
+   "game": "chessbot-grit-g016",
+   "true": "chessbot-grit",
+   "moves": 50,
+   "top": "chessbot-grit",
+   "p_top": 0.939,
+   "p_true": 0.939,
+   "gof_z": -1.6,
+   "flag_unknown": false
+  },
+  {
+   "game": "chessbot-grit-g017",
+   "true": "chessbot-grit",
+   "moves": 70,
+   "top": "chessbot-grit",
+   "p_top": 0.999,
+   "p_true": 0.999,
+   "gof_z": -1.4,
+   "flag_unknown": false
+  },
+  {
+   "game": "chessbot-grit-g018",
+   "true": "chessbot-grit",
+   "moves": 44,
+   "top": "chessbot-grit",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": 1.61,
+   "flag_unknown": false
+  },
+  {
+   "game": "chessbot-grit-g019",
+   "true": "chessbot-grit",
+   "moves": 53,
+   "top": "chessbot-grit",
+   "p_top": 0.516,
+   "p_true": 0.516,
+   "gof_z": -2.43,
+   "flag_unknown": false
+  },
+  {
+   "game": "chessbot-grit-g020",
+   "true": "chessbot-grit",
+   "moves": 36,
+   "top": "chessbot-grit",
+   "p_top": 1.0,
+   "p_true": 1.0,
+   "gof_z": 0.31,
+   "flag_unknown": false
+  },
+  {
+   "game": "chessbot-grit-g021",
+   "true": "chessbot-grit",
+   "moves": 34,
+   "top": "chessbot-grit",
+   "p_top": 0.999,
+   "p_true": 0.999,
+   "gof_z": -1.62,
+   "flag_unknown": false
+  },
+  {
+   "game": "chessbot-grit-g022",
+   "true": "chessbot-grit",
+   "moves": 32,
+   "top": "chessbot-grit",
+   "p_top": 0.659,
+   "p_true": 0.659,
+   "gof_z": -5.35,
+   "flag_unknown": true
+  },
+  {
+   "game": "chessbot-grit-g023",
+   "true": "chessbot-grit",
+   "moves": 80,
+   "top": "sf18-skill12",
+   "p_top": 0.999,
+   "p_true": 0.001,
+   "gof_z": -2.57,
+   "flag_unknown": false
+  }
+ ],
+ "flagged_unknown_library_test": 0.031,
+ "identification_two_games": {
+  "accuracy": 0.938,
+  "pairs": 32
+ },
+ "prediction_library": {
+  "ref128_top": {
+   "top1": 0.526,
+   "top3": 0.5837,
+   "nll": 3.3017,
+   "n": 3120
+  },
+  "pooled": {
+   "top1": 0.6391,
+   "top3": 0.8622,
+   "nll": 1.2032,
+   "n": 3120
+  },
+  "online_fingerprint": {
+   "top1": 0.7718,
+   "top3": 0.8923,
+   "nll": 0.7132,
+   "n": 3120
+  },
+  "oracle_identity": {
+   "top1": 0.7862,
+   "top3": 0.8949,
+   "nll": 0.6776,
+   "n": 3120
+  },
+  "online_minus_pooled_top1": {
+   "diff": 0.1327,
+   "ci95": [
+    0.096,
+    0.1689
+   ]
+  },
+  "pooled_minus_online_nll": {
+   "diff": 0.4899,
+   "ci95": [
+    0.4004,
+    0.5774
+   ]
+  }
+ },
+ "prediction_by_opponent": {
+  "sf18-n2k": {
+   "ref128_top": {
+    "top1": 0.4653,
+    "top3": 0.528,
+    "nll": 3.7191,
+    "n": 447
+   },
+   "pooled": {
+    "top1": 0.6644,
+    "top3": 0.9239,
+    "nll": 0.9994,
+    "n": 447
+   },
+   "online_fingerprint": {
+    "top1": 0.9866,
+    "top3": 1.0,
+    "nll": 0.0464,
+    "n": 447
+   },
+   "oracle_identity": {
+    "top1": 1.0,
+    "top3": 1.0,
+    "nll": 0.0092,
+    "n": 447
+   }
+  },
+  "sf18-n16k": {
+   "ref128_top": {
+    "top1": 0.6764,
+    "top3": 0.6976,
+    "nll": 2.2669,
+    "n": 377
+   },
+   "pooled": {
+    "top1": 0.7905,
+    "top3": 0.9708,
+    "nll": 0.6846,
+    "n": 377
+   },
+   "online_fingerprint": {
+    "top1": 0.9867,
+    "top3": 1.0,
+    "nll": 0.0569,
+    "n": 377
+   },
+   "oracle_identity": {
+    "top1": 1.0,
+    "top3": 1.0,
+    "nll": 0.0128,
+    "n": 377
+   }
+  },
+  "sf18-n128k": {
+   "ref128_top": {
+    "top1": 0.7195,
+    "top3": 0.7591,
+    "nll": 1.9707,
+    "n": 303
+   },
+   "pooled": {
+    "top1": 0.8284,
+    "top3": 0.9604,
+    "nll": 0.6243,
+    "n": 303
+   },
+   "online_fingerprint": {
+    "top1": 0.9769,
+    "top3": 1.0,
+    "nll": 0.0667,
+    "n": 303
+   },
+   "oracle_identity": {
+    "top1": 1.0,
+    "top3": 1.0,
+    "nll": 0.0118,
+    "n": 303
+   }
+  },
+  "sf17.1-n16k": {
+   "ref128_top": {
+    "top1": 0.652,
+    "top3": 0.6842,
+    "nll": 2.4319,
+    "n": 342
+   },
+   "pooled": {
+    "top1": 0.7778,
+    "top3": 0.9591,
+    "nll": 0.6987,
+    "n": 342
+   },
+   "online_fingerprint": {
+    "top1": 0.9795,
+    "top3": 0.9971,
+    "nll": 0.0582,
+    "n": 342
+   },
+   "oracle_identity": {
+    "top1": 1.0,
+    "top3": 1.0,
+    "nll": 0.0095,
+    "n": 342
+   }
+  },
+  "sf16-n16k": {
+   "ref128_top": {
+    "top1": 0.5649,
+    "top3": 0.5945,
+    "nll": 3.0353,
+    "n": 439
+   },
+   "pooled": {
+    "top1": 0.7654,
+    "top3": 0.9522,
+    "nll": 0.7471,
+    "n": 439
+   },
+   "online_fingerprint": {
+    "top1": 0.9841,
+    "top3": 1.0,
+    "nll": 0.0482,
+    "n": 439
+   },
+   "oracle_identity": {
+    "top1": 1.0,
+    "top3": 1.0,
+    "nll": 0.0104,
+    "n": 439
+   }
+  },
+  "sf18-skill5": {
+   "ref128_top": {
+    "top1": 0.3199,
+    "top3": 0.4209,
+    "nll": 4.7254,
+    "n": 297
+   },
+   "pooled": {
+    "top1": 0.3468,
+    "top3": 0.633,
+    "nll": 2.3856,
+    "n": 297
+   },
+   "online_fingerprint": {
+    "top1": 0.3333,
+    "top3": 0.6397,
+    "nll": 2.0676,
+    "n": 297
+   },
+   "oracle_identity": {
+    "top1": 0.3401,
+    "top3": 0.6498,
+    "nll": 2.0123,
+    "n": 297
+   }
+  },
+  "sf18-skill12": {
+   "ref128_top": {
+    "top1": 0.4864,
+    "top3": 0.5736,
+    "nll": 3.5718,
+    "n": 516
+   },
+   "pooled": {
+    "top1": 0.5019,
+    "top3": 0.7733,
+    "nll": 1.6,
+    "n": 516
+   },
+   "online_fingerprint": {
+    "top1": 0.5116,
+    "top3": 0.7907,
+    "nll": 1.506,
+    "n": 516
+   },
+   "oracle_identity": {
+    "top1": 0.5174,
+    "top3": 0.7946,
+    "nll": 1.4998,
+    "n": 516
+   }
+  },
+  "chessbot-grit": {
+   "ref128_top": {
+    "top1": 0.3584,
+    "top3": 0.4411,
+    "nll": 4.4525,
+    "n": 399
+   },
+   "pooled": {
+    "top1": 0.4612,
+    "top3": 0.7193,
+    "nll": 1.9017,
+    "n": 399
+   },
+   "online_fingerprint": {
+    "top1": 0.4236,
+    "top3": 0.6992,
+    "nll": 1.8312,
+    "n": 399
+   },
+   "oracle_identity": {
+    "top1": 0.4436,
+    "top3": 0.7043,
+    "nll": 1.81,
+    "n": 399
+   }
+  }
+ },
+ "background_model": {
+  "library_test_correct": 0.953,
+  "library_test_called_unknown": 0.016,
+  "sf18-n48k": {
+   "called_unknown": 0.875,
+   "mean_p_unknown": 0.844,
+   "top_counts": {
+    "sf18-n128k": 1,
+    "unknown": 21,
+    "sf18-skill12": 2
+   }
+  }
+ }
+}

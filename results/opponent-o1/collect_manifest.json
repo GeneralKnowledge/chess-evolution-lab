@@ -1,0 +1,150 @@
+{
+ "seed": 830001,
+ "games": 24,
+ "opponents": [
+  {
+   "name": "sf18-n2k",
+   "kind": "stockfish",
+   "version": "sf_18",
+   "nodes": 2000,
+   "options": {
+    "Threads": 1,
+    "Hash": 16
+   },
+   "chessbot": {},
+   "family": "stockfish",
+   "style": "standard",
+   "note": "Stockfish 18, 2k nodes/move"
+  },
+  {
+   "name": "sf18-n16k",
+   "kind": "stockfish",
+   "version": "sf_18",
+   "nodes": 16000,
+   "options": {
+    "Threads": 1,
+    "Hash": 16
+   },
+   "chessbot": {},
+   "family": "stockfish",
+   "style": "standard",
+   "note": "Stockfish 18, 16k nodes/move"
+  },
+  {
+   "name": "sf18-n128k",
+   "kind": "stockfish",
+   "version": "sf_18",
+   "nodes": 128000,
+   "options": {
+    "Threads": 1,
+    "Hash": 16
+   },
+   "chessbot": {},
+   "family": "stockfish",
+   "style": "standard",
+   "note": "Stockfish 18, 128k nodes/move"
+  },
+  {
+   "name": "sf17.1-n16k",
+   "kind": "stockfish",
+   "version": "sf_17.1",
+   "nodes": 16000,
+   "options": {
+    "Threads": 1,
+    "Hash": 16
+   },
+   "chessbot": {},
+   "family": "stockfish",
+   "style": "standard",
+   "note": "Stockfish 17.1, 16k nodes"
+  },
+  {
+   "name": "sf16-n16k",
+   "kind": "stockfish",
+   "version": "sf_16",
+   "nodes": 16000,
+   "options": {
+    "Threads": 1,
+    "Hash": 16
+   },
+   "chessbot": {},
+   "family": "stockfish",
+   "style": "standard",
+   "note": "Stockfish 16, 16k nodes"
+  },
+  {
+   "name": "sf18-skill5",
+   "kind": "stockfish",
+   "version": "sf_18",
+   "nodes": 16000,
+   "options": {
+    "Threads": 1,
+    "Hash": 16,
+    "Skill Level": 5
+   },
+   "chessbot": {},
+   "family": "stockfish",
+   "style": "weakened",
+   "note": "Stockfish 18, Skill Level 5 (randomised weakening), 16k nodes"
+  },
+  {
+   "name": "sf18-skill12",
+   "kind": "stockfish",
+   "version": "sf_18",
+   "nodes": 16000,
+   "options": {
+    "Threads": 1,
+    "Hash": 16,
+    "Skill Level": 12
+   },
+   "chessbot": {},
+   "family": "stockfish",
+   "style": "weakened",
+   "note": "Stockfish 18, Skill Level 12, 16k nodes"
+  },
+  {
+   "name": "chessbot-grit",
+   "kind": "chessbot",
+   "version": "sf_18",
+   "nodes": null,
+   "options": {},
+   "chessbot": {
+    "difficulty": "grit",
+    "fast": true
+   },
+   "family": "custom",
+   "style": "custom",
+   "note": "ChessBot Grit personality (pawn-heavy trickster, baits greed) on Stockfish 18, fast"
+  },
+  {
+   "name": "sf18-n48k",
+   "kind": "stockfish",
+   "version": "sf_18",
+   "nodes": 48000,
+   "options": {
+    "Threads": 1,
+    "Hash": 16
+   },
+   "chessbot": {},
+   "family": "stockfish",
+   "style": "standard",
+   "note": "held out: Stockfish 18, 48k nodes (between two library rungs)"
+  }
+ ],
+ "sparring": {
+  "name": "sparring",
+  "kind": "stockfish",
+  "version": "sf_18",
+  "nodes": 8000,
+  "options": {
+   "Threads": 1,
+   "Hash": 16,
+   "Skill Level": 14
+  },
+  "chessbot": {},
+  "family": "stockfish",
+  "style": "standard",
+  "note": "sparring partner: Stockfish 18, Skill Level 14, 8k nodes"
+ },
+ "max_plies": 160
+}
