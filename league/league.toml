@@ -1,0 +1,157 @@
+# Engine-opponent league (workstream E, beside the Challenger Lab).
+#
+# Every engine here is pinned: source tag + commit and a `bench` signature for engines we
+# build, sha256 for downloaded nets and binaries. Nothing GPL-licensed (binaries, nets) is
+# committed; `league/setup.sh` builds or downloads it into $LEAGUE_HOME (default
+# ~/league-work). Official Stockfish comes from the Challenger Lab's pinned binaries
+# ($CHALLENGER_HOME, challenger/setup.sh).
+#
+# `cmd`, `options` and `env` values may use $LEAGUE_HOME, $CHALLENGER_HOME and the
+# variables of challenger/candidates.challenger.toml.
+
+[league]
+# Our engines come from the Challenger Lab's candidates file (one definition, two uses).
+candidates = "../challenger/candidates.challenger.toml"
+# Opening sets and roles come from the Challenger Lab's pools (same salt, same split).
+sets = ["uho", "noob3", "eight"]
+# League seeds are search-role seeds declared in challenger/lab.toml [seeds].
+seeds = [830001, 830002, 830003]
+
+# ---------------------------------------------------------------------------------------
+# Conditions. Every pairing is played under BOTH equal_nodes and equal_time, so a faster
+# engine is never mistaken for a smarter one (or the reverse). `native` is extra, for
+# engines whose defining configuration is a fixed budget (Maia plays at 1 node).
+#
+# equal_nodes  both engines get the same number of positions searched per move, counted
+#              in each engine's own unit: alpha-beta nodes (Stockfish, Ethereal, ours) or
+#              tree visits (Lc0, Maia). Both reuse earlier work the way they normally
+#              do (Stockfish keeps its hash, Lc0 counts visits carried over in its tree).
+#              Both count positions the engine looked at; what one position costs differs
+#              by orders of magnitude, which is exactly what equal_time adds back.
+#              Pairings whose units differ are reported with `units_differ` and never
+#              pooled with same-unit results.
+# equal_time   both engines get the same clock (base+increment, single thread), scaled by
+#              this machine's single-thread speed against the reference
+#              (Stockfish 18 bench, 1.0 M nps), so a clock means the same on any machine.
+#              A real clock, so time allocation is part of what is measured.
+# ---------------------------------------------------------------------------------------
+[conditions.equal_nodes]
+levels = [256, 2048, 16384]
+[conditions.equal_time]
+levels = ["5+0.05", "20+0.2", "60+0.6"]
+reference_nps = 1000000
+[conditions.native]
+# each engine's `native` limit (only engines that declare one)
+
+# ---------------------------------------------------------------------------------------
+# Roster. family groups engines for reports and for fingerprinting (E2).
+# max_nodes / max_tc_s: cost guards on this kind of machine (cloud CPU); a level above the
+# guard is skipped and reported as "not run (cost)", never silently dropped.
+# ---------------------------------------------------------------------------------------
+
+# Stockfish: the tactical and calculation benchmark (official pinned binaries).
+[engines.sf18]
+family = "stockfish"
+stockfish = "sf_18"
+note = "Stockfish 18, official binary, default nets (big + small)"
+[engines."sf17.1"]
+family = "stockfish"
+stockfish = "sf_17.1"
+note = "Stockfish 17.1, official binary"
+[engines.sf16]
+family = "stockfish"
+stockfish = "sf_16"
+note = "Stockfish 16, official binary (older net generation)"
+[engines.sf18-h256]
+family = "stockfish"
+stockfish = "sf_18"
+options = { Hash = 256 }
+note = "Stockfish 18 with a 256 MB hash (configuration variant)"
+
+# Ethereal: an independent alpha-beta engine with a hand-crafted evaluation. The public
+# source builds the classical (HCE) engine; Ethereal's NNUE nets are not public.
+[engines.ethereal14]
+family = "ethereal"
+cmd = "$LEAGUE_HOME/engines/ethereal-v14.00/Ethereal"
+node_unit = "ab"
+bench = 4774088
+source = { repo = "https://github.com/AndyGrant/Ethereal", tag = "v14.00", commit = "96cde8d2f82a3ab0536bf33572405fda96f6e236", build = "make basic (classical evaluation, no NNUE)" }
+note = "Ethereal 14.00, classical hand-crafted evaluation"
+
+# Leela Chess Zero: the contrasting neural approach (PUCT search + policy/value net).
+# On cloud CPU it is very slow (T1-256x10 ~60 playouts/s, one thread); its real strength
+# needs a GPU, so CPU results understate it and are labelled as such.
+[engines.lc0-t1]
+family = "lc0"
+cmd = "$LEAGUE_HOME/engines/lc0-v0.32.1/lc0"
+options = { WeightsFile = "$LEAGUE_HOME/nets/t1-256x10-distilled-swa-2432500.pb.gz", Backend = "blas", Threads = 1 }
+env = { OPENBLAS_NUM_THREADS = "1" }
+node_unit = "nn-playout"
+max_nodes = 256
+max_tc_s = 20
+hardware_note = "CPU BLAS backend; a GPU would make it far stronger"
+source = { repo = "https://github.com/LeelaChessZero/lc0", tag = "v0.32.1", commit = "fd71a2d921b689c5f479d3227c3806c8e272d9c5", build = "meson, BLAS backend (OpenBLAS + Eigen)" }
+note = "Lc0 0.32.1 with the T1-256x10 distilled net"
+
+# Maia: human-like play (Lc0 with Maia nets). Its native mode is 1 node (pure policy).
+[engines.maia1100]
+family = "maia"
+cmd = "$LEAGUE_HOME/engines/lc0-v0.32.1/lc0"
+options = { WeightsFile = "$LEAGUE_HOME/nets/maia-1100.pb.gz", Backend = "blas", Threads = 1 }
+env = { OPENBLAS_NUM_THREADS = "1" }
+node_unit = "nn-playout"
+native = { nodes = 1 }
+max_nodes = 2048
+note = "Maia 1100 (human-like, ~1100 Lichess rating at 1 node)"
+[engines.maia1500]
+family = "maia"
+cmd = "$LEAGUE_HOME/engines/lc0-v0.32.1/lc0"
+options = { WeightsFile = "$LEAGUE_HOME/nets/maia-1500.pb.gz", Backend = "blas", Threads = 1 }
+env = { OPENBLAS_NUM_THREADS = "1" }
+node_unit = "nn-playout"
+native = { nodes = 1 }
+max_nodes = 2048
+note = "Maia 1500"
+[engines.maia1900]
+family = "maia"
+cmd = "$LEAGUE_HOME/engines/lc0-v0.32.1/lc0"
+options = { WeightsFile = "$LEAGUE_HOME/nets/maia-1900.pb.gz", Backend = "blas", Threads = 1 }
+env = { OPENBLAS_NUM_THREADS = "1" }
+node_unit = "nn-playout"
+native = { nodes = 1 }
+max_nodes = 2048
+note = "Maia 1900"
+
+# Our own engines and their history (from the candidates file). Future evolved
+# challengers are added to the candidates file and listed here with ours = true.
+[engines.k0-small]
+family = "ours"
+candidate = "k0-small"
+ours = true
+generation = 0
+note = "K0: SF18 search, original small net forced (E1 reference)"
+[engines.d1-small]
+family = "ours"
+candidate = "d1-small"
+ours = true
+generation = 1
+note = "D1: SF18 search, big-net-distilled small net forced (frozen champion)"
+
+# Pinned downloads (setup.sh checks every sha256).
+[[downloads]]
+file = "nets/t1-256x10-distilled-swa-2432500.pb.gz"
+url = "https://huggingface.co/notune/lc0-nets-backup/resolve/main/t1-256x10-distilled-swa-2432500.pb.gz"
+sha256 = "bc27a6cae8ad36f2b9a80a6ad9dabb0d6fda25b1e7f481a79bc359e14f563406"
+note = "third-party mirror of the official Lc0 T1 net (storage.lczero.org is not reachable here)"
+[[downloads]]
+file = "nets/maia-1100.pb.gz"
+url = "https://github.com/CSSLab/maia-chess/releases/download/v1.0/maia-1100.pb.gz"
+sha256 = "e1cf1cd0c96b8a4fa6a275f4b9fd54ed1ffebf9fe44641b9fceded310e9619c4"
+[[downloads]]
+file = "nets/maia-1500.pb.gz"
+url = "https://github.com/CSSLab/maia-chess/releases/download/v1.0/maia-1500.pb.gz"
+sha256 = "35ab6f20421d59e1df3b17c5a5016947af4c6761368ef84044a9a9c7619a9a00"
+[[downloads]]
+file = "nets/maia-1900.pb.gz"
+url = "https://github.com/CSSLab/maia-chess/releases/download/v1.0/maia-1900.pb.gz"
+sha256 = "e2f565f42d7cd9f122557e6dc4eb84e5bbaedceda1d404dc485d3611c7c97a12"

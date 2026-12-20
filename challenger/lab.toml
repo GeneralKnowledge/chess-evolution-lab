@@ -54,7 +54,7 @@ note = "balanced, 8 moves each side (PGN, converted to EPD once)"
 # Seeds by role (disjoint; checked by evolution_core.SeedPlan). Final seeds live only
 # in a frozen FinalManifest (see `python -m challenger freeze-final`).
 [seeds]
-search = [1, 2, 3, 4, 5, 6, 7, 8, 800001]      # 800001: challenger P1 calibration
+search = [1, 2, 3, 4, 5, 6, 7, 8, 800001, 830001, 830002, 830003]  # 800001: challenger P1 calibration; 83xxxx: engine league (league/)
 dev = [1001, 1002, 1003, 1004, 810001, 810002, 820001, 820002]  # 81xxxx P2, 82xxxx P3
 dev_heldout = [5001, 5002]
 
