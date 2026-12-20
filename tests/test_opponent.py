@@ -59,3 +59,15 @@ def test_openings_seeded(tmp_path):
     p.write_text("".join(f"8/8/8/8/8/8/8/K6k w - - {i} 1\n" for i in range(40)))
     a = sample_openings(5, 7, str(p))
     assert a == sample_openings(5, 7, str(p)) and len(set(a)) == 5
+
+
+def test_league_import_drops_engine_comments(tmp_path):
+    from opponent.league_import import side_records
+    pgn = tmp_path / "g.pgn"
+    pgn.write_text('[White "a@tc"]\n[Black "b@tc"]\n[Result "*"]\n\n'
+                   '1. e4 {+0.30/12 0.120s, n=1000} e5 {-0.20/1 0.160s, n=2} 2. Nf3 {+0.31/13 0.050s, n=900} *\n')
+    a, b = side_records(str(pgn), "run")
+    assert a["opponent"] == "a" and [o["move"] for o in a["observations"]] == ["e2e4", "g1f3"]
+    assert b["opponent"] == "b" and b["observations"][0]["history"] == ["e2e4"]
+    assert a["observations"][1]["time_ms"] == 50.0
+    assert set(a["observations"][0]) == {"ply", "history", "move", "time_ms", "legal"}

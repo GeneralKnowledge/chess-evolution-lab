@@ -30,6 +30,7 @@ instead of generating its own games.
 | Collect | `collect.py` | Each hidden opponent plays the sparring partner from seeded UHO openings, alternating colours; records every opponent move with history and time |
 | Observe | `features.py` | Observer analysis per observed move: Stockfish 18 MultiPV 8 at 1k / 16k / 128k nodes, plus each simulator's move (fresh hash) |
 | Model | `model.py` | Conditional logit over legal moves per opponent (cp loss, best/unlisted flags per budget, simulator agreement, style flags); pooled model = position-only baseline; tempered posterior |
+| League import | `league_import.py` | Engine-league match records (fastchess PGN + manifests) to O1 games: board, moves and time only |
 | Experiment | `experiment.py` | Identification after 1..all moves, two-game identification, confusion, out-of-library flag; prediction top-1 / top-3 / log-loss for SF-top-move, position-only, online fingerprint (posterior from earlier moves in the same game), oracle identity; paired bootstrap by game |
 
 ## Run
@@ -39,8 +40,16 @@ challenger/setup.sh                       # pinned Stockfish binaries + books in
 export CHESSBOT_HOME=/path/to/ChessBot     # for the chessbot-grit opponent (pip install pydantic-settings)
 python -m opponent.collect --out runs/o1 --games 24 --seed 830001
 python -m opponent.features --run runs/o1
-python -m opponent.experiment --run runs/o1
+python -m opponent.experiment --run runs/o1 --sims fresh       # or none / stateful (after features --stateful)
+
+# League records instead of own games:
+python -m opponent.league_import --runs LEAGUE/runs --index LEAGUE/index.jsonl --out runs/o1-league
+python -m opponent.features --run runs/o1-league
+python -m opponent.experiment --run runs/o1-league --library auto
 ```
+
+Results: [run 1](../results/opponent-o1/README.md) (hidden Stockfish configs + Grit),
+[run 2](../results/opponent-o1-league/README.md) (league clock games).
 
 Run 1 (24 games x 9 opponents, 4 cloud vCPU): collection ~10 min, observer analysis
 ~0.7 s per observed move single-threaded.

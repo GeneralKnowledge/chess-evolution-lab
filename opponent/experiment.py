@@ -117,6 +117,8 @@ def main() -> None:
     ap.add_argument("--l2", type=float, default=1.0)
     ap.add_argument("--sims", choices=["fresh", "stateful", "both", "none"], default="fresh",
                     help="simulator features: fresh-hash, game-replay, both, or none")
+    ap.add_argument("--library", choices=["configs", "auto"], default="configs",
+                    help="configs: library/held-out from configs.py; auto: every opponent in the run")
     a = ap.parse_args()
     sim_keys = {"fresh": ("sims",), "stateful": ("sims_state",), "both": ("sims", "sims_state"), "none": ()}[a.sims]
     FEATURES = feature_names(sim_keys)
@@ -125,8 +127,11 @@ def main() -> None:
     os.makedirs(out, exist_ok=True)
     games = load(a.run, sim_keys)
     present = {o[0]["opponent"] for o in games.values()}
-    names = [o.name for o in LIBRARY if o.name in present]
-    held = [o.name for o in HELD_OUT if o.name in present]
+    if a.library == "auto":  # every opponent in the run (e.g. league records)
+        names, held = sorted(present), []
+    else:
+        names = [o.name for o in LIBRARY if o.name in present]
+        held = [o.name for o in HELD_OUT if o.name in present]
     sp = split(games, names)
     res: dict = {"sims": a.sims, "library": names, "held_out": held, "features": FEATURES,
                  "split_games": {n: {k: len(v) for k, v in sp[n].items()} for n in names}}
@@ -267,6 +272,35 @@ def main() -> None:
             "flagged_unknown": round(float(np.mean(flags)), 3),
             "prediction": {k: v for k, v in predict_sets(gids).items() if k != "oracle_identity"},
         }
+
+    # --- grouped identification (engine family, search type) ----------------------------
+    groups = {}
+    gpath = os.path.join(a.run, "games.jsonl")
+    for line in open(gpath):
+        g = json.loads(line)
+        if g["opponent"] in names and g["opponent"] not in groups:
+            groups[g["opponent"]] = {"family": g.get("family"), "search": g.get("search")}
+    for n in names:
+        if not groups.get(n, {}).get("family"):
+            try:
+                o = next(o for o in LIBRARY if o.name == n)
+                groups[n] = {"family": f"{o.family}/{o.style}", "search": "ab"}
+            except StopIteration:
+                groups[n] = {"family": n, "search": "?"}
+    res["groups"] = groups
+    grouped = {}
+    for key in ("family", "search"):
+        labels = sorted({groups[n][key] for n in names})
+        correct, n_games = 0, 0
+        for g in test:
+            L = game_loglik(models, games[g])
+            p = posterior(L.sum(0), tau)
+            mass = {lab: sum(p[i] for i, n in enumerate(names) if groups[n][key] == lab) for lab in labels}
+            correct += int(max(mass, key=mass.get) == groups[games[g][0]["opponent"]][key])
+            n_games += 1
+        grouped[key] = {"labels": labels, "accuracy_full_game": round(correct / max(n_games, 1), 3)}
+    res["identification_grouped"] = grouped
+    print("grouped", json.dumps(grouped))
 
     # --- background ("unknown engine") hypothesis ----------------------------------------
     # The pooled model joins the library as an extra hypothesis, "unknown": the posterior

@@ -1374,6 +1374,56 @@
    }
   }
  },
+ "groups": {
+  "sf18-n2k": {
+   "family": "stockfish/standard",
+   "search": "ab"
+  },
+  "sf18-n16k": {
+   "family": "stockfish/standard",
+   "search": "ab"
+  },
+  "sf18-n128k": {
+   "family": "stockfish/standard",
+   "search": "ab"
+  },
+  "sf17.1-n16k": {
+   "family": "stockfish/standard",
+   "search": "ab"
+  },
+  "sf16-n16k": {
+   "family": "stockfish/standard",
+   "search": "ab"
+  },
+  "sf18-skill5": {
+   "family": "stockfish/weakened",
+   "search": "ab"
+  },
+  "sf18-skill12": {
+   "family": "stockfish/weakened",
+   "search": "ab"
+  },
+  "chessbot-grit": {
+   "family": "custom/custom",
+   "search": "ab"
+  }
+ },
+ "identification_grouped": {
+  "family": {
+   "labels": [
+    "custom/custom",
+    "stockfish/standard",
+    "stockfish/weakened"
+   ],
+   "accuracy_full_game": 0.859
+  },
+  "search": {
+   "labels": [
+    "ab"
+   ],
+   "accuracy_full_game": 1.0
+  }
+ },
  "background_model": {
   "library_test_correct": 0.531,
   "library_test_called_unknown": 0.109,
