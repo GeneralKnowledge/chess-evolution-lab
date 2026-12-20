@@ -460,3 +460,19 @@ def summarise(recs: list[dict]) -> dict:
             "labels_by_family": dict(c(r["provenance"].get("opponent_family") for r in recs if r.get("label"))),
             "replay_exact_match": dict(c(str((r["d1"].get("replay") or {}).get("matches_game"))
                                          for r in recs if r.get("d1") and r["kind"] == "our_turn"))}
+
+
+def merge(paths: list[str], out_path: str) -> dict:
+    """Join library files and re-assign splits over the union, so groups that span files
+    (same opening, position or signature) never straddle train and heldout."""
+    from collections import Counter
+    recs = [json.loads(l) for p in paths for l in open(p)]
+    split = assign_splits(recs)
+    with open(out_path, "w") as f:
+        for r in recs:
+            f.write(json.dumps(r) + "\n")
+    lab = [r for r in recs if r.get("label")]
+    return summarise(recs) | {"split": split,
+                              "heldout_groups": len({r["group"] for r in recs if r["split"] == "heldout"}),
+                              "labels_split_lesson": {sp: dict(Counter(r["label"]["lesson"] for r in lab if r["split"] == sp))
+                                                      for sp in ("train", "heldout")}}
