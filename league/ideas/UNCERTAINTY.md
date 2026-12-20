@@ -27,6 +27,7 @@ two moves. `ours` is D1's move, `investigated` is the alternative. Each record a
 5. **clearly_superior**: m ≥ 100 and every confirmer ≥ 50.
 6. **search_dependent**: m ≥ 30 and s < m / 2. A shallower search under-sees the gain.
 7. **moderate**: every other record with m ≥ 30.
+8. **unclassified**: the rest (|m| < 30 but a confirmer sees ≥ 50 the same way). Counted, not interpreted. (Added at 21:3xZ, before the run, when the code showed the gap.)
 
 ## Models
 
