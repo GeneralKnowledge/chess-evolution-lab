@@ -13,6 +13,12 @@ Engines (8): Stockfish 18, Stockfish 16, Ethereal 14, Lc0 0.32.1 (T1-256x10, BLA
 CPU thread: only 1-3 playouts per move at this clock, so close to its raw policy),
 Maia 1100, Maia 1900, and our K0 and D1 (SF18 search, small net forced).
 
+**Caveat (from the league thread, 11:54Z):** these quick-run clock games used each
+engine's default move overhead (Lc0 200 ms, Ethereal 300 ms, Stockfish 10 ms), which ate
+most of the 0.05 s increment. Lc0 searched a median of 1 visit per move (policy-only) and
+Ethereal searched less than it would with equal overhead. Treat the Lc0, Maia and
+Ethereal results here as unequal-overhead. Later league runs set 10 ms for every engine.
+
 ## Identification from one game
 
 | Grouping | classes | chance | analysis only | + fresh simulators |
