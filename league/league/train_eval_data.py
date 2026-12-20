@@ -24,7 +24,6 @@ import os
 import sys
 
 import chess
-import numpy as np
 
 
 def to_internal(cp: float, b: chess.Board) -> float:
@@ -79,6 +78,7 @@ def main(argv=None):
     ap.add_argument("--share", type=float, default=0.2)
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
+    import numpy as np
     sys.path.insert(0, a.chesslab)
     from nnuec import sf18
     recs = [json.loads(l) for l in open(a.library)]
