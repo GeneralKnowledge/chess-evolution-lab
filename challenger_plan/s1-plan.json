@@ -20,5 +20,15 @@
  "screens": "each of R, E, M vs N1b C128 at 20k nodes, 300 pairs, conc 4, from (a) end_screen.epd, (b) mid_screen.epd (h2h --book, sample seed 871001), (c) normal openings: Challenger search pools seed 890001",
  "rule": "endgame specialisation works if E - R on end starts > 1.96 x combined SE AND E - R on normal openings is not below -1.96 x combined SE; same for M on mid starts. Then confirm on the *_confirm.epd sets plus equal time 10+0.1 (needs fresh dev_heldout seeds for the normal-openings part).",
  "next_if_positive": "S1b: endgame arm with tablebase-exact labels for <= 5 pieces; S2/S3 concept arms",
- "not_done": "no separate expert networks, no routing (E2 and NCM X1 were negative there); no change to search"
+ "not_done": "no separate expert networks, no routing (E2 and NCM X1 were negative there); no change to search",
+ "amendment_1": {
+  "when": "2026-12-20 22:2xZ, before any S1 training",
+  "why": "Reuben 22:19Z: specialists must be judged on transition and sibling consistency, depth stability and playing strength inside search, not only isolated accuracy; S1 results are not architectural evidence until the league thread's V1/V2 diagnostics are in",
+  "added_metrics": {
+   "sibling": "per position (2000 per phase, from the region test set): Spearman correlation between the model's static evals of all legal children and the big net's evals of the same children",
+   "transition": "1-ply consistency: |eval(parent) - max over children of -eval(child)| for the model, compared with the same quantity for the big net",
+   "depth_stability": "Stockfish with the model as the only net, go depth 1..10 on 500 positions per phase: mean absolute change in score between consecutive depths, and number of sign flips"
+  },
+  "reporting": "S1 is reported as evidence about data selection for one general net; no architectural (expert/MoE) conclusion is drawn from it"
+ }
 }
