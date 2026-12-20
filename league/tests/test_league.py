@@ -113,3 +113,61 @@ def test_summary_shares():
     assert s["why_extra"]["time"]["n"] == 1 and s["motifs"] == {"fork": 1}
     assert s["not_reproduced"]["n"] == 1
     assert "evaluation" in diagnose.report_md(s, [])
+
+
+# ---- E3 ideas/1 contract
+
+from league import ideas
+
+
+def _ev(deep, *confirm):
+    ev = {"deep": {"ours": deep[0], "investigated": deep[1], "margin": deep[1] - deep[0],
+                   "es_margin": ideas.es_margin(deep[1], deep[0])}}
+    for i, (o, x) in enumerate(confirm):
+        ev[f"confirm:e{i}"] = {"ours": o, "investigated": x, "margin": x - o}
+    return ev
+
+
+def test_confidence_levels():
+    assert ideas.confidence(_ev((0, 80), (0, 60), (0, 40)))[0] == "A"
+    assert ideas.confidence(_ev((0, 80), (0, 60), (0, 0)))[0] == "B"
+    lvl, why = ideas.confidence(_ev((0, 80), (0, 60), (0, -50)))
+    assert lvl == "C" and "confirmer_prefers_ours" in why
+    lvl, why = ideas.confidence(_ev((0, 20), (0, 60), (0, 60)))
+    assert lvl == "C" and "margin_too_small" in why          # small gaps are never labels
+    lvl, why = ideas.confidence(_ev((50, 0), (0, 60)))
+    assert lvl == "R" and "deep_prefers_ours" in why
+    lvl, why = ideas.confidence(_ev((700, 800), (700, 800)))
+    assert lvl == "R" and "already_decided" in why           # both moves win anyway
+    assert ideas.confidence({**_ev((0, 80)), "tablebase": {"margin": 0}})[0] == "R"
+    assert ideas.confidence({**_ev((50, 0)), "tablebase": {"margin": 1000}})[0] == "A"
+
+
+def test_expected_score_margin_shrinks_when_decided():
+    assert ideas.es_margin(60, 0) > 0.1
+    assert ideas.es_margin(710, 650) < ideas.DEEP_ES
+
+
+def _rec(game, opening, fen_key, sig):
+    return {"provenance": {"game_id": game, "opening": opening}, "position": {"fen_key": fen_key, "signature": sig}}
+
+
+def test_splits_keep_groups_together():
+    recs = [_rec("g1", "o1", "p1", "s1"), _rec("g1", "o1", "p2", "s2"),      # same game
+            _rec("g2", "o1", "p3", "s3"),                                   # same opening as g1
+            _rec("g3", "o3", "p1", "s4"),                                   # same position as g1
+            _rec("g4", "o4", "p9", "s2")]                                   # same structure as g1
+    recs += [_rec(f"x{i}", f"ox{i}", f"px{i}", f"sx{i}") for i in range(200)]
+    s = ideas.assign_splits(recs)
+    assert len({r["split"] for r in recs[:5]}) == 1 and len({r["group"] for r in recs[:5]}) == 1
+    assert s["groups"] == 201 and 0.1 < s["heldout"] / len(recs) < 0.3
+    again = [dict(r) for r in recs]
+    ideas.assign_splits(again)
+    assert [r["split"] for r in again] == [r["split"] for r in recs]    # deterministic
+
+
+def test_equal_time_sets_the_same_move_overhead_for_everyone():
+    es = roster.entries(_cfg())
+    assert es["lc0-t1"].overhead_option == "MoveOverheadMs" and es["maia1900"].overhead_option == "MoveOverheadMs"
+    assert es["ethereal14"].overhead_option == "MoveOverhead" and es["sf18"].overhead_option == "Move Overhead"
+    assert _cfg()["conditions"]["equal_time"]["move_overhead_ms"] == 10

@@ -55,6 +55,7 @@ class Entry:
     bench: int | None = None
     source: dict | None = None
     hardware_note: str | None = None
+    overhead_option: str = "Move Overhead"     # UCI option that sets the move overhead (ms)
 
     @property
     def unit_class(self) -> str:
@@ -163,6 +164,8 @@ class Roster:
             eng = Engine(name=name, cmd=cmd, options=tuple(sorted(opts.items())), limit=tuple(sorted(lim.items())),
                          version=(e.source or {}).get("tag"), sha256=sha256_file(cmd) if os.path.isfile(cmd) else None,
                          node_unit=e.node_unit, tier=e.family, env=tuple(sorted(env.items())), files=files)
+        if condition == "equal_time" and "move_overhead_ms" in self.cfg["conditions"]["equal_time"]:
+            eng = eng.with_options(**{e.overhead_option: int(self.cfg["conditions"]["equal_time"]["move_overhead_ms"])})
         return replace(eng, tier=e.family)
 
     def describe(self, eid: str) -> dict:

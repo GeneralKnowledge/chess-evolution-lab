@@ -4,6 +4,7 @@
   play                       our engines vs the league under equal_nodes AND equal_time
   standings                  pooled results per pairing and condition, with the speed gap
   diagnose                   E1 diagnostic report over finished league runs
+  ideas                      E3: build Chess Ideas Library records (ideas/1) from a diagnosis
 """
 
 from __future__ import annotations
@@ -51,6 +52,8 @@ def main(argv=None):
     p.add_argument("--dry-run", action="store_true")
     p = sub.add_parser("standings")
     p.add_argument("--json", action="store_true")
+    p.add_argument("--games-csv", default=None, help="also write game-level results here")
+    p.add_argument("--seeds", default=None, help="only these seeds (e.g. a fresh replication)")
     p = sub.add_parser("diagnose")
     p.add_argument("runs", nargs="*", help="run dirs (default: every finished league run, filtered below)")
     p.add_argument("--ours", default=None)
@@ -63,6 +66,15 @@ def main(argv=None):
     p.add_argument("--syzygy", default=None)
     p.add_argument("--workers", type=int, default=1)
     p.add_argument("--max-games", type=int, default=0)
+    p = sub.add_parser("ideas")
+    p.add_argument("--diagnosis", required=True, help="JSON written by `diagnose`")
+    p.add_argument("--out", required=True, help="records (JSONL)")
+    p.add_argument("--deep", default="sf_18:nodes=1000000")
+    p.add_argument("--confirm", default="sf_17.1:nodes=500000,ethereal14:nodes=1000000")
+    p.add_argument("--syzygy", default=None)
+    p.add_argument("--no-opponent-choices", action="store_true")
+    p.add_argument("--max-games", type=int, default=0, help="only the first N diagnosed games (smoke runs)")
+    p.add_argument("--workers", type=int, default=1)
     a = ap.parse_args(argv)
 
     from .roster import load
@@ -108,11 +120,35 @@ def main(argv=None):
 
     rows = schedule.read_index(H)
     if a.cmd == "standings":
+        if a.seeds:
+            rows = [r for r in rows if r["seed"] in [int(x) for x in _csv(a.seeds)]]
+        if a.games_csv:
+            with open(a.games_csv, "w") as f:
+                f.write(standings.games_csv(rows))
         if a.json:
             P = standings.pool(rows)
             print(json.dumps({"|".join(k): v for k, v in P.items()}, indent=1))
         else:
             print(standings.table(rows))
+        return
+
+    if a.cmd == "ideas":
+        from . import ideas
+        confirm = []
+        for item in _csv(a.confirm):
+            eid, _, lim = item.partition(":")
+            k, _, v = lim.partition("=")
+            if eid in roster.entries and not roster.entries[eid].stockfish:
+                eng = roster.engine(eid, "equal_nodes", int(v), nps=1_000_000)
+                confirm.append(UciSpec(eid, eng.cmd, eng.args, (("Hash", 16), ("Threads", 1)), ((k, int(v)),),
+                                       eng.env))
+            else:
+                confirm.append(_spec(item, eid, roster.sf))
+        E = ideas.Engines(_spec(a.deep, "deep", roster.sf), tuple(confirm), a.syzygy)
+        tasks = ideas.tasks_from_diagnosis(a.diagnosis, H, E, opp_choices=not a.no_opponent_choices,
+                                           max_games=a.max_games)
+        print(f"{len(tasks)} positions to analyse")
+        print(json.dumps(ideas.build(tasks, a.out, workers=a.workers), indent=1))
         return
 
     if a.cmd == "diagnose":
