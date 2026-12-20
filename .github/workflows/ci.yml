@@ -1,0 +1,27 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Recover the Stockfish 18 nets from npm (not committed; SHA-256 checked against their names)
+        run: |
+          mkdir -p "$RUNNER_TEMP/npm" && cd "$RUNNER_TEMP/npm"
+          npm pack --silent stockfish@18.0.8 >/dev/null
+          tar xzf stockfish-18.0.8.tgz package/bin/stockfish-18-single.wasm
+          python "$GITHUB_WORKSPACE/e1/get_nets.py" package/bin/stockfish-18-single.wasm "$RUNNER_TEMP/nets"
+      - name: Tests (including the real SF18 small-net round trip)
+        env:
+          CHESSLAB_SMALL_NET: ${{ runner.temp }}/nets/nn-37f18f62d772.nnue
+        run: python -m pytest -q -rs tests
