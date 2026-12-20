@@ -1,5 +1,6 @@
 numpy
 chess            # python-chess, GPL-3.0-or-later
+scipy            # opponent/ move models (L-BFGS)
 pytest
 # Shared libraries, pinned to their v0.1.0 tags (annotated; evolution-core f8755f7, compression-core 4a7f996)
 evolution-core @ git+https://github.com/GeneralKnowledge/evolution-core@v0.1.0

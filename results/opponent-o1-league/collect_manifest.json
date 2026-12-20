@@ -1,0 +1,16 @@
+{
+ "source": "/mnt/project-files/chess-league/quick-2026-12-20/index.jsonl",
+ "condition": "equal_time",
+ "max_games": 24,
+ "seed": 840001,
+ "games_per_engine": {
+  "d1-small": 24,
+  "ethereal14": 24,
+  "k0-small": 24,
+  "lc0-t1": 24,
+  "maia1100": 24,
+  "maia1900": 24,
+  "sf16": 24,
+  "sf18": 24
+ }
+}
