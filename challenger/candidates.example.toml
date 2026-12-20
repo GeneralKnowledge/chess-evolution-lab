@@ -16,8 +16,7 @@ cmd = "python3"
 args = ["challenger/randmover.py", "--greedy"]
 node_unit = "none"
 
-# Example of the chess lab's patched Stockfish with a compressed net (E1):
-# [candidates.e1-q4]
-# cmd = "$CHESSLAB_HOME/sf18/src/stockfish"
-# options = { Threads = 1, Hash = 16, EvalFileSmall = "/path/to/q4.nnue" }
-# node_unit = "stockfish-ab"
+# The real candidates (K0 small, D1 small, D1 drop-in, stock SF18) are in
+# candidates.challenger.toml. Note `env`: the chess lab's patched Stockfish only uses
+# a net everywhere when CHESSLAB_NET=small is set; without it, EvalFileSmall just
+# replaces the small net inside stock dual-net Stockfish (a different engine).

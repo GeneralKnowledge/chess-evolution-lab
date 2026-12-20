@@ -26,7 +26,19 @@ Stockfish (binaries, nets) is ever committed.
 
 Candidates (our engines) are UCI commands described in a TOML file; see
 `candidates.example.toml`. Each declares its `node_unit`, so a node-limited match is
-only played when both engines count nodes the same way.
+only played when both engines count nodes the same way. A candidate can set
+environment variables (`env = { CHESSLAB_NET = "small" }`). These are applied through a
+wrapper script in the run directory and recorded in the manifest, with the sha256 of
+every net file named in its options.
+
+`candidates.challenger.toml` holds the first challenger's four candidates:
+- **K0 small:** the chess lab's patched SF18 with the original small net forced
+  everywhere.
+- **D1 small:** the same engine with D1. This is the frozen champion.
+- **D1 drop-in:** the official SF18 binary with D1 in the small-net slot.
+- **Stock SF18.**
+
+"Small" and "drop-in" answer different questions and are reported separately.
 
 ## What is built
 
@@ -102,6 +114,17 @@ own evals showed it at least +150, it does the following:
    `shared` (the comparison engine makes the same move), `search` (more budget finds a
    better move), `missed_tactic`, `defence`, `eval_error` (its own score was at least
    100 cp more optimistic than the judge's), `ranking`.
+
+Beside the primary label, each turn gets four labels:
+- `opening`: the turn is within 10 plies of book exit.
+- `endgame`: 12 pieces or fewer on the board, or no queens and at most 2 minor or major
+  pieces per side.
+- `time`: clock games only. Less than 10% of the base clock was left, or the move took
+  at least 3x the median think.
+- `blunder`: the judge saw a drop of at least 200 cp and the second judge confirmed at
+  least 200 cp.
+
+The summary gives every category's share of turning moves with a 95% interval.
 
 Only records marked `verified` (both judges agree the move lost at least 50 cp) should
 become training targets. In the first smoke run, 1 of 6 was not verified. Syzygy

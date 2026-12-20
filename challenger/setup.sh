@@ -7,7 +7,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 W="${CHALLENGER_HOME:-$HOME/challenger-work}"
 mkdir -p "$W"/{stockfish,books}
 python3 -c "import chess, tomllib, evolution_core" 2>/dev/null || pip install --quiet chess \
-  "evolution-core @ git+https://github.com/GeneralKnowledge/evolution-core@4c562fcde4ac42ed9013d09d1a457069f5b0f26b"
+  "evolution-core @ git+https://github.com/GeneralKnowledge/evolution-core@69caa8fe435a5465abfad03430e99dbe36db2c14"
 
 eval "$(python3 - "$HERE/lab.toml" <<'PY'
 import sys, tomllib, shlex

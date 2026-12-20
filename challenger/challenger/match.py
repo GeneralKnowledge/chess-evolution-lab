@@ -97,8 +97,12 @@ def run(spec: MatchSpec, out: str, fastchess: str, extra_manifest: dict | None =
     # time-limited games keep one CPU free for fastchess and the OS (node/depth games don't care)
     hardware.check_threads(spec.concurrency, tpg, reserve=1 if timed and (os.cpu_count() or 1) > 2 else 0)
     book = write_epd(spec.openings, os.path.join(out, "openings.epd"))
+    # engines with environment variables run through wrapper scripts in the run dir;
+    # the manifest keeps the real command and the env (describe() of the original)
+    launch = MatchSpec(**{**spec.__dict__, "candidate": spec.candidate.launcher(out),
+                          "opponent": spec.opponent.launcher(out)})
     pgn_out = os.path.join(out, "games.pgn")
-    cmd = fastchess_cmd(spec, fastchess, book, pgn_out)
+    cmd = fastchess_cmd(launch, fastchess, book, pgn_out)
     meta = {"oset": spec.oset, "role": spec.role, "seed": spec.seed, "opponent": spec.opponent.name,
             "candidate": spec.candidate.name, "competition": spec.competition}
     man = capture(config={"candidate": spec.candidate.describe(), "opponent": spec.opponent.describe(),

@@ -32,6 +32,12 @@ Flags at the turn (several can hold), and one primary label in this priority:
   eval_error      the candidate's own reported score at the turn is >= 100 cp more
                   optimistic than the judge's score after its move (it misjudged)
   ranking         none of the above: it picked the wrong move with its own eval
+
+Four further labels sit beside the primary label (see `labels`): opening (turn within
+10 plies of book exit), endgame (<= 12 pieces, or no queens and <= 2 minor/major pieces
+per side), time (clock games only: < 10% of the base clock left or >= 3x the median
+think) and blunder (>= 200 cp drop, confirmed >= 200 cp by the second judge). The
+summary gives every category's share of turning moves with a 95% Wilson interval.
 """
 
 from __future__ import annotations
@@ -43,6 +49,7 @@ from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, field
 
 import math
+import re
 
 import chess
 import chess.engine
@@ -64,9 +71,11 @@ class UciSpec:
     args: tuple = ()
     options: tuple = ()
     limit: tuple = ()
+    env: tuple = ()
 
     def open(self) -> chess.engine.SimpleEngine:
-        e = chess.engine.SimpleEngine.popen_uci([self.cmd, *self.args])
+        kw = {"env": {**os.environ, **dict(self.env)}} if self.env else {}
+        e = chess.engine.SimpleEngine.popen_uci([self.cmd, *self.args], **kw)
         opts = {k: v for k, v in self.options if k in e.options and not e.options[k].is_managed()}
         if opts:
             e.configure(opts)
@@ -85,7 +94,7 @@ class UciSpec:
 
     def as_dict(self):
         return {"name": self.name, "cmd": self.cmd, "args": list(self.args), "options": dict(self.options),
-                "limit": dict(self.limit)}
+                "limit": dict(self.limit), "env": dict(self.env)}
 
 
 def from_manifest(engine_desc: dict, fallback_nodes: int | None = None) -> UciSpec:
@@ -97,7 +106,8 @@ def from_manifest(engine_desc: dict, fallback_nodes: int | None = None) -> UciSp
             raise ValueError(f"{engine_desc['name']} played with {engine_desc['limit']}; give a fixed budget")
         lim = {"nodes": fallback_nodes}
     return UciSpec(engine_desc["name"], engine_desc["cmd"], tuple(engine_desc.get("args", ())),
-                   tuple(sorted(engine_desc.get("options", {}).items())), tuple(sorted(lim.items())))
+                   tuple(sorted(engine_desc.get("options", {}).items())), tuple(sorted(lim.items())),
+                   tuple(sorted(engine_desc.get("env", {}).items())))
 
 
 def _score(info, pov) -> int:
@@ -133,6 +143,7 @@ class Job:
     syzygy: str | None = None
     conv_cp: int = 150
     meta: dict = field(default_factory=dict)
+    tc: str | None = None            # the candidate's clock ("10+0.1") for the time label; None = no clock
 
 
 def _tb_score(tb, b: chess.Board, pov) -> int | None:
@@ -183,13 +194,17 @@ def analyse_game(job: Job) -> dict | None:
         return None
     draw = res == "1/2-1/2"
     board = g.board()
-    fens, moves, movers, cand_said = [board.fen()], [], [], {}
+    fens, moves, movers, cand_said, cand_think = [board.fen()], [], [], {}, {}
     node = g
     while node.variations:
         node = node.variation(0)
         mv = node.move
-        if board.turn == side and (v := said_cp(_comment(node))) is not None:
-            cand_said[len(moves)] = v
+        if board.turn == side:
+            com = _comment(node)
+            if (v := said_cp(com)) is not None:
+                cand_said[len(moves)] = v
+            if (t := THINK.search(com)):
+                cand_think[len(moves)] = float(t.group(1))
         moves.append(mv)
         movers.append(board.turn)
         board.push(mv)
@@ -306,7 +321,73 @@ def analyse_game(job: Job) -> dict | None:
                 "decisive": decisive,
                 "decisive_phase": phase(chess.Board(fens[decisive])) if decisive is not None else None})
     rec["primary"] = primary(rec)
+    rec["labels"], rec["label_info"] = labels(rec, tb_board, cand_think, job.tc)
     return rec
+
+
+THINK = re.compile(r"\s(\d+(?:\.\d+)?)s\b")
+OPENING_PLIES = 10
+BLUNDER_CP = 200
+
+
+def is_endgame(b: chess.Board) -> bool:
+    """At most 12 pieces on the board (kings and pawns included), or no queens and at
+    most 2 minor/major pieces per side."""
+    if chess.popcount(b.occupied) <= 12:
+        return True
+    if b.queens:
+        return False
+    minor_major = lambda c: sum(len(b.pieces(t, c)) for t in (chess.KNIGHT, chess.BISHOP, chess.ROOK))
+    return minor_major(chess.WHITE) <= 2 and minor_major(chess.BLACK) <= 2
+
+
+def parse_tc(tc: str) -> tuple[float, float] | None:
+    """fastchess tc 'base+inc' or 'moves/base+inc' (seconds) -> (base, inc); None if not a clock."""
+    if not tc or tc == "inf":
+        return None
+    t = tc.split("/")[-1]
+    base, _, inc = t.partition("+")
+    return float(base), float(inc or 0)
+
+
+def labels(rec: dict, board: chess.Board, think: dict, tc: str | None) -> tuple[list, dict]:
+    """The four P0 labels, beside the primary label (several can hold):
+    opening  the turning move is within 10 plies of leaving book (games start at book exit)
+    endgame  the turn position is an endgame (is_endgame)
+    time     clock games only: the turning move was played with under 10% of the base
+             clock left, or took >= 3x the candidate's median think in that game
+    blunder  the judge's drop is >= 200 cp and the second judge confirms >= 200 cp"""
+    out, info = [], {}
+    k = rec["turn"]
+    if k < OPENING_PLIES:
+        out.append("opening")
+    if is_endgame(board):
+        out.append("endgame")
+    clock = parse_tc(tc) if tc else None
+    if clock and k in think:
+        base, inc = clock
+        own = sorted(think.values())
+        med = own[len(own) // 2]
+        used_before = sum(t for i, t in think.items() if i < k)
+        n_before = sum(1 for i in think if i < k)
+        left = base + inc * n_before - used_before
+        info.update(clock_left=round(left, 3), think=think[k], median_think=med)
+        if left < 0.1 * base or (med > 0 and think[k] >= 3 * med):
+            out.append("time")
+    vl = rec.get("verify_loss")
+    if rec["turn_loss"] >= BLUNDER_CP and vl is not None and vl >= BLUNDER_CP:
+        out.append("blunder")
+    return out, info
+
+
+def wilson(k: int, n: int, z: float = 1.959963984540054) -> tuple[float, float]:
+    if n == 0:
+        return (0.0, 1.0)
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return (max(0.0, c - h), min(1.0, c + h))
 
 
 def primary(r) -> str:
@@ -329,11 +410,21 @@ def summarise(recs: list[dict]) -> dict:
     ttd = {f"{x}->{y}": sum(r.get("turn_phase") == x and r.get("decisive_phase") == y for r in turned)
            for x in ph for y in ph}
     out["turn_to_decisive"] = {k: v for k, v in ttd.items() if v}
-    out["primary"], out["flags"] = {}, {}
+    out["primary"], out["flags"], out["labels"] = {}, {}, {}
     for r in turned:
         out["primary"][r["primary"]] = out["primary"].get(r["primary"], 0) + 1
         for k, v in r["flags"].items():
             out["flags"][k] = out["flags"].get(k, 0) + int(bool(v))
+        for lab in r.get("labels", []):
+            out["labels"][lab] = out["labels"].get(lab, 0) + 1
+    # share of turning moves per category with a 95% Wilson interval (P2's table)
+    n = len(turned)
+    out["shares"] = {f"{grp}:{k}": {"n": v, "of": n, "share": v / n if n else 0.0, "ci95": wilson(v, n)}
+                     for grp in ("primary", "flags", "labels") for k, v in out[grp].items()}
+    vt = [r for r in turned if r.get("verified")]
+    out["verified_primary"] = {}
+    for r in vt:
+        out["verified_primary"][r["primary"]] = out["verified_primary"].get(r["primary"], 0) + 1
     return out
 
 
@@ -347,9 +438,10 @@ def jobs_from_runs(run_dirs, judge, verify=None, reference="opponent", deeper=4.
         ref = (from_manifest(opp, nodes.get(opp["name"])) if reference == "opponent"
                else reference if isinstance(reference, UciSpec) else None)
         cspec = from_manifest(cand, nodes.get(cand["name"])) if deeper else None
+        tc = cand["limit"].get("tc")
         with open(os.path.join(d, "games.pgn")) as f:
             while (g := chess.pgn.read_game(f)) is not None:
-                jobs.append(Job(str(g), cand["name"], judge, ref, cspec, verify, deeper, syzygy, conv_cp,
+                jobs.append(Job(str(g), cand["name"], judge, ref, cspec, verify, deeper, syzygy, conv_cp, tc=tc,
                                 meta={"run": os.path.basename(d), "opponent": opp["name"],
                                       "round": int(g.headers.get("Round", "0").split(".")[0]),
                                       "oset": man["openings"]["set"], "role": man["openings"]["role"]}))

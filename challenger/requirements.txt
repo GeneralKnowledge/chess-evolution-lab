@@ -1,3 +1,3 @@
 chess>=1.10
-evolution-core @ git+https://github.com/GeneralKnowledge/evolution-core@4c562fcde4ac42ed9013d09d1a457069f5b0f26b
+evolution-core @ git+https://github.com/GeneralKnowledge/evolution-core@69caa8fe435a5465abfad03430e99dbe36db2c14
 pytest>=7

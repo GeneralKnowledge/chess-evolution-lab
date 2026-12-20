@@ -37,6 +37,8 @@ class Engine:
     node_unit: str = "unknown"       # "stockfish-ab" for alpha-beta nodes comparable to Stockfish's
     tier: str | None = None
     flags: tuple = ()                # e.g. ("uci_elo",) for weakened rungs that are not reproducible
+    env: tuple = ()                  # ((name, value), ...) environment variables set for the engine process
+    files: tuple = ()                # ((option, sha256), ...) of files named in options (nets)
 
     @property
     def opts(self) -> dict:
@@ -45,6 +47,22 @@ class Engine:
     @property
     def lim(self) -> dict:
         return dict(self.limit)
+
+    def launcher(self, dirpath: str) -> "Engine":
+        """fastchess cannot set per-engine environment variables: an engine with `env`
+        is started through a small wrapper script written into the run directory."""
+        if not self.env:
+            return self
+        import shlex
+        import stat
+        safe = "".join(c if c.isalnum() or c in "-_." else "_" for c in self.name)
+        path = os.path.join(dirpath, f"engine-{safe}.sh")
+        body = "#!/bin/sh\n" + "".join(f"export {k}={shlex.quote(str(v))}\n" for k, v in self.env) + \
+            f"exec {shlex.quote(self.cmd)} \"$@\"\n"
+        with open(path, "w") as f:
+            f.write(body)
+        os.chmod(path, os.stat(path).st_mode | stat.S_IEXEC)
+        return replace(self, cmd=path)
 
     def with_options(self, **kw) -> "Engine":
         o = self.opts
@@ -84,7 +102,8 @@ class Engine:
     def describe(self) -> dict:
         return {"name": self.name, "cmd": self.cmd, "args": list(self.args), "options": self.opts,
                 "limit": self.lim, "version": self.version, "sha256": self.sha256,
-                "node_unit": self.node_unit, "tier": self.tier, "flags": list(self.flags)}
+                "node_unit": self.node_unit, "tier": self.tier, "flags": list(self.flags),
+                "env": dict(self.env), "files": dict(self.files)}
 
 
 def _limit(d: dict) -> tuple:
@@ -171,14 +190,17 @@ class Candidate:
     node_unit: str = "unknown"
     strongest: dict = field(default_factory=dict)
     standin: bool = False            # a placeholder (e.g. an old Stockfish), never evidence about our engines
+    env: dict = field(default_factory=dict)
+    note: str = ""
 
     def engine(self, limit: dict, options: dict | None = None) -> Engine:
         o = dict(self.options)
         o.update(options or {})
         sha = sha256_file(self.cmd) if os.path.isfile(self.cmd) else None
+        files = tuple(sorted((k, sha256_file(v)) for k, v in o.items() if isinstance(v, str) and os.path.isfile(v)))
         return Engine(name=self.name, cmd=self.cmd, args=tuple(self.args), options=tuple(sorted(o.items())),
                       limit=_limit(limit), sha256=sha, node_unit=self.node_unit,
-                      flags=("standin",) if self.standin else ())
+                      flags=("standin",) if self.standin else (), env=tuple(sorted(self.env.items())), files=files)
 
 
 def load_candidates(path: str) -> dict[str, Candidate]:
@@ -186,15 +208,24 @@ def load_candidates(path: str) -> dict[str, Candidate]:
         d = tomllib.load(f)
     base = os.path.dirname(os.path.abspath(path))
     out = {}
+    def expand(x: str, what: str) -> str:
+        y = os.path.expanduser(os.path.expandvars(x))
+        if "$" in y:
+            raise ValueError(f"{path}: {what} {x!r} names an environment variable that is not set")
+        return y
+
     def resolve(x: str) -> str:
-        x = os.path.expanduser(os.path.expandvars(x))
+        x = expand(x, "path")
         if not os.path.isabs(x) and os.path.exists(os.path.join(base, x)):
             x = os.path.join(base, x)
         return x
 
     for name, c in d.get("candidates", {}).items():
+        opts = {k: (resolve(v) if isinstance(v, str) and ("/" in v or "$" in v) else v)
+                for k, v in c.get("options", {}).items()}
+        env = {k: (expand(v, "env value") if isinstance(v, str) else str(v)) for k, v in c.get("env", {}).items()}
         out[name] = Candidate(name, resolve(c["cmd"]), tuple(resolve(x) for x in c.get("args", ())),
-                              dict(c.get("options", {})),
+                              opts,
                               c.get("node_unit", "unknown"), dict(c.get("strongest", {})),
-                              bool(c.get("standin", False)))
+                              bool(c.get("standin", False)), env, c.get("note", ""))
     return out
