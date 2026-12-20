@@ -16,15 +16,21 @@ ap.add_argument("--nodes", type=int, default=20000); ap.add_argument("--conc", t
 ap.add_argument("--sf", default="/tmp/clh/sf18/src/stockfish")
 ap.add_argument("--cand-sf"); ap.add_argument("--ref-sf")   # per-engine binary (wide nets need a wide build)
 ap.add_argument("--ref-mode", default="small")             # small | big (109 MB reference, net arg ignored)
-ap.add_argument("--tc")                                    # e.g. 10+0.1 (equal time); default = fixed nodes
+ap.add_argument("--tc")
+ap.add_argument("--book"); ap.add_argument("--pairs", type=int)  # own start-position file (not a Challenger pool)                                    # e.g. 10+0.1 (equal time); default = fixed nodes
 a = ap.parse_args()
 cfg = config.load(); P = _paths(config.home()); plan = _plan(cfg, P)
 pools = Pools(P["pools"], plan, AccessLog(P["log"]))
 cname = a.cand.split("=")[0]
-grant = _grant(a.role, a.purpose, plan)
 ops = []
-for s in pools.sets():
-    ops += pools.sample(s, a.role, a.per_set, a.seed, grant=grant, candidate=cname)
+if a.book:
+    import random
+    lines = [l.strip() for l in open(a.book) if l.strip()]
+    ops = random.Random(a.seed).sample(lines, a.pairs)
+else:
+    grant = _grant(a.role, a.purpose, plan)
+    for s in pools.sets():
+        ops += pools.sample(s, a.role, a.per_set, a.seed, grant=grant, candidate=cname)
 os.makedirs(a.out, exist_ok=True)
 book = os.path.join(a.out, "openings.epd"); open(book, "w").write("\n".join(ops) + "\n")
 eng = []
@@ -39,7 +45,7 @@ cmd = [P["fastchess"], *eng, "-each", *lim, "option.Threads=1", "option.Hash=16"
        "-report", "penta=true", "-pgnout", f"file={os.path.join(a.out, 'games.pgn')}", "nodes=true", "-recover"]
 t = time.time(); p = subprocess.run(cmd, capture_output=True, text=True, cwd=a.out)
 log = p.stdout + p.stderr; open(os.path.join(a.out, "fastchess.log"), "w").write(log)
-res = parse(log); res.update(cand=a.cand, ref=a.ref, role=a.role, seed=a.seed, pairs=len(ops), nodes=None if a.tc else a.nodes, tc=a.tc, ref_mode=a.ref_mode,
+res = parse(log); res.update(book=a.book, cand=a.cand, ref=a.ref, role=a.role, seed=a.seed, pairs=len(ops), nodes=None if a.tc else a.nodes, tc=a.tc, ref_mode=a.ref_mode,
                              seconds=round(time.time() - t, 1), purpose=a.purpose)
 for k in ("elo", "nelo"):
     if k in res: res[f"{k}_cand_vs_ref"] = -res[k]

@@ -1,0 +1,24 @@
+{
+ "experiment": "S1: does specialising the training data help in its own domain? (endgame-heavy / middlegame-heavy / random subsets)",
+ "approved": "Reuben 2026-12-20 21:57Z message (start with the endgame experiment; D1 and N1b frozen controls)",
+ "reference": "N1b C128 (8.7M positions, 2 epochs), sha256 11af45d41afb9c3e1c08086f8b20e3b5c95d061b991ff0ec64aa30af86cbf0a1",
+ "phase_definition": "by material on the board, not move number: npm = non-pawn material of both sides (N/B 3, R 5, Q 9); endgame npm <= 16; middlegame 20 <= npm <= 50 (openings included); categories may overlap in later concept arms",
+ "arms": {
+  "R": "2.5M positions sampled uniformly from the N1b set (control for 'smaller, easier problem'); 40% endgame, 37% middlegame",
+  "E": "2.5M: 1.75M endgame + 0.75M other (70% endgame)",
+  "M": "2.5M: 1.75M middlegame + 0.75M other (70% middlegame)",
+  "sampling": "numpy default_rng(870102) over /tmp/n1b/n1b.npz; game ids kept (whole-game validation)"
+ },
+ "training": "same as N1b: from D1, 128 wide, e1b/train.py --scheme none, 2 epochs, batch 4096, lr-ft 0.05 lr-dense 0.02 lr-psqt 1.0, order seed 0",
+ "test_positions": {
+  "source": "games 3.2M-3.64M of the DS1 binpack slice (never used for training; DS1 uses games < 3.18M), |5000-node score| <= 120, non-check, best move not capture, keep 0.2, rng 860000 (scripts/ds1 dump with game filter)",
+  "end_starts": "one position per game, npm <= 16 and > 5 pieces; first 600 = screen, last 600 = confirmation (rng 870101)",
+  "mid_starts": "one per game, 20 <= npm <= 50, ply >= 24; same split",
+  "tb5": "30k positions with <= 5 pieces, Syzygy WDL (jshriver/syzygy on Hugging Face, 145 WDL files)",
+  "static": "60k region positions by phase: error vs big net, vs the 5000-node search score, and WDL Brier vs game result"
+ },
+ "screens": "each of R, E, M vs N1b C128 at 20k nodes, 300 pairs, conc 4, from (a) end_screen.epd, (b) mid_screen.epd (h2h --book, sample seed 871001), (c) normal openings: Challenger search pools seed 890001",
+ "rule": "endgame specialisation works if E - R on end starts > 1.96 x combined SE AND E - R on normal openings is not below -1.96 x combined SE; same for M on mid starts. Then confirm on the *_confirm.epd sets plus equal time 10+0.1 (needs fresh dev_heldout seeds for the normal-openings part).",
+ "next_if_positive": "S1b: endgame arm with tablebase-exact labels for <= 5 pieces; S2/S3 concept arms",
+ "not_done": "no separate expert networks, no routing (E2 and NCM X1 were negative there); no change to search"
+}
