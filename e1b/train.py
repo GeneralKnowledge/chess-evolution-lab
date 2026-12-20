@@ -198,8 +198,9 @@ def main():
     torch.manual_seed(a.order_seed)
     os.makedirs(a.out, exist_ok=True)
     d = np.load(a.data)
-    W = torch.from_numpy(d["W"].astype(np.int64)); W[W < 0] = PAD
-    B = torch.from_numpy(d["B"].astype(np.int64)); B[B < 0] = PAD
+    # int16 storage (PAD = 22528 fits), widened to int64 per batch: large sets fit in RAM
+    W = torch.from_numpy(d["W"].astype(np.int16)); W[W < 0] = PAD
+    B = torch.from_numpy(d["B"].astype(np.int16)); B[B < 0] = PAD
     stm = torch.from_numpy(d["stm"].astype(np.int64)); bucket = torch.from_numpy(d["bucket"].astype(np.int64))
     tgt = torch.from_numpy(blend(d["psqt"].astype(np.float32), d["pos"].astype(np.float32)))
     N = len(tgt)
@@ -250,7 +251,7 @@ def main():
             es, ws = [], []
             for s0 in range(0, len(val), 16384):
                 v = val[s0:s0 + 16384]
-                p, q = m(W[v], B[v], stm[v], bucket[v])
+                p, q = m(W[v].long(), B[v].long(), stm[v], bucket[v])
                 es.append((blend(p, q) - tgt[v]).abs())
                 ws.append((sig(blend(p, q)) - sig(tgt[v])).abs())
             e, w = torch.cat(es), torch.cat(ws)
@@ -265,7 +266,7 @@ def main():
     for step in range(1, steps + 1):
         pick = torch.multinomial(wts, a.batch, replacement=True) if wts is not None else torch.randint(len(tr), (a.batch,))
         idx = tr[pick]
-        p, q = m(W[idx], B[idx], stm[idx], bucket[idx])
+        p, q = m(W[idx].long(), B[idx].long(), stm[idx], bucket[idx])
         loss = ((sig(blend(p, q)) - sig(tgt[idx])) ** 2).mean()
         opt.zero_grad()
         loss.backward()

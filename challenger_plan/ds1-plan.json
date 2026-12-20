@@ -1,0 +1,21 @@
+{
+ "experiment": "DS1: data-scaling curve for the small-net student (Chess Intelligence Lab plan, first experiment)",
+ "plan_doc": "https://claude.ai/artifact/TBFdhde18V7S5ZkuHyMabQ",
+ "approved": "Reuben 2026-12-20 21:44Z (card: DS1 now, transformer later)",
+ "question": "Does extra width start to pay once data is 10x bigger, and how much does data alone add beyond N1b's 8.7M?",
+ "data": {
+  "source": "Hugging Face official-stockfish/master-binpacks (ODbL), file nodes5000pv2_UHO.binpack, first 1,073,378,518 bytes (1027 whole chunks; 3.64M games, 275M positions after filtering)",
+  "decode": "scripts/ds1/feat.cpp (nnue-pytorch binpack reader): drop in-check positions and positions whose recorded best move is a capture (Stockfish's usual filter), keep each with probability 0.25 (rng 860000), first 60M kept positions; HalfKAv2_hm features computed in C++ and checked equal to nnuec/sf18.halfka_indices on 2000 positions",
+  "labels": "big net static eval (raw_evals, same as D1/N1b); the binpack's 5000-node search score and game result are kept as columns, unused in DS1",
+  "rungs": "nested prefixes in file order (whole games): 10M, 30M, 60M positions",
+  "validation": "train.py whole-game 5% split; plus the N1a fresh sets (game/pert) for cross-distribution static error"
+ },
+ "students": "widths 128 and 256 at each rung (6 nets), all initialised from D1 (256 via e1b/widen.py seed 0 noise 2)",
+ "training": "e1b/train.py --scheme none, 1 epoch per rung (samples = rung size), batch 4096, lr-ft 0.05 lr-dense 0.02 lr-psqt 1.0, order seed 0; int16 feature storage (no change to the maths)",
+ "champion_for_screens": "C128 (N1b) if its equal-time confirmation passes, otherwise D1",
+ "screen": "each student vs the champion, 20k nodes, role search, seed 890001, 100 pairs per book (300 pairs), conc 4; width-256 students on the 256 build",
+ "readout": "Elo vs champion as a function of rung, per width; width 'pays' at a rung if W256 beats W128 at that rung by more than 1.96 x combined SE in the screen",
+ "to_confirmation": "the best student overall if its screen Elo vs the champion > 0: dev_heldout seeds 895001-2, 252 pairs per seed, equal nodes and equal time 10+0.1 separately; 'stronger' = pooled 95% CI > 0 and both seeds positive at equal time",
+ "stopping": "if both widths at 30M fail to beat the champion in the screen, the 60M rung is skipped and reported as not run",
+ "not_done": "no search-score or result targets (later arm), no width 512+, no transformer (T1 later)"
+}
