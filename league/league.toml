@@ -16,6 +16,7 @@ candidates = "../challenger/candidates.challenger.toml"
 sets = ["uho", "noob3", "eight"]
 # League seeds are search-role seeds declared in challenger/lab.toml [seeds].
 seeds = [830001, 830002, 830003]
+# 830004-830011: library growth run (E3), 2026-12-20
 
 # ---------------------------------------------------------------------------------------
 # Conditions. Every pairing is played under BOTH equal_nodes and equal_time, so a faster

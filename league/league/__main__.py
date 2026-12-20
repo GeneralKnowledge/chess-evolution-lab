@@ -66,13 +66,14 @@ def main(argv=None):
     p.add_argument("--syzygy", default=None)
     p.add_argument("--workers", type=int, default=1)
     p.add_argument("--max-games", type=int, default=0)
+    p.add_argument("--seeds", default=None, help="only league runs with these seeds")
     p = sub.add_parser("ideas")
     p.add_argument("--diagnosis", required=True, help="JSON written by `diagnose`")
     p.add_argument("--out", required=True, help="records (JSONL)")
     p.add_argument("--deep", default="sf_18:nodes=1000000")
     p.add_argument("--confirm", default="sf_17.1:nodes=500000,ethereal14:nodes=1000000")
     p.add_argument("--syzygy", default=None)
-    p.add_argument("--no-opponent-choices", action="store_true")
+    p.add_argument("--opponent-choices", type=int, default=3, help="opponent choices per game (0 = none)")
     p.add_argument("--max-games", type=int, default=0, help="only the first N diagnosed games (smoke runs)")
     p.add_argument("--workers", type=int, default=1)
     a = ap.parse_args(argv)
@@ -145,7 +146,7 @@ def main(argv=None):
             else:
                 confirm.append(_spec(item, eid, roster.sf))
         E = ideas.Engines(_spec(a.deep, "deep", roster.sf), tuple(confirm), a.syzygy)
-        tasks = ideas.tasks_from_diagnosis(a.diagnosis, H, E, opp_choices=not a.no_opponent_choices,
+        tasks = ideas.tasks_from_diagnosis(a.diagnosis, H, E, opp_choices=a.opponent_choices,
                                            max_games=a.max_games)
         print(f"{len(tasks)} positions to analyse")
         print(json.dumps(ideas.build(tasks, a.out, workers=a.workers), indent=1))
@@ -154,7 +155,8 @@ def main(argv=None):
     if a.cmd == "diagnose":
         runs = a.runs or [r["run"] for r in rows if not r.get("skipped")
                           and (not a.ours or r["a"] in _csv(a.ours)) and (not a.vs or r["b"] in _csv(a.vs))
-                          and (not a.condition or r["condition"] == a.condition)]
+                          and (not a.condition or r["condition"] == a.condition)
+                          and (not a.seeds or r["seed"] in [int(x) for x in _csv(a.seeds)])]
         judge = _spec(a.judge, "judge", roster.sf)
         verify = _spec(a.verify, "verify", roster.sf)
         s = diagnose.run(runs, a.out, judge, verify, workers=a.workers, max_games=a.max_games, deeper=a.deeper,

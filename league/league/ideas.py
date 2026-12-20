@@ -333,7 +333,7 @@ def assign_splits(recs: list[dict], salt: str = "ideas-v1", heldout: float = 0.2
 
 # ---------------------------------------------------------------------------------- tasks
 
-def tasks_from_diagnosis(diag_path: str, league_home: str, engines: Engines, opp_choices: bool = True,
+def tasks_from_diagnosis(diag_path: str, league_home: str, engines: Engines, opp_choices: int = OPP_CHOICES_PER_GAME,
                          max_games: int = 0) -> list[Task]:
     d = json.load(open(diag_path))
     out = []
@@ -388,11 +388,11 @@ def tasks_from_diagnosis(diag_path: str, league_home: str, engines: Engines, opp
                 out.append(Task("our_turn", pgn, g["turn"], side, g["judge_move"], g["played"], meta, cand, exact,
                                 engines, e1))
             if opp_choices:
-                out += _opponent_choice_tasks(pgn, g["turn"], side, meta, cand, exact, engines)
+                out += _opponent_choice_tasks(pgn, g["turn"], side, meta, cand, exact, engines, int(opp_choices))
     return out
 
 
-def _opponent_choice_tasks(pgn, turn, side, meta, cand, exact, engines) -> list[Task]:
+def _opponent_choice_tasks(pgn, turn, side, meta, cand, exact, engines, limit: int = OPP_CHOICES_PER_GAME) -> list[Task]:
     """Opponent moves in the plies before our turn where our engine (fresh, match budget,
     playing the opponent's side) would have played something else."""
     g = chess.pgn.read_game(io.StringIO(pgn))
@@ -411,7 +411,7 @@ def _opponent_choice_tasks(pgn, turn, side, meta, cand, exact, engines) -> list[
             if r.move != mv:
                 out.append(Task("opponent_choice", pgn, i, not side, mv.uci(), r.move.uci(), meta, cand, exact,
                                 engines))
-            if len(out) >= OPP_CHOICES_PER_GAME:
+            if len(out) >= limit:
                 break
     finally:
         e.quit()
