@@ -1,4 +1,4 @@
-# Diagnostic training experiment (plan, not run)
+# Diagnostic training experiment (run 2026-12-20: no arm passed, see ../results/experiment-1.md)
 
 The question: which kind of change makes D1 stronger, one aimed at how it searches, one
 aimed at what it values, or both? E1 says about 70% of D1's losses are search failures and
