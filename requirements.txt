@@ -1,7 +1,7 @@
 numpy
 chess            # python-chess, GPL-3.0-or-later
 pytest
-# Shared libraries, pinned to their v0.1.0 merge commits on main (switch to @v0.1.0 once the tags exist)
-evolution-core @ git+https://github.com/GeneralKnowledge/evolution-core@f8755f723353739327d028f5dcb84871c7c37c1d
-compression-core @ git+https://github.com/GeneralKnowledge/compression-core@4a7f9961c8b73d967b53027805a77fd8b777abf7
+# Shared libraries, pinned to their v0.1.0 tags (annotated; evolution-core f8755f7, compression-core 4a7f996)
+evolution-core @ git+https://github.com/GeneralKnowledge/evolution-core@v0.1.0
+compression-core @ git+https://github.com/GeneralKnowledge/compression-core@v0.1.0
 # torch is needed only for e1b/ training and QAT: pip install torch
