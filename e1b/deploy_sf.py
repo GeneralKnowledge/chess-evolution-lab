@@ -1,4 +1,4 @@
-"""Build the deployment file (nnuec.deploy NQD1) of a trained Stockfish small-net student
+"""Build the deployment file (compression_core.packing.nqd1, NQD1) of a trained Stockfish small-net student
 and prove it reproduces the tested net exactly.
 
   python3 -m e1b.deploy_sf --dir /tmp/clw/st-S4 --base /tmp/nets/nn-37f18f62d772.nnue
@@ -16,8 +16,10 @@ import os
 
 import numpy as np
 
-from nnuec import deploy, pack, sf18
-from nnuec.quant import QTensor
+from compression_core.packing import nqd1 as deploy
+from compression_core.packing import nqc1 as pack
+from nnuec import sf18
+from compression_core.quantization import QTensor
 
 
 def ft_table(entries: dict, name: str, n_rows: int) -> dict:

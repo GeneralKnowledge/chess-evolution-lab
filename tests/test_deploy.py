@@ -8,7 +8,9 @@ import numpy as np
 import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from nnuec import deploy, mixed, quant  # noqa: E402
+from compression_core.packing import nqd1 as deploy  # noqa: E402
+from compression_core import mixed_precision as mixed  # noqa: E402
+from compression_core import quantization as quant  # noqa: E402
 
 RANGES = {"i16": (-32768, 32767), "i8": (-127, 127), "i4": (-7, 7), "t2": (-1, 1)}
 

@@ -14,7 +14,8 @@ import torch
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from e1b.train import Student  # noqa: E402
-from nnuec import pack, sf18  # noqa: E402
+from compression_core.packing import nqc1 as pack  # noqa: E402
+from nnuec import sf18  # noqa: E402
 
 
 def main():
