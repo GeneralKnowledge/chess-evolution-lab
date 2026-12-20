@@ -1,0 +1,74 @@
+{
+ "experiment": "N1a screen (plan cf49407)",
+ "static_val_wp_err": {
+  "S0L_control": 0.0788,
+  "W256": 0.0776,
+  "W512": 0.0772,
+  "note": "train.py whole-game val split of base.npz"
+ },
+ "nps_bench_16_1_13_median3": {
+  "D1": 1578991,
+  "W256": 1617217,
+  "W512": 1395044
+ },
+ "screen_nodes_vs_D1_seed850001_300pairs": {
+  "W256": [
+   -45.4,
+   23.6
+  ],
+  "W512": [
+   -62.0,
+   25.7
+  ],
+  "S0L_control_P4a_seed830001": -6
+ },
+ "diagnostic_fresh_positions": {
+  "game": {
+   "K0": {
+    "wp_err": 0.0983,
+    "mae_cp_internal": 246.4
+   },
+   "D1": {
+    "wp_err": 0.0829,
+    "mae_cp_internal": 214.6
+   },
+   "S0L": {
+    "wp_err": 0.0778,
+    "mae_cp_internal": 203.9
+   },
+   "W256": {
+    "wp_err": 0.0813,
+    "mae_cp_internal": 214.4
+   },
+   "W512": {
+    "wp_err": 0.0827,
+    "mae_cp_internal": 214.7
+   }
+  },
+  "pert": {
+   "K0": {
+    "wp_err": 0.1007,
+    "mae_cp_internal": 261.7
+   },
+   "D1": {
+    "wp_err": 0.0892,
+    "mae_cp_internal": 238.1
+   },
+   "S0L": {
+    "wp_err": 0.0875,
+    "mae_cp_internal": 238.5
+   },
+   "W256": {
+    "wp_err": 0.0904,
+    "mae_cp_internal": 244.8
+   },
+   "W512": {
+    "wp_err": 0.092,
+    "mae_cp_internal": 246.4
+   }
+  }
+ },
+ "diagnostic_note": "game = 30k positions from the N1a screen games (never trained on); pert = 30k of those positions after 1-2 random legal moves (search-like), all big-net labelled. Wide nets beat the control on their own validation split but are worse than the 128 control on fresh games and worse than D1 on perturbed positions: they overfit the 1.64M correlated training positions.",
+ "funnel": "equal-time screens and confirmation not run: both wide students lost at equal nodes and are not faster than D1, so equal time cannot rescue them (plan deviation, reported).",
+ "verdict": "N1a on the P4a data: NEGATIVE. Width is not the lever while the data is 1.64M positions from our own games."
+}
