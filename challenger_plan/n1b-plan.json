@@ -1,0 +1,25 @@
+{
+ "experiment": "N1b: N1a rerun on a ~10M-position, more varied big-labelled set",
+ "approved": "Reuben 2026-12-20 18:14Z (card: rerun on ~10M positions)",
+ "why": "N1a (18f8063): W256 -45, W512 -62 vs D1; wide nets beat the control on their own validation split but were worse on fresh and on perturbed positions -> overfitting 1.64M correlated positions",
+ "data": {
+  "openings": "Challenger search + dev pools of eight/noob3/uho (read directly; no held-out access) + 2-6 uniformly random plies, rng seed 880001; any position equal to a dev_heldout/final opening dropped; 40k start positions /tmp/n1b/openings.epd",
+  "games": "D1 vs D1 self-play, small-net mode, 1000 nodes, 1 game per opening, fastchess (scripts/n1b_gen.sh); stop at 36k games or when ~4M positions reached",
+  "positions": "every non-check game position + one copy after 1-2 random legal moves (non-check), deduplicated; plus /tmp/p4/base.npz (P2/P3 game positions) ",
+  "labels": "big net via e1b/data.py --teacher big (as D1/P4a)",
+  "validation": "train.py whole-game 5% split"
+ },
+ "students": {
+  "W256": "widen(D1, 256, seed 0, noise 2) then train",
+  "C128": "D1 trained with the same data and procedure (control)"
+ },
+ "training": "e1b/train.py --scheme none, 2 epochs, batch 4096, lr-ft 0.05 lr-dense 0.02 lr-psqt 1.0, order seed 0",
+ "funnel": {
+  "static": "val split + the N1a fresh sets (/tmp/n1a/diag game/pert, never trained on)",
+  "screen": "W256 and C128 each vs D1, 20k nodes, role search, seed 850002, 100 pairs per book (300 pairs)",
+  "to_confirmation": "W256 if its screen Elo > 0 and > C128's; C128 too if its screen Elo > 0",
+  "confirmation": "as n1a-plan.json: vs D1, dev_heldout 860001-2, 250 pairs per seed, equal time 10+0.1 primary, 20k nodes secondary, separately; same 'stronger' rule with Holm",
+  "W512": "retrained on the same data only if W256 passes confirmation"
+ },
+ "reported_separately": "as n1a-plan.json (109 MB reference at equal nodes and equal time, SF17.1/SF16, tactics/endgames, cost)"
+}
