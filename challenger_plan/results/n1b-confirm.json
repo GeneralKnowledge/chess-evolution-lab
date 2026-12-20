@@ -1,0 +1,98 @@
+{
+ "experiment": "N1b (plan bfb59b4)",
+ "data": "8,731,693 positions: 7.09M from 36k D1 self-play games (1k nodes, varied openings) incl. 1-2 random-move perturbations + 1.64M P4a base; big-net labels",
+ "screen_vs_D1_20k_nodes_seed850002_300pairs": {
+  "C128": [
+   116.5,
+   25.3
+  ],
+  "W256b": [
+   97.4,
+   24.0
+  ]
+ },
+ "static_fresh": {
+  "game": {
+   "K0": {
+    "wp_err": 0.0983,
+    "mae_cp_internal": 246.4
+   },
+   "D1": {
+    "wp_err": 0.0829,
+    "mae_cp_internal": 214.6
+   },
+   "S0L": {
+    "wp_err": 0.0778,
+    "mae_cp_internal": 203.9
+   },
+   "W256a": {
+    "wp_err": 0.0813,
+    "mae_cp_internal": 214.4
+   },
+   "C128": {
+    "wp_err": 0.0691,
+    "mae_cp_internal": 181.3
+   },
+   "W256b": {
+    "wp_err": 0.0691,
+    "mae_cp_internal": 180.3
+   }
+  },
+  "pert": {
+   "K0": {
+    "wp_err": 0.1007,
+    "mae_cp_internal": 261.7
+   },
+   "D1": {
+    "wp_err": 0.0892,
+    "mae_cp_internal": 238.1
+   },
+   "S0L": {
+    "wp_err": 0.0875,
+    "mae_cp_internal": 238.5
+   },
+   "W256a": {
+    "wp_err": 0.0904,
+    "mae_cp_internal": 244.8
+   },
+   "C128": {
+    "wp_err": 0.0758,
+    "mae_cp_internal": 204.8
+   },
+   "W256b": {
+    "wp_err": 0.0756,
+    "mae_cp_internal": 204.9
+   }
+  }
+ },
+ "rule": "W256 not confirmed (screen not above C128); C128 confirmed",
+ "confirmation_C128_vs_D1_dev_heldout": {
+  "equal_nodes_20k": {
+   "860001": [
+    93.9,
+    24.7
+   ],
+   "860002": [
+    99.9,
+    26.4
+   ]
+  },
+  "equal_time_10+0.1": {
+   "860001": [
+    85.8,
+    19.7
+   ],
+   "860002": [
+    82.2,
+    20.7
+   ],
+   "pooled_504_pairs": [
+    84.0,
+    69.9,
+    98.4
+   ]
+  }
+ },
+ "verdict": "C128 (sha256 11af45d4...) STRONGER than D1 at equal time: pooled +84 [+70,+98], both seeds positive. Same architecture and speed as D1. Becomes champion for DS1/S1 screens; promotion to challenger champion still waits for P5 final seeds.",
+ "nets": "/mnt/project-files/chess-nets/n1b/"
+}
