@@ -1,0 +1,34 @@
+# Candidates for the league's diagnostic training experiment (league/ideas/EXPERIMENT.md).
+# Loaded by the league in addition to challenger/candidates.challenger.toml (league.toml).
+# Diagnostic training experiment (league/ideas/EXPERIMENT.md). All four arms run the same binary:
+#   LEAGUE_SF_TUNE  patched SF18 with the 15 search margins as UCI options (league/patches/sf18-tune-margins.patch,
+#                   defaults = SF18, bench identical to CHESSLAB_SF)
+#   LEAGUE_ARM_V    the arm V net (D1 fine-tuned on train-split evaluation lessons)
+[candidates.exp-d0]
+cmd = "$LEAGUE_SF_TUNE"
+env = { CHESSLAB_NET = "small" }
+options = { Threads = 1, Hash = 16, EvalFileSmall = "$CHALLENGER_D1" }
+node_unit = "stockfish-ab"
+note = "experiment control D0: D1 on the tune binary at SF18 defaults"
+
+[candidates.exp-v]
+cmd = "$LEAGUE_SF_TUNE"
+env = { CHESSLAB_NET = "small" }
+options = { Threads = 1, Hash = 16, EvalFileSmall = "$LEAGUE_ARM_V" }
+node_unit = "stockfish-ab"
+note = "experiment arm V: SF18 search, D1 fine-tuned on evaluation lessons"
+
+# arm S margins: SPSA result, league/results/experiment-1.md (seed 850101, 300 iterations)
+[candidates.exp-s]
+cmd = "$LEAGUE_SF_TUNE"
+env = { CHESSLAB_NET = "small" }
+options = { Threads = 1, Hash = 16, EvalFileSmall = "$CHALLENGER_D1", razorA = 461, razorB = 261, futBase = 80, futTtMiss = 22, nmpDepth = 19, nmpBase = 333, lmrBase = 724, capFutA = 212, capFutB = 208, capSee = 159, qFutA = 39, qFutB = 138, singA = 56, singB = 75, qsFut = 270 }
+node_unit = "stockfish-ab"
+note = "experiment arm S: D1 net, SPSA-tuned search margins"
+
+[candidates.exp-sv]
+cmd = "$LEAGUE_SF_TUNE"
+env = { CHESSLAB_NET = "small" }
+options = { Threads = 1, Hash = 16, EvalFileSmall = "$LEAGUE_ARM_V", razorA = 461, razorB = 261, futBase = 80, futTtMiss = 22, nmpDepth = 19, nmpBase = 333, lmrBase = 724, capFutA = 212, capFutB = 208, capSee = 159, qFutA = 39, qFutB = 138, singA = 56, singB = 75, qsFut = 270 }
+node_unit = "stockfish-ab"
+note = "experiment arm SV: arm S margins + arm V net, nothing re-tuned"

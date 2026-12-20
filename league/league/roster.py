@@ -129,10 +129,12 @@ class Roster:
 
     def candidates(self):
         if self._cands is None:
-            p = self.cfg["league"]["candidates"]
-            if not os.path.isabs(p):
-                p = os.path.join(HERE, p)
-            self._cands = load_candidates(p)
+            ps = self.cfg["league"]["candidates"]
+            self._cands = {}
+            for p in ([ps] if isinstance(ps, str) else ps):
+                if not os.path.isabs(p):
+                    p = os.path.join(HERE, p)
+                self._cands.update(load_candidates(p))
         return self._cands
 
     def limit(self, e: Entry, condition: str, level, nps: int | None = None) -> dict:

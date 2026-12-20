@@ -11,7 +11,7 @@
 
 [league]
 # Our engines come from the Challenger Lab's candidates file (one definition, two uses).
-candidates = "../challenger/candidates.challenger.toml"
+candidates = ["../challenger/candidates.challenger.toml", "ideas/candidates.experiment.toml"]
 # Opening sets and roles come from the Challenger Lab's pools (same salt, same split).
 sets = ["uho", "noob3", "eight"]
 # League seeds are search-role seeds declared in challenger/lab.toml [seeds].
