@@ -1,0 +1,36 @@
+{
+ "experiment": "P4a: mistake-driven distillation from D1 (first evolved challenger plan)",
+ "plan_doc": "https://claude.ai/artifact/APSowWRSAosawr446gAjgG",
+ "approved": "Reuben 2026-12-20 15:13Z (card: evaluator first)",
+ "champion": {"name": "D1 small", "net_sha256": "8de27d6de472b17ff020a850dd14d2289477f23cb478333c97c9af2507103cc9", "engine": "patched SF18, CHESSLAB_NET=small"},
+ "data": {
+  "games": "P2 placement games (d1-small, k0-small vs n1k-n8k, dev role, seeds 810001-2) + P3b (d1-small vs SF18 10+0.1) + P3a (d1-dropin vs SF18 16k) PGNs. P1 calibration games (search role) are NOT used, so training never sees search-role openings.",
+  "targets": "big-net static evals via e1b/data.py --teacher big (as for D1)",
+  "base_B": "all non-check positions of those games (deduplicated)",
+  "mistakes_M": "union of (a) turning neighbourhoods: positions within +/-6 plies of every analysed turning point (P2 losses vs n2k, P3b losses), and (b) disagreement positions: base positions whose |D1 eval - big eval| (win-probability units, train.py's sigmoid) is in the top 10%",
+  "val": "train.py's whole-game validation split (5% of games), fixed for all students; reported both on all val positions and on val positions in M"
+ },
+ "students": {
+  "init": "D1 (float re-export of the D1 .nnue, no quantisation; same architecture and integer format)",
+  "mistake_weight": "share of each batch drawn from M, implemented by oversampling M in the training file",
+  "list": {
+   "S0":   {"w": 0.0,  "lr": "default", "epochs": 3, "role": "same-procedure control"},
+   "S0L":  {"w": 0.0,  "lr": "default", "epochs": 6, "role": "same-procedure control (long)"},
+   "S25":  {"w": 0.25, "lr": "default", "epochs": 3},
+   "S25h": {"w": 0.25, "lr": "half",    "epochs": 3},
+   "S25L": {"w": 0.25, "lr": "default", "epochs": 6},
+   "S50":  {"w": 0.5,  "lr": "default", "epochs": 3},
+   "S50h": {"w": 0.5,  "lr": "half",    "epochs": 3},
+   "S50L": {"w": 0.5,  "lr": "default", "epochs": 6}
+  }
+ },
+ "funnel": {
+  "static": "all 8 reported (val wp_err all / in-M). No student is dropped at this tier unless its all-positions wp_err is worse than D1's (screen only).",
+  "screen_matches": "each survivor vs D1, small-net mode both, 20k nodes, role search, seed 830001, 100 pairs per book (300 pairs). Top 2 mistake-weighted students by score go to confirmation, plus the better of S0/S0L as control.",
+  "confirmation": "each of the 3 vs D1, role dev_heldout (grant), seeds 840001 and 840002, 250 pairs per seed (sampled over the 3 books), 20k nodes",
+  "rule": "A student is 'stronger than D1' only if the pooled 95% interval vs D1 is above 0 AND both seeds positive (Holm across the 2 mistake-weighted candidates). Mistake focus is credited only if that student also beats the control's pooled Elo vs D1 by more than 1.96 x combined SE.",
+  "promotion": "a student passing the rule becomes the P4a champion candidate; promotion to challenger champion waits for P5 (final role, fresh seeds) per the plan."
+ },
+ "reported_separately": "Elo vs stock SF18 at 10+0.1 for any promoted student (P3b protocol, new dev seeds), never pooled with the vs-D1 results",
+ "not_done": "no quantisation, no architecture change, no search-parameter change (P4b later)"
+}
