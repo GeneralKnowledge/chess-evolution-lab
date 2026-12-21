@@ -15,7 +15,7 @@ ap.add_argument("--cand"); ap.add_argument("--ref"); ap.add_argument("--out"); a
 ap.add_argument("--nodes", type=int, default=20000); ap.add_argument("--conc", type=int, default=4)
 ap.add_argument("--sf", default="/tmp/clh/sf18/src/stockfish")
 ap.add_argument("--cand-sf"); ap.add_argument("--ref-sf")   # per-engine binary (wide nets need a wide build)
-ap.add_argument("--ref-mode", default="small")             # small | big (109 MB reference, net arg ignored)
+ap.add_argument("--ref-mode", default="small")             # small | big (109 MB reference) | stock (official binary); net arg ignored unless small
 ap.add_argument("--tc")
 ap.add_argument("--book"); ap.add_argument("--pairs", type=int)  # own start-position file (not a Challenger pool)                                    # e.g. 10+0.1 (equal time); default = fixed nodes
 a = ap.parse_args()
@@ -36,7 +36,8 @@ book = os.path.join(a.out, "openings.epd"); open(book, "w").write("\n".join(ops)
 eng = []
 for tag, spec, sf, mode in (("ref", a.ref, a.ref_sf or a.sf, a.ref_mode), ("cand", a.cand, a.cand_sf or a.sf, "small")):
     n, net = spec.split("=", 1)
-    w = wrapper(os.path.join(a.out, f"sf-{tag}.sh"), os.path.abspath(sf), mode)
+    # mode stock = the binary as shipped (official Stockfish, dual nets), no env, net arg ignored
+    w = os.path.abspath(sf) if mode == "stock" else wrapper(os.path.join(a.out, f"sf-{tag}.sh"), os.path.abspath(sf), mode)
     eng += ["-engine", f"cmd={w}", f"name={n}"] + ([f"option.EvalFileSmall={os.path.abspath(net)}"] if mode == "small" else [])
 lim = [f"tc={a.tc}"] if a.tc else ["tc=inf", f"nodes={a.nodes}"]
 cmd = [P["fastchess"], *eng, "-each", *lim, "option.Threads=1", "option.Hash=16",

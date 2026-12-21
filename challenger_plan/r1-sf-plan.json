@@ -1,0 +1,46 @@
+{
+ "experiment": "R1: the DS1 net against Stockfish references (user card 2026-12-21 07:24Z: measure vs Stockfish 18)",
+ "candidate": "W128_60M (sha256 5c02dbc8...), patched SF18 small-only; baseline D1 on the same openings",
+ "openings": "Challenger dev role, seeds 870001 and 870002 (declared at e603382 for 'N1a vs references'), 25 pairs per book per seed = 150 pairs per match",
+ "matches": [
+  {
+   "id": "T-sf18",
+   "cand": "W128_60M",
+   "ref": "official SF18 avx2 binary, stock dual nets",
+   "limit": "10+0.1",
+   "conc": 4
+  },
+  {
+   "id": "T-sf18-D1",
+   "cand": "D1",
+   "ref": "official SF18",
+   "limit": "10+0.1",
+   "note": "paired baseline (P3b was -392 on other seeds)"
+  },
+  {
+   "id": "T-big",
+   "cand": "W128_60M",
+   "ref": "patched SF18, CHESSLAB_NET=big (109 MB net only)",
+   "limit": "10+0.1"
+  },
+  {
+   "id": "T-sf171",
+   "cand": "W128_60M",
+   "ref": "official SF17.1",
+   "limit": "10+0.1"
+  },
+  {
+   "id": "N-sf18",
+   "cand": "W128_60M",
+   "ref": "official SF18",
+   "limit": "20k nodes"
+  },
+  {
+   "id": "N-big",
+   "cand": "W128_60M",
+   "ref": "patched SF18 big only",
+   "limit": "20k nodes"
+  }
+ ],
+ "notes": "equal time = same 10+0.1 clock, 1 thread each, same machine; official binaries are avx2 builds vs our -march=native build (as in P3b). Reported separately, never pooled; descriptive (no promotion rule)."
+}
