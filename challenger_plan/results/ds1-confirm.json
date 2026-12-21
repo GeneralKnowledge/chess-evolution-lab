@@ -1,0 +1,32 @@
+{
+ "experiment": "DS1 confirmation (plan 3756245)",
+ "candidate": "W128_60M sha256 5c02dbc81ed3802294269cae00e6d24e373a69550ad0f0018d53dd74f9f9ccf9 (D1 arch, 60M Stockfish-data positions, big-net labels, 1 epoch)",
+ "ref": "N1b C128",
+ "equal_nodes_20k": {
+  "895001": [
+   30.4,
+   25.4
+  ],
+  "895002": [
+   62.0,
+   25.5
+  ]
+ },
+ "equal_time_10+0.1": {
+  "895001": [
+   80.7,
+   17.6
+  ],
+  "895002": [
+   69.1,
+   17.8
+  ],
+  "pooled_504_pairs": [
+   74.9,
+   62.5,
+   87.5
+  ]
+ },
+ "verdict": "STRONGER than N1b at equal time: pooled +75 [+62,+88], both seeds positive. Same architecture and speed as D1. Chain estimate vs D1 ~ +84 + 75 = ~+159 (not measured directly).",
+ "nets": "/mnt/project-files/chess-nets/ds1/W128_60M.nnue"
+}
