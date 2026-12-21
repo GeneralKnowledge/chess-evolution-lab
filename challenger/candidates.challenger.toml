@@ -1,0 +1,38 @@
+# The first evolved challenger's candidates (plan "First evolved chess challenger", P0).
+# Set before use:
+#   CHESSLAB_SF    the chess lab's patched Stockfish 18 binary (patches/sf18-chesslab.patch);
+#                  CHESSLAB_NET=small forces the small net on every position
+#   CHESSLAB_NETS  directory with the original nets (nn-37f18f62d772.nnue = small, K0)
+#   CHALLENGER_D1  the D1 net (big-net-distilled small net, results/e1-distill-d1.json)
+#   CHALLENGER_HOME  as for setup.sh (official pinned Stockfish binaries)
+# Nets are never committed (GPL); the manifest records their sha256.
+#
+# "small" and "drop-in" are different questions and are reported separately:
+#   small    = our evaluator carries the engine alone (small net forced everywhere)
+#   drop-in  = stock Stockfish keeps its big/small selection, with our net as the small net
+
+[candidates.k0-small]
+cmd = "$CHESSLAB_SF"
+env = { CHESSLAB_NET = "small" }
+options = { Threads = 1, Hash = 16, EvalFileSmall = "$CHESSLAB_NETS/nn-37f18f62d772.nnue" }
+node_unit = "stockfish-ab"
+note = "K0: patched SF18 search, original small net forced on every position (E1 reference)"
+
+[candidates.d1-small]
+cmd = "$CHESSLAB_SF"
+env = { CHESSLAB_NET = "small" }
+options = { Threads = 1, Hash = 16, EvalFileSmall = "$CHALLENGER_D1" }
+node_unit = "stockfish-ab"
+note = "D1 small engine: patched SF18 search, D1 net forced on every position (the frozen champion)"
+
+[candidates.d1-dropin]
+cmd = "$CHALLENGER_HOME/stockfish/sf_18/stockfish"
+options = { Threads = 1, Hash = 16, EvalFileSmall = "$CHALLENGER_D1" }
+node_unit = "stockfish-ab"
+note = "D1 drop-in: official SF18 binary, normal big/small selection, D1 in the small-net slot"
+
+[candidates.sf18-stock]
+cmd = "$CHALLENGER_HOME/stockfish/sf_18/stockfish"
+options = { Threads = 1, Hash = 16 }
+node_unit = "stockfish-ab"
+note = "stock Stockfish 18 (official binary): the gap we report every time"

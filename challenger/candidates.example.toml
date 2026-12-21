@@ -1,0 +1,22 @@
+# Candidate engines. Paths may use $VARS and ~, or be relative to this file.
+# node_unit says what a "node" is for this engine; only engines with
+# node_unit = "stockfish-ab" get node-limited matches against Stockfish.
+
+# Stand-ins until our own engines exist (harness checks only, not results):
+[candidates.standin-sf17]
+standin = true
+cmd = "$CHALLENGER_HOME/stockfish/sf_17/stockfish"
+options = { Threads = 1, Hash = 16 }
+node_unit = "stockfish-ab"
+strongest = { Threads = 2, Hash = 64 }
+
+[candidates.greedy]
+standin = true
+cmd = "python3"
+args = ["challenger/randmover.py", "--greedy"]
+node_unit = "none"
+
+# The real candidates (K0 small, D1 small, D1 drop-in, stock SF18) are in
+# candidates.challenger.toml. Note `env`: the chess lab's patched Stockfish only uses
+# a net everywhere when CHESSLAB_NET=small is set; without it, EvalFileSmall just
+# replaces the small net inside stock dual-net Stockfish (a different engine).

@@ -1,0 +1,216 @@
+# Stockfish Challenger Lab: pinned opponents, opening sets, ladder and competitions.
+# Binaries and books are downloaded by setup.sh into $CHALLENGER_HOME; nothing
+# GPL-licensed (Stockfish binaries or nets) is ever committed to this repository.
+
+[stockfish]
+# Official release binaries (nets embedded). sha256 of the extracted binary and the
+# `stockfish bench` node count (the release signature) are checked before every run.
+asset = "stockfish-ubuntu-x86-64-avx2.tar"
+member = "stockfish-ubuntu-x86-64-avx2"
+
+[stockfish.versions.sf_18]
+sha256 = "6b087694916228c905a5e14db74cca8c7e5643602226af1fa5d42353c455b9f9"
+bench = 2050811
+[stockfish.versions."sf_17.1"]
+sha256 = "7fecbc0b26454b62be5e3b237b58dc5666401b56e520aeb1b0bf8f53fa8f2ef3"
+bench = 2030154
+[stockfish.versions.sf_17]
+sha256 = "4c22bce76bb3b08b20d761e5c268b802df2d52bdbbd98494d558e880bd6beceb"
+bench = 1484730
+[stockfish.versions."sf_16.1"]
+sha256 = "01a8cbe27fabf6aad1c6393d2510982805f682c8c61243cad2e84f51e974505a"
+bench = 1303971
+[stockfish.versions.sf_16]
+sha256 = "8f60a016dc767e0d648a8665b8ede3e6e4d28c086ad90517ad26f55b9960bd84"
+bench = 2593605
+
+[fastchess]
+repo = "https://github.com/Disservin/fastchess.git"
+commit = "319f46bc3e311ea4d6aba1a9fe02d3d1fa932211"
+
+# Three independent opening sets with different character. Every position is keyed
+# by its FEN (board, side, castling, en passant) and given one role by a salted hash,
+# so a position that appears in two books gets the same role in both (no leakage).
+[openings]
+salt = "challenger-v1"
+split = { search = 0.70, dev = 0.15, dev_heldout = 0.10, final = 0.05 }
+
+[openings.sets.uho]
+file = "UHO_Lichess_4852_v1.epd"
+url = "https://raw.githubusercontent.com/official-stockfish/books/master/UHO_Lichess_4852_v1.epd.zip"
+sha256 = "7a7f6470615a69c6cf23d565417701d38732876f480af90d67b42abade35644a"
+note = "unbalanced human openings (+0.48..+0.52 for one side): decisive games, sharp"
+[openings.sets.noob3]
+file = "noob_3moves.epd"
+url = "https://raw.githubusercontent.com/official-stockfish/books/master/noob_3moves.epd.zip"
+sha256 = "2011193b4854e9a8cfdc05312ca2dbaffa6ceae3abbdee20e2ead2a18a603347"
+note = "balanced, 3 random-ish moves each side"
+[openings.sets.eight]
+file = "8moves_v3.pgn"
+url = "https://raw.githubusercontent.com/official-stockfish/books/master/8moves_v3.pgn.zip"
+sha256 = "5835239f88cc2c7511b177c32392a69f3ede21819cf0616f80a7f907cd21d17e"
+note = "balanced, 8 moves each side (PGN, converted to EPD once)"
+
+# Seeds by role (disjoint; checked by evolution_core.SeedPlan). Final seeds live only
+# in a frozen FinalManifest (see `python -m challenger freeze-final`).
+[seeds]
+search = [1, 2, 3, 4, 5, 6, 7, 8, 800001, 830001, 830002, 850001, 850002, 890001, 910001, 920001, 940001]  # 800001 P1, 83 P4a, 85 N1a, 89 DS1, 91 DS2, 92 DS3, 94 DS4 screens
+dev = [1001, 1002, 1003, 1004, 810001, 810002, 820001, 820002, 870001, 870002, 930001, 930002]  # 81 P2, 82 P3, 87 N1a vs references, 93 DS3 Smallbrain
+dev_heldout = [5001, 5002, 840001, 840002, 860001, 860002, 895001, 895002, 915001, 915002, 945001, 945002]  # 84 P4a, 86 N1a, 895 DS1, 915 DS2, 945 DS4 confirmation
+
+# Opponent ladder. Strength is controlled by search limits, not UCI_Elo: nodes are
+# reproducible on any machine and any load; depth and movetime are kept for variety.
+# UCI_Elo is allowed only on the weakest rungs and is flagged as such.
+[ladder]
+base = { Threads = 1, Hash = 16 }
+
+# Rungs form one chain, weakest first; `calibrate` measures each adjacent gap.
+# Doubling nodes keeps gaps measurable (score 5-95%); 4x steps at low nodes were not
+# (n4k beat n1k 16-0 in the first smoke run).
+[[ladder.rungs]]
+id = "n128"
+version = "sf_18"
+limit = { nodes = 128 }
+tier = "reduced"
+[[ladder.rungs]]
+id = "n256"
+version = "sf_18"
+limit = { nodes = 256 }
+tier = "reduced"
+[[ladder.rungs]]
+id = "n512"
+version = "sf_18"
+limit = { nodes = 512 }
+tier = "reduced"
+[[ladder.rungs]]
+id = "n1k"
+version = "sf_18"
+limit = { nodes = 1000 }
+tier = "moderate"
+[[ladder.rungs]]
+id = "n2k"
+version = "sf_18"
+limit = { nodes = 2000 }
+tier = "moderate"
+[[ladder.rungs]]
+id = "n4k"
+version = "sf_18"
+limit = { nodes = 4000 }
+tier = "moderate"
+[[ladder.rungs]]
+id = "n8k"
+version = "sf_18"
+limit = { nodes = 8000 }
+tier = "high"
+[[ladder.rungs]]
+id = "n16k"
+version = "sf_18"
+limit = { nodes = 16000 }
+tier = "high"
+[[ladder.rungs]]
+id = "n32k"
+version = "sf_18"
+limit = { nodes = 32000 }
+tier = "high"
+[[ladder.rungs]]
+id = "n64k"
+version = "sf_18"
+limit = { nodes = 64000 }
+tier = "high"
+[[ladder.rungs]]
+id = "n128k"
+version = "sf_18"
+limit = { nodes = 128000 }
+tier = "high"
+[[ladder.rungs]]
+id = "n256k"
+version = "sf_18"
+limit = { nodes = 256000 }
+tier = "high"
+[[ladder.rungs]]
+id = "tc10"
+version = "sf_18"
+limit = { tc = "10+0.1" }
+tier = "full"
+note = "full strength at a fishtest STC, 1 thread"
+
+# Off-chain opponents: older versions and other configurations (robustness), plus
+# depth/time/UCI_Elo opponents for variety. Not part of the calibrated chain.
+[[ladder.variants]]
+id = "elo1350"
+version = "sf_18"
+limit = { movetime = 50 }
+options = { UCI_LimitStrength = true, UCI_Elo = 1350 }
+note = "UCI_Elo: weakest opponents only; not reproducible across machines"
+[[ladder.variants]]
+id = "d1"
+version = "sf_18"
+limit = { depth = 1 }
+[[ladder.variants]]
+id = "d8"
+version = "sf_18"
+limit = { depth = 8 }
+[[ladder.variants]]
+id = "sf17.1-n16k"
+version = "sf_17.1"
+limit = { nodes = 16000 }
+[[ladder.variants]]
+id = "sf17-n16k"
+version = "sf_17"
+limit = { nodes = 16000 }
+[[ladder.variants]]
+id = "sf16.1-n16k"
+version = "sf_16.1"
+limit = { nodes = 16000 }
+[[ladder.variants]]
+id = "sf16-n16k"
+version = "sf_16"
+limit = { nodes = 16000 }
+[[ladder.variants]]
+id = "sf18-n16k-hash1"
+version = "sf_18"
+limit = { nodes = 16000 }
+options = { Hash = 1 }
+[[ladder.variants]]
+id = "sf18-d10"
+version = "sf_18"
+limit = { depth = 10 }
+[[ladder.variants]]
+id = "sf18-mt100"
+version = "sf_18"
+limit = { movetime = 100 }
+
+# The three competitions. `opponents` names rungs or variants; `protected` ones form
+# the Stockfish benchmark a candidate must pass for promotion.
+[competitions.equal_hardware]
+title = "A: equal hardware"
+note = "same machine, same time control, same threads and hash for both engines"
+tc = "10+0.1"
+threads = 1
+hash = 16
+opponents = ["tc10"]
+versions = ["sf_18", "sf_17.1", "sf_16.1"]
+
+[competitions.equal_compute]
+title = "B: equal compute"
+note = "single thread; budget in nodes for engines whose node unit matches Stockfish's, otherwise hardware-normalised time"
+threads = 1
+hash = 16
+nodes = 16000
+normalised_ms = 100   # per move, scaled by this machine's speed vs the reference below
+reference_nps = 1000000  # reference machine = 1.0 M nps on single-thread `sf_18 bench` (the 4-vCPU cloud box measured 0.99 M)
+opponents = ["n16k", "sf17.1-n16k", "sf16.1-n16k"]
+
+[competitions.max_strength]
+title = "C: maximum strength"
+note = "each engine in its strongest declared configuration; resources differ and are recorded"
+tc = "60+0.6"
+opponent_threads = 4
+opponent_hash = 256
+versions = ["sf_18"]
+
+[promotion]
+protected = ["n16k", "n64k", "sf17.1-n16k", "sf16.1-n16k", "sf18-d10"]
+noninferior_margin_elo = -10   # per protected opponent: upper bound must not be below this
+head_to_head_pairs = 200
+benchmark_pairs = 100
