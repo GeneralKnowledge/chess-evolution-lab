@@ -1,0 +1,104 @@
+{
+ "experiment": "DS3",
+ "plan": "07ff3da challenger_plan/ds3-plan.json",
+ "seeds": "84aee7f (search 920001, dev 930001-2)",
+ "D_steps": {
+  "A60x25_vs_A150": {
+   "elo_cand_vs_ref": -2.32,
+   "elo_err": 21.62,
+   "pairs": 300,
+   "ptnml": [
+    30,
+    58,
+    121,
+    60,
+    31
+   ]
+  },
+  "A60x25_vs_W128_60M": {
+   "elo_cand_vs_ref": 44.25,
+   "elo_err": 20.94,
+   "pairs": 300,
+   "ptnml": [
+    41,
+    77,
+    111,
+    59,
+    12
+   ]
+  },
+  "verdict": "rule met (>= -15): steps explain most of the 150M gain; next spend = longer training, not more data (screens only)"
+ },
+ "S_anchor_W150_vs_Smallbrain": {
+  "T": {
+   "pairs": 150,
+   "elo": 181.7,
+   "lo": 154.2,
+   "hi": 211.5,
+   "per_seed": [
+    178.7,
+    184.7
+   ],
+   "ptnml_cand": [
+    0,
+    5,
+    35,
+    71,
+    39
+   ]
+  },
+  "N4k": {
+   "pairs": 150,
+   "elo": 112.7,
+   "lo": 76.8,
+   "hi": 151.0,
+   "per_seed": [
+    100.0,
+    125.7
+   ],
+   "ptnml_cand": [
+    7,
+    20,
+    44,
+    30,
+    49
+   ]
+  },
+  "N16k": {
+   "pairs": 150,
+   "elo": 187.8,
+   "lo": 153.2,
+   "hi": 226.1,
+   "per_seed": [
+    155.5,
+    223.3
+   ],
+   "ptnml_cand": [
+    3,
+    7,
+    35,
+    49,
+    56
+   ]
+  },
+  "N64k": {
+   "pairs": 150,
+   "elo": 221.6,
+   "lo": 190.4,
+   "hi": 256.2,
+   "per_seed": [
+    197.1,
+    248.2
+   ],
+   "ptnml_cand": [
+    0,
+    4,
+    28,
+    63,
+    55
+   ]
+  }
+ },
+ "S_anchor_config": "W150 = patched SF18 256-wide build + W150 net; Smallbrain 68574c2 as shipped (bench 3812451, net nn-7e82d78ef76a870-450); both Threads 1 Hash 16; fastchess conc 4; dev openings 25 per set per seed; all terminations normal",
+ "reading": "equal time +182 [+154,+212]; equal nodes rises with budget (4k +113, 16k +188, 64k +222) -> SF18 search scales better per node. This compares complete engines; our search is Stockfish's."
+}
