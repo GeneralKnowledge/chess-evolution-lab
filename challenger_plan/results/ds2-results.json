@@ -127,5 +127,54 @@
   "W150": "sha256 8a39f54c0186225a224cfcf48cdf501baa0b62663035af607b3b80ddc5544ce2, 6,539,846 bytes, 256-wide build (-DCHESSLAB_SMALL_L1=256)"
  },
  "engine_config": "patched SF18 small-net build (CHESSLAB_NET=small), 1 thread, fastchess conc 4, Challenger dev_heldout pools 84 per set x 3 sets per seed; W150 runs the 256-wide build, W128_60M the 128-wide build",
- "extra_not_predeclared": "A150 vs W128_60M on the same seeds, running"
+ "extra_not_predeclared": {
+  "what": "A150 (128-wide, 150M, 3.5 MB) vs W128_60M, same dev_heldout seeds and format",
+  "pooled": {
+   "nodes": {
+    "pairs": 504,
+    "elo": 34.9,
+    "lo": 17.8,
+    "hi": 52.2,
+    "ptnml_cand": [
+     37,
+     91,
+     185,
+     116,
+     75
+    ]
+   },
+   "time": {
+    "pairs": 504,
+    "elo": 28.7,
+    "lo": 18.2,
+    "hi": 39.2,
+    "ptnml_cand": [
+     2,
+     70,
+     283,
+     141,
+     8
+    ]
+   }
+  },
+  "reading": "data alone gives +29 [+18,+39] at equal time; width on top adds about +21 (indirect, 50 vs 29)"
+ },
+ "bench_nps_single_thread_bench_16_1_13": {
+  "W128_60M": [
+   2011947,
+   1928270,
+   1877737
+  ],
+  "A150": [
+   1871693,
+   1778290,
+   1811156
+  ],
+  "W150": [
+   1788888,
+   1750911,
+   1748957
+  ],
+  "note": "cloud 4 vCPU, run before the SF18 match with no games running; node counts differ per net because search trees differ"
+ }
 }
