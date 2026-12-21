@@ -1,0 +1,46 @@
+{
+ "experiment": "DS2: more data, richer targets (Chess Intelligence Lab, after DS1 and R1)",
+ "plan_doc": "https://claude.ai/artifact/TBFdhde18V7S5ZkuHyMabQ",
+ "approved": "Reuben 2026-12-21 10:07Z (card: DS2: more data, richer targets)",
+ "questions": [
+  "Q1 targets: at fixed data (30M), does blending the binpack's 5000-node search score or the game result into the big-net target beat the big-net target alone?",
+  "Q2 data: does 150M positions (2.5x DS1) beat the 60M champion W128_60M?",
+  "Q3 width: only if Q2 is positive, does 256-wide pay at 150M?"
+ ],
+ "champion": "W128_60M (DS1, sha256 5c02dbc81ed3802294269cae00e6d24e373a69550ad0f0018d53dd74f9f9ccf9)",
+ "data": {
+  "all": "DS1 all.bin: 60M positions, nodes5000pv2_UHO bytes 0-1 GB (labels lab0-3.npy)",
+  "uhob": "nodes5000pv2_UHO bytes 1-2 GB aligned to whole chunks (1026 chunks), 45M kept positions, 2.19M games, disjoint from all.bin",
+  "pv2d": "data_pv-2_diff-100_nodes-5000.binpack first 1 GB (1026 chunks), 45M kept positions, 2.38M games (different generator settings, for variety)",
+  "decode": "scripts/ds1/feat.cpp, same filters (no check, no capture best move, keep 0.25)",
+  "labels": "big net static eval via scripts/ds1/label.py; binpack search score and game result kept as columns",
+  "licence": "ODbL (Stockfish data); nets are not committed"
+ },
+ "trainer": "scripts/ds2/train_stream.py: streams memmapped records in 15M chunks (random chunk order, shuffled within chunk), 1 epoch, cosine LR, optimiser groups as e1b/train.py; validation = 300k positions from games with game % 20 == 0 (excluded from training)",
+ "targets": {
+  "big": "sig(big/400)",
+  "search:0.3": "0.7*sig(big/400) + 0.3*sig(score/400)",
+  "result:0.2": "0.8*sig(big/400) + 0.2*(result+1)/2"
+ },
+ "arms": {
+  "A30": "128-wide from D1, all.bin first 30M, target big (control for Q1)",
+  "B30": "as A30, target search:0.3",
+  "C30": "as A30, target result:0.2",
+  "A150": "128-wide from D1, all + uhob + pv2d (150M), target big",
+  "X150": "only if B30 or C30 passes the Q1 rule: the winning blend at 150M",
+  "W150": "only if the best 150M 128-wide arm passes the Q2 screen rule: 256-wide (e1b/widen.py seed 0 noise 2) at 150M with the best target"
+ },
+ "screens": {
+  "seed": "search 910001 (Challenger lab.toml 083ad59)",
+  "format": "h2h.py, 20k nodes, 300 pairs, patched SF18 small build",
+  "Q1": "B30 and C30 each vs A30 (same data, isolates the target); passes if Elo lower 95% bound > 0",
+  "Q2": "A150 (and X150 if run) vs W128_60M; best arm goes to confirmation if Elo >= +15",
+  "Q3": "W150 vs the best 150M 128-wide arm; passes if Elo lower bound > 0 (nps cost reported)"
+ },
+ "confirmation": {
+  "seeds": "dev_heldout 915001, 915002",
+  "format": "best DS2 arm vs W128_60M, 252 pairs per seed, equal nodes 20k and equal time 10+0.1 reported separately",
+  "rule": "stronger if pooled equal-time Elo lower 95% bound > 0 and both seeds positive"
+ },
+ "compute": "~6-8 h cloud CPU total (30M arm ~35 min, 150M arm ~3 h, screen ~20 min, confirmation ~2.5 h)"
+}
