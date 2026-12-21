@@ -1,0 +1,21 @@
+{
+ "experiment": "DS3: D-steps then S-anchor (after DS2)",
+ "approved": "Reuben 2026-12-21 19:33Z (card: Both, D-steps first)",
+ "research_doc": "https://claude.ai/artifact/3vRQu5St4c34JX6xd5seTD",
+ "D_steps": {
+  "question": "Is the 150M gain from more unique positions or from more gradient steps?",
+  "arm": "A60x25: 128-wide from D1, all.bin 60M (DS1 data, big-net target), 2.5 passes = 34.8k steps, same steps/batch/LR/cosine schedule as A150 (scripts/ds2/train_stream.py --epochs 2.5)",
+  "reference": "A150 (128-wide, 150M unique positions, 1 pass, 34.8k steps)",
+  "also": "A60x25 vs W128_60M (60M, 1 pass) to measure the step effect at fixed data",
+  "screen": "h2h 20k nodes, 300 pairs, search seed requested from Challenger thread",
+  "rule": "A60x25 - A150 >= -15 Elo: steps explain most of the gain (next spend = longer training); upper CI < 0: unique positions matter (next spend = more data); otherwise inconclusive"
+ },
+ "S_anchor": {
+  "question": "Where does our best engine stand against an independent engine with a net of similar size?",
+  "opponent": "Smallbrain (Disservin/Smallbrain 68574c2, GPL-3.0, embedded net nn-7e82d78ef76a870-450 3.1 MB, built -march=native, bench 3812451 = commit message), Threads 1, Hash 16, used as shipped",
+  "candidate": "W150 (DS2 best, 256-wide build)",
+  "matches": ["equal time 10+0.1", "equal nodes 4k", "equal nodes 16k", "equal nodes 64k"],
+  "openings": "Challenger dev role, two seeds requested from Challenger thread, 25 pairs per set per seed (R1 format, 150 pairs per match)",
+  "reading": "equal time = practical strength; node curve = strength per node vs an engine with its own search; no promotion rule, this is a measurement"
+ }
+}
