@@ -1,0 +1,26 @@
+{
+ "experiment": "DS4: longer training at 256-wide on the 150M positions",
+ "approved": "Reuben 2026-12-21 22:09Z (Go: 256-wide on the 150M positions)",
+ "fixed": "data (all.bin 60M + uhob 45M + pv2d 45M), big-net target, scripts/ds2/train_stream.py, batch 4096, Adam groups and LRs, cosine schedule, order-seed 0, init (256: e1b/widen.py seed 0 noise 2 from D1; 128: D1), patched SF18 search, 1 thread, Hash 16, cloud 4 vCPU",
+ "arms": {
+  "W150x25": "256-wide, 2.5 passes (87k steps)",
+  "A150x25": "128-wide, 2.5 passes (87k steps): control that separates width from duration"
+ },
+ "existing_references": {
+  "W150": "256-wide, 1 pass (34.8k steps, 5692 s train), DS2 best, confirmed +50 equal time vs W128_60M",
+  "A150": "128-wide, 1 pass (34.8k steps, 4064 s)",
+  "A60x25": "128-wide, 60M x 2.5 passes (34.8k steps, 3929 s)"
+ },
+ "attribution": {
+  "duration_at_256": "W150x25 vs W150",
+  "width_at_2.5_passes": "W150x25 vs A150x25",
+  "compute": "train wall-clock seconds and steps recorded for every net; Elo reported against training CPU-hours"
+ },
+ "screens": "search seed requested from Challenger thread, 20k nodes, 300 pairs: W150x25 vs W150; W150x25 vs A150x25",
+ "promotion": {
+  "candidate": "W150x25 replaces W150 as working best only if: screen vs W150 >= +15, then confirmation vs W150 on fresh dev_heldout seeds (252 pairs per seed, equal nodes 20k and equal time 10+0.1 separately) with pooled equal-time lower 95% bound > 0 and both seeds positive",
+  "efficiency": "same width as W150, so same size (6.5 MB) and speed; nps bench recorded to confirm. Width vs 128 judged on equal-time Elo per extra MB and nps cost",
+  "frozen_reference": "W128_60M stays the frozen champion for the chain"
+ },
+ "compute_estimate": "W150x25 ~4 h, A150x25 ~2.8 h, screens ~15 min, confirmation ~2.5 h if triggered"
+}
