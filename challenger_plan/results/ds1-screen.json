@@ -1,0 +1,63 @@
+{
+ "experiment": "DS1 screen (plan 3756245)",
+ "screen_vs_N1b_C128_20k_nodes_seed890001_300pairs": {
+  "W256_10M": [
+   -8.1,
+   22.7
+  ],
+  "W128_30M": [
+   31.4,
+   23.1
+  ],
+  "W128_60M": [
+   38.4,
+   24.2
+  ],
+  "W128_10M": [
+   -20.9,
+   22.7
+  ],
+  "W256_30M": [
+   22.0,
+   24.0
+  ],
+  "W256_60M": [
+   33.1,
+   22.3
+  ]
+ },
+ "training": {
+  "W256_10M": {
+   "val_wp_err_start": 0.0981,
+   "val_wp_err_end": 0.0741,
+   "sec": 497
+  },
+  "W128_30M": {
+   "val_wp_err_start": 0.0984,
+   "val_wp_err_end": 0.0686,
+   "sec": 1271
+  },
+  "W128_60M": {
+   "val_wp_err_start": 0.0982,
+   "val_wp_err_end": 0.064,
+   "sec": 3716
+  },
+  "W128_10M": {
+   "val_wp_err_start": 0.0981,
+   "val_wp_err_end": 0.0758,
+   "sec": 328
+  },
+  "W256_30M": {
+   "val_wp_err_start": 0.0984,
+   "val_wp_err_end": 0.0663,
+   "sec": 1967
+  },
+  "W256_60M": {
+   "val_wp_err_start": 0.0982,
+   "val_wp_err_end": 0.0614,
+   "sec": 5888
+  }
+ },
+ "reading": "Data scaling works: 10M Stockfish-data positions < our 8.7M (N1b), 30M +31, 60M +38 (flattening). Width 256 never beats 128 beyond noise (diffs +13, -9, -5; combined SE ~16). Stop rule passed at 30M.",
+ "to_confirmation": "W128_60M sha256 5c02dbc8... vs C128 on dev_heldout 895001-2, 252 pairs/seed, nodes and 10+0.1"
+}
