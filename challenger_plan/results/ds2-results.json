@@ -176,5 +176,28 @@
    1748957
   ],
   "note": "cloud 4 vCPU, run before the SF18 match with no games running; node counts differ per net because search trees differ"
+ },
+ "vs_stock_sf18_R1_format": {
+  "W150_T-sf18_10+0.1_dev_870001-2": {
+   "pairs": 150,
+   "elo": -253.8,
+   "lo": -284.1,
+   "hi": -226.4,
+   "score": 0.188,
+   "per_seed": [
+    -251.9,
+    -255.7
+   ],
+   "ptnml_cand": [
+    53,
+    81,
+    16,
+    0,
+    0
+   ]
+  },
+  "same_openings_W128_60M": "-286 [-319,-257] (r1-sf.json)",
+  "same_openings_D1": "-388 [-434,-351]",
+  "config": "official SF18 avx2 binary stock nets vs patched SF18 256-wide build -march=native, 1 thread each, fastchess conc 4, 10+0.1"
  }
 }
