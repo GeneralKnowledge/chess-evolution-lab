@@ -1,0 +1,325 @@
+{
+ "experiment": "S1 (plan c49bece + amendment 8d22686)",
+ "screens_vs_N1b_C128_20k_nodes_300pairs": {
+  "end-E": [
+   -8.7,
+   9.5
+  ],
+  "end-M": [
+   -8.1,
+   10.1
+  ],
+  "normal-M": [
+   -24.4,
+   23.2
+  ],
+  "mid-R": [
+   -11.0,
+   16.1
+  ],
+  "normal-R": [
+   -34.9,
+   21.4
+  ],
+  "mid-M": [
+   -1.7,
+   18.1
+  ],
+  "mid-E": [
+   -22.6,
+   17.6
+  ],
+  "end-R": [
+   -0.6,
+   10.1
+  ],
+  "normal-E": [
+   -41.3,
+   23.3
+  ]
+ },
+ "static_and_consistency": {
+  "n": 60000,
+  "phase_counts": {
+   "end": 38919,
+   "mid": 15742,
+   "other": 5339
+  },
+  "bignet": {
+   "end": {
+    "sibling_spearman": 1.0,
+    "transition_gap": 41.3
+   },
+   "mid": {
+    "sibling_spearman": 1.0,
+    "transition_gap": 266.1
+   },
+   "other": {
+    "sibling_spearman": 1.0,
+    "transition_gap": 213.9
+   }
+  },
+  "D1": {
+   "end": {
+    "err_big": 0.1257,
+    "err_srch": 0.1297,
+    "brier": 0.0329
+   },
+   "mid": {
+    "err_big": 0.1083,
+    "err_srch": 0.1183,
+    "brier": 0.072
+   },
+   "other": {
+    "err_big": 0.1141,
+    "err_srch": 0.1216,
+    "brier": 0.0795
+   },
+   "all": {
+    "err_big": 0.1201,
+    "err_srch": 0.126,
+    "brier": 0.0473
+   },
+   "tb5_acc": 0.3398,
+   "consistency": {
+    "end": {
+     "sibling_spearman": 0.2551,
+     "transition_gap": 232.8
+    },
+    "mid": {
+     "sibling_spearman": 0.483,
+     "transition_gap": 372.2
+    },
+    "other": {
+     "sibling_spearman": 0.4497,
+     "transition_gap": 313.7
+    }
+   },
+   "depth": {
+    "end": {
+     "mean_abs_change_cp": 14.82,
+     "sign_flips_per_pos": 0.208
+    },
+    "mid": {
+     "mean_abs_change_cp": 18.71,
+     "sign_flips_per_pos": 0.26
+    },
+    "other": {
+     "mean_abs_change_cp": 21.79,
+     "sign_flips_per_pos": 0.246
+    }
+   }
+  },
+  "C128": {
+   "end": {
+    "err_big": 0.101,
+    "err_srch": 0.1063,
+    "brier": 0.0255
+   },
+   "mid": {
+    "err_big": 0.103,
+    "err_srch": 0.1138,
+    "brier": 0.071
+   },
+   "other": {
+    "err_big": 0.1062,
+    "err_srch": 0.1143,
+    "brier": 0.077
+   },
+   "all": {
+    "err_big": 0.102,
+    "err_srch": 0.109,
+    "brier": 0.042
+   },
+   "tb5_acc": 0.4867,
+   "consistency": {
+    "end": {
+     "sibling_spearman": 0.2846,
+     "transition_gap": 179.3
+    },
+    "mid": {
+     "sibling_spearman": 0.5156,
+     "transition_gap": 340.2
+    },
+    "other": {
+     "sibling_spearman": 0.4825,
+     "transition_gap": 282.8
+    }
+   },
+   "depth": {
+    "end": {
+     "mean_abs_change_cp": 14.08,
+     "sign_flips_per_pos": 0.174
+    },
+    "mid": {
+     "mean_abs_change_cp": 19.77,
+     "sign_flips_per_pos": 0.324
+    },
+    "other": {
+     "mean_abs_change_cp": 22.29,
+     "sign_flips_per_pos": 0.26
+    }
+   }
+  },
+  "R": {
+   "end": {
+    "err_big": 0.1108,
+    "err_srch": 0.1155,
+    "brier": 0.028
+   },
+   "mid": {
+    "err_big": 0.1044,
+    "err_srch": 0.1149,
+    "brier": 0.0711
+   },
+   "other": {
+    "err_big": 0.1099,
+    "err_srch": 0.1176,
+    "brier": 0.0776
+   },
+   "all": {
+    "err_big": 0.109,
+    "err_srch": 0.1155,
+    "brier": 0.0437
+   },
+   "tb5_acc": 0.421,
+   "consistency": {
+    "end": {
+     "sibling_spearman": 0.267,
+     "transition_gap": 185.4
+    },
+    "mid": {
+     "sibling_spearman": 0.5063,
+     "transition_gap": 329.3
+    },
+    "other": {
+     "sibling_spearman": 0.4713,
+     "transition_gap": 271.5
+    }
+   },
+   "depth": {
+    "end": {
+     "mean_abs_change_cp": 14.08,
+     "sign_flips_per_pos": 0.196
+    },
+    "mid": {
+     "mean_abs_change_cp": 19.97,
+     "sign_flips_per_pos": 0.342
+    },
+    "other": {
+     "mean_abs_change_cp": 22.28,
+     "sign_flips_per_pos": 0.24
+    }
+   }
+  },
+  "E": {
+   "end": {
+    "err_big": 0.1084,
+    "err_srch": 0.1132,
+    "brier": 0.0274
+   },
+   "mid": {
+    "err_big": 0.1042,
+    "err_srch": 0.1144,
+    "brier": 0.071
+   },
+   "other": {
+    "err_big": 0.111,
+    "err_srch": 0.1182,
+    "brier": 0.0781
+   },
+   "all": {
+    "err_big": 0.1075,
+    "err_srch": 0.114,
+    "brier": 0.0433
+   },
+   "tb5_acc": 0.4406,
+   "consistency": {
+    "end": {
+     "sibling_spearman": 0.2753,
+     "transition_gap": 183.3
+    },
+    "mid": {
+     "sibling_spearman": 0.5004,
+     "transition_gap": 345.9
+    },
+    "other": {
+     "sibling_spearman": 0.467,
+     "transition_gap": 281.8
+    }
+   },
+   "depth": {
+    "end": {
+     "mean_abs_change_cp": 14.05,
+     "sign_flips_per_pos": 0.162
+    },
+    "mid": {
+     "mean_abs_change_cp": 19.15,
+     "sign_flips_per_pos": 0.316
+    },
+    "other": {
+     "mean_abs_change_cp": 21.68,
+     "sign_flips_per_pos": 0.258
+    }
+   }
+  },
+  "M": {
+   "end": {
+    "err_big": 0.114,
+    "err_srch": 0.1182,
+    "brier": 0.0289
+   },
+   "mid": {
+    "err_big": 0.1035,
+    "err_srch": 0.1141,
+    "brier": 0.0706
+   },
+   "other": {
+    "err_big": 0.1104,
+    "err_srch": 0.118,
+    "brier": 0.0778
+   },
+   "all": {
+    "err_big": 0.1109,
+    "err_srch": 0.1171,
+    "brier": 0.0442
+   },
+   "tb5_acc": 0.3926,
+   "consistency": {
+    "end": {
+     "sibling_spearman": 0.266,
+     "transition_gap": 189.5
+    },
+    "mid": {
+     "sibling_spearman": 0.5094,
+     "transition_gap": 334.7
+    },
+    "other": {
+     "sibling_spearman": 0.4676,
+     "transition_gap": 274.7
+    }
+   },
+   "depth": {
+    "end": {
+     "mean_abs_change_cp": 13.86,
+     "sign_flips_per_pos": 0.208
+    },
+    "mid": {
+     "mean_abs_change_cp": 19.31,
+     "sign_flips_per_pos": 0.316
+    },
+    "other": {
+     "mean_abs_change_cp": 22.03,
+     "sign_flips_per_pos": 0.222
+    }
+   }
+  }
+ },
+ "rule_check": {
+  "E_minus_R_end_starts": "-8.1 (SE ~7): not > 1.96 SE -> endgame specialisation NOT DEMONSTRATED",
+  "M_minus_R_mid_starts": "+9.3 (SE ~12): not > 1.96 SE -> middlegame specialisation NOT DEMONSTRATED",
+  "normal_starts": "R -35, E -41, M -24 vs N1b: no arm hurt significantly relative to R"
+ },
+ "reading": "Endgame-heavy data gives small static gains in its domain (5000-node-search error 0.1132 vs 0.1155 random, tablebase agreement 0.44 vs 0.42, fewer depth sign flips 0.162 vs 0.196) that do not show up in games. Every 2.5M subset is weaker than N1b's full 8.7M in every phase, including the endgame arm on endgame starts: more data beats selected data at this scale. Data-selection evidence only, no architectural conclusion (Reuben 22:19Z).",
+ "next": "S1b tablebase-exact endgame labels not triggered by the predeclared rule (it required S1 to show endgame filtering helps)."
+}
