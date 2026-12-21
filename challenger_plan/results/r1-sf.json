@@ -1,0 +1,86 @@
+{
+ "experiment": "R1 (plan c576725)",
+ "candidate": "W128_60M",
+ "results_elo_candidate_view": {
+  "N-sf18": {
+   "per_seed": [
+    -488.5,
+    -567.8
+   ],
+   "pooled": [
+    -524.1,
+    -623.6,
+    -459.0
+   ],
+   "score": 0.047,
+   "pairs": 150
+  },
+  "N-big": {
+   "per_seed": [
+    -488.5,
+    -488.5
+   ],
+   "pooled": [
+    -488.5,
+    -566.2,
+    -433.1
+   ],
+   "score": 0.057,
+   "pairs": 150
+  },
+  "T-sf18": {
+   "per_seed": [
+    -283.8,
+    -288.1
+   ],
+   "pooled": [
+    -285.9,
+    -318.8,
+    -256.8
+   ],
+   "score": 0.162,
+   "pairs": 150
+  },
+  "T-sf18-D1": {
+   "per_seed": [
+    -395.0,
+    -381.7
+   ],
+   "pooled": [
+    -388.2,
+    -433.7,
+    -350.7
+   ],
+   "score": 0.097,
+   "pairs": 150
+  },
+  "T-big": {
+   "per_seed": [
+    -330.2,
+    -320.2
+   ],
+   "pooled": [
+    -325.2,
+    -361.7,
+    -293.5
+   ],
+   "score": 0.133,
+   "pairs": 150
+  },
+  "T-sf171": {
+   "per_seed": [
+    -271.4,
+    -244.5
+   ],
+   "pooled": [
+    -257.6,
+    -290.8,
+    -228.0
+   ],
+   "score": 0.185,
+   "pairs": 150
+  }
+ },
+ "reading": "Equal time 10+0.1, same openings: vs stock SF18 the new net is -286 [-319,-257] vs D1 -388 [-434,-351] -> ~100 Elo of the gap closed, ~290 left. vs SF17.1 -258; vs the 109 MB big-net-only engine -325 (that engine is our native build, the official binaries are avx2 builds). Equal nodes saturated (~-490..-525, 5% score) as for D1.",
+ "caveats": "150 pairs per match; official binaries avx2 vs our -march=native build; big-only reference uses our patched build"
+}
