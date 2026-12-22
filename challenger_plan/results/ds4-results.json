@@ -1,0 +1,101 @@
+{
+ "experiment": "DS4",
+ "plan": "cff66bf challenger_plan/ds4-plan.json",
+ "seeds": "e031e67 (search 940001, dev_heldout 945001-2)",
+ "screen_W150x25_vs_W150": {
+  "elo_cand_vs_ref": 40.13,
+  "elo_err": 22.19,
+  "pairs": 300,
+  "ptnml": [
+   45,
+   74,
+   105,
+   57,
+   19
+  ]
+ },
+ "confirmation_W150x25_vs_W150": {
+  "nodes-945001": {
+   "elo_cand_vs_ref": 46.46,
+   "elo_err": 23.35,
+   "games": 504,
+   "seed": 945001,
+   "tc": null,
+   "nodes": 20000
+  },
+  "nodes-945002": {
+   "elo_cand_vs_ref": 60.58,
+   "elo_err": 23.88,
+   "games": 504,
+   "seed": 945002,
+   "tc": null,
+   "nodes": 20000
+  },
+  "time-945001": {
+   "elo_cand_vs_ref": 36.67,
+   "elo_err": 14.97,
+   "games": 504,
+   "seed": 945001,
+   "tc": "10+0.1",
+   "nodes": null
+  },
+  "time-945002": {
+   "elo_cand_vs_ref": 31.1,
+   "elo_err": 14.23,
+   "games": 504,
+   "seed": 945002,
+   "tc": "10+0.1",
+   "nodes": null
+  }
+ },
+ "confirmation_pooled": {
+  "nodes": {
+   "pairs": 504,
+   "elo": 53.5,
+   "lo": 36.9,
+   "hi": 70.3,
+   "ptnml_cand": [
+    29,
+    77,
+    182,
+    143,
+    73
+   ]
+  },
+  "time": {
+   "pairs": 504,
+   "elo": 33.9,
+   "lo": 23.6,
+   "hi": 44.2,
+   "ptnml_cand": [
+    2,
+    59,
+    292,
+    141,
+    10
+   ]
+  }
+ },
+ "verdict": "CONFIRMED: W150x25 > W150 at equal time 10+0.1 pooled +33.9 [+23.6,+44.2], both seeds positive (+36.7, +31.1); equal nodes +53.5 [+36.9,+70.3]. Same width -> same size (6.5 MB) and speed. W150x25 = new working best; W128_60M stays frozen reference",
+ "compute": {
+  "W150x25": {
+   "steps": 86974,
+   "train_sec": 15617,
+   "passes": 2.5
+  },
+  "W150": {
+   "steps": 34789,
+   "train_sec": 5692,
+   "passes": 1
+  },
+  "A150": {
+   "steps": 34789,
+   "train_sec": 4064,
+   "passes": 1
+  },
+  "note": "cloud 4 vCPU, 4 torch threads, batch 4096"
+ },
+ "notes": "equal-time seed 945001 rerun from scratch after an environment restart killed the first attempt at 458/504 games (incomplete run kept as aborted-time-945001, not used)",
+ "attribution_pending": "128-wide control A150x25 (same 2.5 passes) training; screen W150x25 vs A150x25 to follow",
+ "search": "Stockfish 18 search supplies all search; these results measure evaluation-net changes only"
+}
